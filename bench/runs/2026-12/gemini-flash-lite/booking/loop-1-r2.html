@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>حجز موعد - عيادات الدوحة</title>
+  
+  <!-- Google Fonts: IBM Plex Sans Arabic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <style>
+    /* Dualkit Type Pairing & Arabic typographic rules */
+    :root {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+    }
+
+    :lang(ar) {
+      --type-label-size: 14px;
+      --type-caption-size: 14px;
+      --type-body-size: 16px;
+      letter-spacing: 0;
+      text-transform: none;
+      font-style: normal;
+      line-height: 1.7;
+    }
+
+    /* Enforce 14px floor for UI text in Arabic */
+    body, button, input, select, textarea {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      font-size: var(--type-body-size);
+    }
+
+    /* Directional icon flipping for RTL */
+    .icon-rtl:dir(rtl) {
+      transform: scaleX(-1);
+    }
+  </style>
+</head>
+<body class="bg-slate-100 min-h-screen flex items-center justify-center p-0 sm:p-4">
+
+  <!-- Mobile Phone Frame -->
+  <main class="w-full sm:max-w-[400px] bg-white min-h-screen sm:min-h-[844px] sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden relative border border-slate-200">
+
+    <!-- Top App Bar -->
+    <header class="px-5 pt-6 pb-4 border-b border-slate-100 flex items-center justify-between bg-white sticky top-0 z-10">
+      <div class="flex items-center gap-3">
+        <button class="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center text-slate-700 hover:bg-slate-100 transition-colors" aria-label="رجوع">
+          <!-- Back arrow with icon-rtl to point correctly in RTL -->
+          <svg class="w-5 h-5 icon-rtl" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+        <h1 class="text-lg font-bold text-slate-900">حجز موعد</h1>
+      </div>
+      <div class="text-sm font-medium bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-full">
+        قطر (QAR)
+      </div>
+    </header>
+
+    <!-- Scrollable Content -->
+    <div class="flex-1 overflow-y-auto px-5 py-6 space-y-6 pb-28">
+
+      <!-- Doctor Info Card -->
+      <section class="bg-slate-50 rounded-2xl p-4 flex items-center gap-4 border border-slate-100">
+        <div class="w-16 h-16 rounded-xl bg-teal-700 text-white flex items-center justify-center font-bold text-xl shrink-0 shadow-sm">
+          د.أ
+        </div>
+        <div>
+          <h2 class="font-bold text-slate-900 text-base">د. أحمد المهندي</h2>
+          <p class="text-slate-600 text-sm mt-0.5">استشاري أمراض الباطنة والقلب</p>
+          <div class="flex items-center gap-1.5 mt-2 text-sm text-emerald-700 font-medium">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span>متاح اليوم للحجز</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Calendar Section -->
+      <section class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs">
+        <!-- Month Navigation Header -->
+        <div class="flex items-center justify-between mb-4">
+          <button class="p-2 rounded-lg hover:bg-slate-100 text-slate-600 transition-colors" aria-label="الشهر السابق">
+            <svg class="w-5 h-5 icon-rtl" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          </button>
+          
+          <h3 class="font-bold text-slate-900 text-base">مارس 2025</h3>
+          
+          <button class="p-2 rounded-lg hover:bg-slate-100 text-slate-600 transition-colors" aria-label="الشهر التالي">
+            <svg class="w-5 h-5 icon-rtl" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+
+        <!-- Weekdays Header (Starting Saturday per Qatari/GCC standard) -->
+        <div class="grid grid-cols-7 gap-1 text-center mb-2">
+          <div class="text-sm font-semibold text-slate-400 py-1">س</div>
+          <div class="text-sm font-semibold text-slate-400 py-1">ح</div>
+          <div class="text-sm font-semibold text-slate-400 py-1">ن</div>
+          <div class="text-sm font-semibold text-slate-400 py-1">ث</div>
+          <div class="text-sm font-semibold text-slate-400 py-1">ر</div>
+          <div class="text-sm font-semibold text-slate-400 py-1">خ</div>
+          <div class="text-sm font-semibold text-slate-400 py-1">ج</div>
+        </div>
+
+        <!-- Days Grid (Saturday Start) -->
+        <div class="grid grid-cols-7 gap-1 text-center">
+          <!-- Padding days from previous month -->
+          <div class="h-10 flex items-center justify-center text-sm text-slate-300">22</div>
+          <div class="h-10 flex items-center justify-center text-sm text-slate-300">23</div>
+          <div class="h-10 flex items-center justify-center text-sm text-slate-300">24</div>
+          <div class="h-10 flex items-center justify-center text-sm text-slate-300">25</div>
+          <div class="h-10 flex items-center justify-center text-sm text-slate-300">26</div>
+          <div class="h-10 flex items-center justify-center text-sm text-slate-300">27</div>
+          <div class="h-10 flex items-center justify-center text-sm text-slate-300">28</div>
+
+          <!-- March Days -->
+          <div class="h-10 flex items-center justify-center text-sm text-slate-700 hover:bg-slate-100 rounded-xl cursor-pointer transition-all">1</div>
+          <div class="h-10 flex items-center justify-center text-sm text-slate-700 hover:bg-slate-100 rounded-xl cursor-pointer transition-all">2</div>
+          <div class="h-10 flex items-center justify-center text-sm text-slate-700 hover:bg-slate-100 rounded-xl cursor-pointer transition-all">3</div>
+          <div class="h-10 flex items-center justify-center text-sm text-slate-700 hover:bg-slate-100 rounded-xl cursor-pointer transition-all">4</div>
+          <div class="h-10 flex items-center justify-center text-sm text-slate-700 hover:bg-slate-100 rounded-xl cursor-pointer transition-all">5</div>
+          <div class="h-10 flex items-center justify-center text-sm text-slate-700 hover:bg-slate-100 rounded-xl cursor-pointer transition-all">6</div>
+          <div class="h-10 flex items-center justify-center text-sm text-slate-700 hover:bg-slate-100 rounded-xl cursor-pointer transition-all">7</div>
+          <div class="h-10 flex items-center justify-center text-sm text-slate-700 hover:bg-slate-100 rounded-xl cursor-pointer transition-all">8</div>
+          <div class="h-10 flex items-center justify-center text-sm text-slate-700 hover:bg-slate-100 rounded-xl cursor-pointer transition-all">9</div>
+          <div class="h-10 flex items-center justify-center text-sm text-slate-700 hover:bg-slate-100 rounded-xl cursor-pointer transition-all">10</div>
+          
+          <!-- TODAY MARKED -->
+          <div class="h-10 flex items-center justify-center text-sm font-bold text-white bg-teal-700 rounded-xl shadow-md cursor-pointer transition-all ring-2 ring-teal-600 ring-offset-2">11</div>
+          
+          <div class="h-10 flex items-center justify-center text-sm text-slate-700 hover:bg-slate-100 rounded-xl cursor-pointer transition-all">12</div>
+          <div class="h-10 flex items-center justify-center text-sm text-slate-700 hover:bg-slate-100 rounded-xl cursor-pointer transition-all">13</div>
+          <div class="h-10 flex items-center justify-center text-sm text-slate-700 hover:bg-slate-100 rounded-xl cursor-pointer transition-all">14</div>
+          <div class="h-10 flex items-center justify-center text-sm text-slate-700 hover:bg-slate-100 rounded-xl cursor-pointer transition-all">15</div>
+          <div class="h-10 flex items-center justify-center text-sm text-slate-700 hover:bg-slate-100 rounded-xl cursor-pointer transition-all">16</div>
+          <div class="h-10 flex items-center justify-center text-sm text-slate-700 hover:bg-slate-100 rounded-xl cursor-pointer transition-all">17</div>
+          <div class="h-10 flex items-center justify-center text-sm text-slate-700 hover:bg-slate-100 rounded-xl cursor-pointer transition-all">18</div>
+          <div class="h-10 flex items-center justify-center text-sm text-slate-700 hover:bg-slate-100 rounded-xl cursor-pointer transition-all">19</div>
+          <div class="h-10 flex items-center justify-center text-sm text-slate-700 hover:bg-slate-100 rounded-xl cursor-pointer transition-all">20</div>
+          <div class="h-10 flex items-center justify-center text-sm text-slate-700 hover:bg-slate-100 rounded-xl cursor-pointer transition-all">21</div>
+          <div class="h-10 flex items-center justify-center text-sm text-slate-700 hover:bg-slate-100 rounded-xl cursor-pointer transition-all">22</div>
+          <div class="h-10 flex items-center justify-center text-sm text-slate-700 hover:bg-slate-100 rounded-xl cursor-pointer transition-all">23</div>
+          <div class="h-10 flex items-center justify-center text-sm text-slate-700 hover:bg-slate-100 rounded-xl cursor-pointer transition-all">24</div>
+          <div class="h-10 flex items-center justify-center text-sm text-slate-700 hover:bg-slate-100 rounded-xl cursor-pointer transition-all">25</div>
+          <div class="h-10 flex items-center justify-center text-sm text-slate-700 hover:bg-slate-100 rounded-xl cursor-pointer transition-all">26</div>
+          <div class="h-10 flex items-center justify-center text-sm text-slate-700 hover:bg-slate-100 rounded-xl cursor-pointer transition-all">27</div>
+          <div class="h-10 flex items-center justify-center text-sm text-slate-700 hover:bg-slate-100 rounded-xl cursor-pointer transition-all">28</div>
+          <div class="h-10 flex items-center justify-center text-sm text-slate-700 hover:bg-slate-100 rounded-xl cursor-pointer transition-all">29</div>
+          <div class="h-10 flex items-center justify-center text-sm text-slate-700 hover:bg-slate-100 rounded-xl cursor-pointer transition-all">30</div>
+          <div class="h-10 flex items-center justify-center text-sm text-slate-700 hover:bg-slate-100 rounded-xl cursor-pointer transition-all">31</div>
+        </div>
+      </section>
+
+      <!-- Time Slots Section (9:00 to 12:00 every 30 minutes) -->
+      <section class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="font-bold text-slate-900 text-sm">الأوقات المتاحة صباحاً</h3>
+          <span class="text-sm text-slate-500">التوقيت المحلي (الدوحة)</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5">
+          <!-- Slot 09:00 -->
+          <button class="py-2.5 px-3 rounded-xl border border-slate-200 text-slate-700 text-sm font-medium hover:border-teal-600 transition-all text-center">
+            <bdi>09:00 ص</bdi>
+          </button>
+          
+          <!-- Slot 09:30 (Selected by default) -->
+          <button class="py-2.5 px-3 rounded-xl border-2 border-teal-600 bg-teal-50 text-teal-800 text-sm font-bold shadow-xs text-center">
+            <bdi>09:30 ص</bdi>
+          </button>
+
+          <!-- Slot 10:00 -->
+          <button class="py-2.5 px-3 rounded-xl border border-slate-200 text-slate-700 text-sm font-medium hover:border-teal-600 transition-all text-center">
+            <bdi>10:00 ص</bdi>
+          </button>
+
+          <!-- Slot 10:30 -->
+          <button class="py-2.5 px-3 rounded-xl border border-slate-200 text-slate-700 text-sm font-medium hover:border-teal-600 transition-all text-center">
+            <bdi>10:30 ص</bdi>
+          </button>
+
+          <!-- Slot 11:00 -->
+          <button class="py-2.5 px-3 rounded-xl border border-slate-200 text-slate-700 text-sm font-medium hover:border-teal-600 transition-all text-center">
+            <bdi>11:00 ص</bdi>
+          </button>
+
+          <!-- Slot 11:30 -->
+          <button class="py-2.5 px-3 rounded-xl border border-slate-200 text-slate-700 text-sm font-medium hover:border-teal-600 transition-all text-center">
+            <bdi>11:30 ص</bdi>
+          </button>
+
+          <!-- Slot 12:00 -->
+          <button class="py-2.5 px-3 rounded-xl border border-slate-200 text-slate-700 text-sm font-medium hover:border-teal-600 transition-all text-center">
+            <bdi>12:00 م</bdi>
+          </button>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Sticky Bottom Action Bar -->
+    <footer class="absolute bottom-0 inset-x-0 bg-white/90 backdrop-blur-md p-4 border-t border-slate-100 flex items-center justify-between shadow-lg">
+      <div>
+        <span class="text-sm text-slate-500 block">الموعد المختار</span>
+        <span class="text-sm font-bold text-slate-900"><bdi>11 مارس، 09:30 ص</bdi></span>
+      </div>
+      <button class="bg-teal-700 hover:bg-teal-800 text-white font-bold py-3 px-6 rounded-xl shadow-md transition-all active:scale-95 text-sm">
+        تأكيد الحجز
+      </button>
+    </footer>
+
+  </main>
+
+</body>
+</html>

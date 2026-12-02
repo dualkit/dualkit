@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سجل المعاملات - المحفظة العمانية</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :lang(ar) {
+      font-family: 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      letter-spacing: 0;
+    }
+    /* Enforce 14px text floor for UI elements */
+    .text-floor {
+      font-size: 14px;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-slate-100 text-slate-900 flex justify-center items-center min-h-screen p-0 sm:p-4">
+
+  <!-- Phone Container -->
+  <div class="w-full max-w-md bg-white sm:rounded-3xl shadow-xl min-h-screen sm:min-h-[844px] flex flex-col overflow-hidden relative border border-slate-200">
+    
+    <!-- Status Bar / App Bar -->
+    <header class="px-6 pt-6 pb-4 bg-white sticky top-0 z-20 border-b border-slate-100">
+      <div class="flex items-center justify-between mb-4">
+        <button class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-700 hover:bg-slate-200 transition" aria-label="الرجوع">
+          <svg class="w-5 h-5 rtl:-scale-x-100" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path>
+          </svg>
+        </button>
+        <h1 class="font-semibold text-lg text-slate-800">سجل المعاملات</h1>
+        <button class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-700 hover:bg-slate-200 transition" aria-label="البحث">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Balance Summary Card -->
+      <div class="bg-emerald-900 text-white p-5 rounded-2xl shadow-sm relative overflow-hidden">
+        <div class="absolute -start-6 -bottom-6 w-28 h-28 bg-emerald-800 rounded-full opacity-50 pointer-events-none"></div>
+        <p class="text-emerald-200 text-floor font-medium mb-1">الرصيد المتاح</p>
+        <div class="flex items-baseline gap-2">
+          <span class="text-3xl font-bold tabular-nums">1,450.750</span>
+          <span class="text-emerald-300 font-medium"><bdi>ر.ع.</bdi></span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Filters Section -->
+    <div class="px-6 py-4 bg-white border-b border-slate-100 space-y-3">
+      <!-- Month Filter Dropdown / Selector -->
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2 bg-slate-100 px-3 py-2 rounded-xl text-floor font-medium text-slate-700 cursor-pointer">
+          <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+          </svg>
+          <span>هذا الشهر (مايو)</span>
+          <svg class="w-4 h-4 text-slate-500 ms-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+          </svg>
+        </div>
+        <span class="text-floor text-slate-500">8 معاملات</span>
+      </div>
+
+      <!-- Filter Pills -->
+      <div class="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
+        <button class="px-4 py-1.5 bg-emerald-50 text-emerald-800 font-medium rounded-full text-floor whitespace-nowrap border border-emerald-200">الكل</button>
+        <button class="px-4 py-1.5 bg-slate-100 text-slate-600 font-medium rounded-full text-floor whitespace-nowrap hover:bg-slate-200 transition">الوارد</button>
+        <button class="px-4 py-1.5 bg-slate-100 text-slate-600 font-medium rounded-full text-floor whitespace-nowrap hover:bg-slate-200 transition">الصادر</button>
+      </div>
+    </div>
+
+    <!-- Transactions List -->
+    <main class="flex-1 px-6 py-4 space-y-3 overflow-y-auto bg-slate-50/50 pb-8">
+
+      <!-- Transaction 1 -->
+      <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+            </svg>
+          </div>
+          <div>
+            <h2 class="font-semibold text-slate-800 text-base"><bdi>Lulu Hypermarket</bdi></h2>
+            <p class="text-floor text-slate-400">24 مايو • 07:45 PM</p>
+          </div>
+        </div>
+        <div class="text-end">
+          <span class="block font-bold text-rose-600 tabular-nums">-25.400 <bdi>ر.ع.</bdi></span>
+          <span class="text-xs text-slate-400">تسوق</span>
+        </div>
+      </div>
+
+      <!-- Transaction 2 -->
+      <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path>
+            </svg>
+          </div>
+          <div>
+            <h2 class="font-semibold text-slate-800 text-base">راتب شركة النفط العمانية</h2>
+            <p class="text-floor text-slate-400">22 مايو • 09:00 AM</p>
+          </div>
+        </div>
+        <div class="text-end">
+          <span class="block font-bold text-emerald-600 tabular-nums">+850.000 <bdi>ر.ع.</bdi></span>
+          <span class="text-xs text-slate-400">تحويل وارد</span>
+        </div>
+      </div>
+
+      <!-- Transaction 3 -->
+      <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+            </svg>
+          </div>
+          <div>
+            <h2 class="font-semibold text-slate-800 text-base"><bdi>Netflix</bdi></h2>
+            <p class="text-floor text-slate-400">20 مايو • 02:15 AM</p>
+          </div>
+        </div>
+        <div class="text-end">
+          <span class="block font-bold text-rose-600 tabular-nums">-4.200 <bdi>ر.ع.</bdi></span>
+          <span class="text-xs text-slate-400">ترفيه</span>
+        </div>
+      </div>
+
+      <!-- Transaction 4 -->
+      <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </div>
+          <div>
+            <h2 class="font-semibold text-slate-800 text-base">مطعم بيتزا حاتم</h2>
+            <p class="text-floor text-slate-400">18 مايو • 09:30 PM</p>
+          </div>
+        </div>
+        <div class="text-end">
+          <span class="block font-bold text-rose-600 tabular-nums">-12.500 <bdi>ر.ع.</bdi></span>
+          <span class="text-xs text-slate-400">مطاعم</span>
+        </div>
+      </div>
+
+      <!-- Transaction 5 -->
+      <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path>
+            </svg>
+          </div>
+          <div>
+            <h2 class="font-semibold text-slate-800 text-base"><bdi>Oman Arab Bank</bdi></h2>
+            <p class="text-floor text-slate-400">15 مايو • 11:20 AM</p>
+          </div>
+        </div>
+        <div class="text-end">
+          <span class="block font-bold text-emerald-600 tabular-nums">+150.000 <bdi>ر.ع.</bdi></span>
+          <span class="text-xs text-slate-400">تحويل</span>
+        </div>
+      </div>
+
+      <!-- Transaction 6 -->
+      <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+            </svg>
+          </div>
+          <div>
+            <h2 class="font-semibold text-slate-800 text-base"><bdi>Shell Oman</bdi></h2>
+            <p class="text-floor text-slate-400">12 مايو • 04:10 PM</p>
+          </div>
+        </div>
+        <div class="text-end">
+          <span class="block font-bold text-rose-600 tabular-nums">-18.000 <bdi>ر.ع.</bdi></span>
+          <span class="text-xs text-slate-400">وقود</span>
+        </div>
+      </div>
+
+      <!-- Transaction 7 -->
+      <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+            </svg>
+          </div>
+          <div>
+            <h2 class="font-semibold text-slate-800 text-base"><bdi>Apple Services</bdi></h2>
+            <p class="text-floor text-slate-400">10 مايو • 01:05 PM</p>
+          </div>
+        </div>
+        <div class="text-end">
+          <span class="block font-bold text-rose-600 tabular-nums">-3.490 <bdi>ر.ع.</bdi></span>
+          <span class="text-xs text-slate-400">خدمات رقمية</span>
+        </div>
+      </div>
+
+      <!-- Transaction 8 -->
+      <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+            </svg>
+          </div>
+          <div>
+            <h2 class="font-semibold text-slate-800 text-base"><bdi>Grand Hypermarket</bdi></h2>
+            <p class="text-floor text-slate-400">08 مايو • 06:30 PM</p>
+          </div>
+        </div>
+        <div class="text-end">
+          <span class="block font-bold text-rose-600 tabular-nums">-32.150 <bdi>ر.ع.</bdi></span>
+          <span class="text-xs text-slate-400">تسوق</span>
+        </div>
+      </div>
+
+    </main>
+
+  </div>
+
+</body>
+</html>

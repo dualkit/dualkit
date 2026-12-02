@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الملف الشخصي - تطبيق الدفع</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef8ff',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            900: '#0c4a6e',
+                            dark: '#0f172a'
+                        },
+                        uae: {
+                            emerald: '#00732f',
+                            red: '#ce1126',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f1f5f9;
+        }
+    </style>
+</head>
+<body class="flex justify-center items-center min-h-screen p-0 sm:p-4">
+
+    <!-- Phone Frame -->
+    <div class="w-full max-w-sm bg-slate-50 h-screen sm:h-[844px] sm:rounded-[40px] shadow-2xl flex flex-col relative overflow-hidden border-0 sm:border-8 sm:border-slate-800">
+        
+        <!-- Status Bar -->
+        <div class="bg-brand-dark text-white px-6 py-3 flex justify-between items-center text-xs font-semibold z-20">
+            <span>٩:٤١</span>
+            <div class="flex items-center space-x-2 space-x-reverse">
+                <i class="fa-solid fa-signal"></i>
+                <i class="fa-solid fa-wifi"></i>
+                <i class="fa-solid fa-battery-full text-emerald-400"></i>
+            </div>
+        </div>
+
+        <!-- App Header -->
+        <div class="bg-brand-dark text-white px-6 pb-6 pt-2 flex items-center justify-between z-10 shadow-md">
+            <button class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition">
+                <i class="fa-solid fa-arrow-right text-lg"></i>
+            </button>
+            <h1 class="text-lg font-bold">الملف الشخصي</h1>
+            <div class="w-10"></div> <!-- Spacer for balance -->
+        </div>
+
+        <!-- Main Scrollable Content -->
+        <div class="flex-1 overflow-y-auto px-5 py-6 space-y-6">
+
+            <!-- Profile Card & Avatar -->
+            <div class="flex flex-col items-center bg-white p-6 rounded-2xl shadow-sm border border-slate-100 relative">
+                <div class="absolute top-4 left-4 bg-emerald-50 text-uae-emerald px-2.5 py-1 rounded-full text-xs font-bold flex items-center gap-1">
+                    <i class="fa-solid fa-circle-check"></i> موثق
+                </div>
+                <div class="w-20 h-20 rounded-full bg-gradient-to-tr from-brand-600 to-teal-500 text-white text-2xl font-black flex items-center justify-center shadow-inner mb-3">
+                    ل.م
+                </div>
+                <h2 class="text-xl font-bold text-slate-800">ليلى المنصوري</h2>
+                <p class="text-xs text-slate-400 mt-0.5">عميل مميز • دولة الإمارات العربية المتحدة</p>
+            </div>
+
+            <!-- Account Details Section -->
+            <div class="space-y-3">
+                <h3 class="text-xs font-bold text-slate-400 px-1 uppercase tracking-wider">معلومات الحساب والتواصل</h3>
+
+                <!-- Email Item -->
+                <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 flex items-center justify-between">
+                    <div class="flex items-center space-x-3 space-x-reverse overflow-hidden">
+                        <div class="w-10 h-10 rounded-lg bg-sky-50 text-brand-600 flex items-center justify-center flex-shrink-0">
+                            <i class="fa-regular fa-envelope text-lg"></i>
+                        </div>
+                        <div class="overflow-hidden">
+                            <p class="text-xs text-slate-400">البريد الإلكتروني</p>
+                            <p class="text-sm font-semibold text-slate-700 truncate" dir="ltr">layla@example.com</p>
+                        </div>
+                    </div>
+                    <button class="text-brand-600 hover:bg-brand-50 px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1 flex-shrink-0">
+                        <i class="fa-solid fa-pen text-[10px]"></i> تعديل
+                    </button>
+                </div>
+
+                <!-- Phone Item -->
+                <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 flex items-center justify-between">
+                    <div class="flex items-center space-x-3 space-x-reverse overflow-hidden">
+                        <div class="w-10 h-10 rounded-lg bg-emerald-50 text-uae-emerald flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-phone text-lg"></i>
+                        </div>
+                        <div class="overflow-hidden">
+                            <p class="text-xs text-slate-400">رقم الهاتف المتحرك</p>
+                            <p class="text-sm font-semibold text-slate-700" dir="ltr">+971 50 123 4567</p>
+                        </div>
+                    </div>
+                    <button class="text-brand-600 hover:bg-brand-50 px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1 flex-shrink-0">
+                        <i class="fa-solid fa-pen text-[10px]"></i> تعديل
+                    </button>
+                </div>
+
+                <!-- IBAN Item -->
+                <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 flex items-center justify-between">
+                    <div class="flex items-center space-x-3 space-x-reverse overflow-hidden">
+                        <div class="w-10 h-10 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-building-columns text-lg"></i>
+                        </div>
+                        <div class="overflow-hidden">
+                            <p class="text-xs text-slate-400">رقم الحساب المصرفي الدولي (IBAN)</p>
+                            <p class="text-xs font-semibold text-slate-700 tracking-wider font-mono truncate" dir="ltr">AE07 0331 2345 6789 0123 456</p>
+                        </div>
+                    </div>
+                    <button class="text-brand-600 hover:bg-brand-50 px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1 flex-shrink-0">
+                        <i class="fa-solid fa-pen text-[10px]"></i> تعديل
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- Settings / Security List -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                <a href="#" class="flex items-center justify-between p-4 hover:bg-slate-50 transition border-b border-slate-100">
+                    <div class="flex items-center space-x-3 space-x-reverse">
+                        <i class="fa-solid fa-shield-halved text-slate-400 w-5"></i>
+                        <span class="text-sm text-slate-700 font-medium">الأمان وكلمة المرور</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-left text-xs text-slate-300"></i>
+                </a>
+                <a href="#" class="flex items-center justify-between p-4 hover:bg-slate-50 transition">
+                    <div class="flex items-center space-x-3 space-x-reverse">
+                        <i class="fa-solid fa-globe text-slate-400 w-5"></i>
+                        <span class="text-sm text-slate-700 font-medium">لغة التطبيق (العربية)</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-left text-xs text-slate-300"></i>
+                </a>
+            </div>
+
+            <!-- Logout Button -->
+            <button class="w-full py-3.5 rounded-xl border border-rose-100 bg-rose-50/50 text-rose-600 text-sm font-bold hover:bg-rose-100 transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i> تسجيل الخروج
+            </button>
+
+        </div>
+
+        <!-- Bottom Navigation Bar -->
+        <div class="bg-white border-t border-slate-200 px-6 py-2.5 flex justify-between items-center z-20 text-xs text-slate-400">
+            <a href="#" class="flex flex-col items-center hover:text-brand-600 transition">
+                <i class="fa-solid fa-house text-lg mb-1"></i>
+                <span>الرئيسية</span>
+            </a>
+            <a href="#" class="flex flex-col items-center hover:text-brand-600 transition">
+                <i class="fa-solid fa-clock-rotate-left text-lg mb-1"></i>
+                <span>النشاط</span>
+            </a>
+            <a href="#" class="flex flex-col items-center hover:text-brand-600 transition">
+                <i class="fa-solid fa-qrcode text-lg mb-1"></i>
+                <span>مسح</span>
+            </a>
+            <a href="#" class="flex flex-col items-center text-brand-600 font-bold">
+                <i class="fa-solid fa-user text-lg mb-1"></i>
+                <span>حسابي</span>
+            </a>
+        </div>
+
+        <!-- Home Indicator (iOS style) -->
+        <div class="bg-white pb-2 pt-1 flex justify-center">
+            <div class="w-32 h-1 bg-slate-300 rounded-full"></div>
+        </div>
+
+    </div>
+
+</body>
+</html>

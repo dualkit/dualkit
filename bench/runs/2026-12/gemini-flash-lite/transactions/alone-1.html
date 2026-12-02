@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محفظتي - المعاملات</title>
+    <!-- Google Fonts: Cairo -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: #0f172a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #1e293b;
+        }
+
+        /* Phone Container */
+        .phone-container {
+            width: 100%;
+            max-width: 390px;
+            height: 844px;
+            background-color: #f8fafc;
+            border-radius: 40px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+            border: 10px solid #1e293b;
+        }
+
+        /* Status Bar */
+        .status-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 24px 0 24px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #0f172a;
+            background-color: #f8fafc;
+        }
+
+        /* App Header */
+        .app-header {
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #f8fafc;
+        }
+
+        .app-header h1 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .icon-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #e2e8f0;
+            border: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            color: #334155;
+            transition: background 0.2s;
+        }
+
+        .icon-btn:hover {
+            background-color: #cbd5e1;
+        }
+
+        /* Main Content Scrollable */
+        .content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 0 20px 20px 20px;
+        }
+
+        .content::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Balance Card */
+        .balance-card {
+            background: linear-gradient(135deg, #047857 0%, #065f46 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 15px -3px rgba(4, 120, 87, 0.2);
+        }
+
+        .balance-title {
+            font-size: 13px;
+            opacity: 0.9;
+            margin-bottom: 6px;
+        }
+
+        .balance-amount {
+            font-size: 26px;
+            font-weight: 700;
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+        }
+
+        .balance-amount span {
+            font-size: 14px;
+            font-weight: 400;
+        }
+
+        /* Filter Section */
+        .filter-section {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+        }
+
+        .filter-section::-webkit-scrollbar {
+            display: none;
+        }
+
+        .filter-chip {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            border: 1px solid #cbd5e1;
+            background-color: white;
+            color: #64748b;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s;
+        }
+
+        .filter-chip.active {
+            background-color: #047857;
+            color: white;
+            border-color: #047857;
+        }
+
+        /* Transactions Section */
+        .section-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #334155;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .transactions-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .transaction-item {
+            background-color: white;
+            padding: 12px 16px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            transition: transform 0.1s;
+        }
+
+        .transaction-item:active {
+            transform: scale(0.98);
+        }
+
+        .tx-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .tx-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 16px;
+        }
+
+        .tx-icon.out {
+            background-color: #fee2e2;
+            color: #dc2626;
+        }
+
+        .tx-icon.in {
+            background-color: #d1fae5;
+            color: #059669;
+        }
+
+        .tx-info h4 {
+            font-size: 14px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 2px;
+        }
+
+        .tx-info p {
+            font-size: 11px;
+            color: #94a3b8;
+        }
+
+        .tx-right {
+            text-align: left;
+        }
+
+        .tx-amount {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 2px;
+            direction: ltr;
+        }
+
+        .tx-amount.out {
+            color: #dc2626;
+        }
+
+        .tx-amount.in {
+            color: #059669;
+        }
+
+        .tx-status {
+            font-size: 10px;
+            color: #94a3b8;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            height: 65px;
+            background-color: white;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding-bottom: 10px;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 10px;
+            gap: 4px;
+            cursor: pointer;
+        }
+
+        .nav-item i {
+            font-size: 18px;
+        }
+
+        .nav-item.active {
+            color: #047857;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="phone-container">
+        <!-- Status Bar -->
+        <div class="status-bar">
+            <span>09:41</span>
+            <div style="display: flex; gap: 6px;">
+                <i class="fa-solid fa-signal"></i>
+                <i class="fa-solid fa-wifi"></i>
+                <i class="fa-solid fa-battery-full"></i>
+            </div>
+        </div>
+
+        <!-- App Header -->
+        <div class="app-header">
+            <h1>المعاملات</h1>
+            <button class="icon-btn">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+        </div>
+
+        <!-- Main Content -->
+        <div class="content">
+            <!-- Balance Card -->
+            <div class="balance-card">
+                <div class="balance-title">الرصيد الإجمالي</div>
+                <div class="balance-amount">
+                    1,452.800 <span>ر.ع.</span>
+                </div>
+            </div>
+
+            <!-- Filter Section -->
+            <div class="filter-section">
+                <button class="filter-chip active">هذا الشهر</button>
+                <button class="filter-chip">الكل</button>
+                <button class="filter-chip">وارد</button>
+                <button class="filter-chip">صادر</button>
+            </div>
+
+            <!-- Transactions List -->
+            <div class="section-title">
+                <span>سجل الحركات</span>
+                <span style="font-size: 11px; color: #64748b; font-weight: normal;">أكتوبر ٢٠٢٣</span>
+            </div>
+
+            <div class="transactions-list">
+                
+                <!-- Transaction 1 -->
+                <div class="transaction-item">
+                    <div class="tx-left">
+                        <div class="tx-icon out">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                        </div>
+                        <div class="tx-info">
+                            <h4>Lulu Hypermarket</h4>
+                            <p>28 أكتوبر 2023, 04:30 م</p>
+                        </div>
+                    </div>
+                    <div class="tx-right">
+                        <div class="tx-amount out">-25.400 ر.ع.</div>
+                        <div class="tx-status">مكتمل</div>
+                    </div>
+                </div>
+
+                <!-- Transaction 2 -->
+                <div class="transaction-item">
+                    <div class="tx-left">
+                        <div class="tx-icon out">
+                            <i class="fa-solid fa-film"></i>
+                        </div>
+                        <div class="tx-info">
+                            <h4>Netflix</h4>
+                            <p>25 أكتوبر 2023, 11:00 ص</p>
+                        </div>
+                    </div>
+                    <div class="tx-right">
+                        <div class="tx-amount out">-4.900 ر.ع.</div>
+                        <div class="tx-status">مكتمل</div>
+                    </div>
+                </div>
+
+                <!-- Transaction 3 -->
+                <div class="transaction-item">
+                    <div class="tx-left">
+                        <div class="tx-icon in">
+                            <i class="fa-solid fa-building-columns"></i>
+                        </div>
+                        <div class="tx-info">
+                            <h4>راتب الشركة</h4>
+                            <p>24 أكتوبر 2023, 08:00 ص</p>
+                        </div>
+                    </div>
+                    <div class="tx-right">
+                        <div class="tx-amount in">+850.000 ر.ع.</div>
+                        <div class="tx-status">مكتمل</div>
+                    </div>
+                </div>
+
+                <!-- Transaction 4 -->
+                <div class="transaction-item">
+                    <div class="tx-left">
+                        <div class="tx-icon out">
+                            <i class="fa-solid fa-mug-hot"></i>
+                        </div>
+                        <div class="tx-info">
+                            <h4>Starbucks</h4>
+                            <p>20 أكتوبر 2023, 09:15 ص</p>
+                        </div>
+                    </div>
+                    <div class="tx-right">
+                        <div class="tx-amount out">-2.300 ر.ع.</div>
+                        <div class="tx-status">مكتمل</div>
+                    </div>
+                </div>
+
+                <!-- Transaction 5 -->
+                <div class="transaction-item">
+                    <div class="tx-left">
+                        <div class="tx-icon out">
+                            <i class="fa-solid fa-mobile-screen"></i>
+                        </div>
+                        <div class="tx-info">
+                            <h4>عمانتل (Omantel)</h4>
+                            <p>18 أكتوبر 2023, 02:45 م</p>
+                        </div>
+                    </div>
+                    <div class="tx-right">
+                        <div class="tx-amount out">-15.000 ر.ع.</div>
+                        <div class="tx-status">مكتمل</div>
+                    </div>
+                </div>
+
+                <!-- Transaction 6 -->
+                <div class="transaction-item">
+                    <div class="tx-left">
+                        <div class="tx-icon in">
+                            <i class="fa-solid fa-arrow-down-left"></i>
+                        </div>
+                        <div class="tx-info">
+                            <h4>تحويل من أحمد</h4>
+                            <p>15 أكتوبر 2023, 06:20 م</p>
+                        </div>
+                    </div>
+                    <div class="tx-right">
+                        <div class="tx-amount in">+50.000 ر.ع.</div>
+                        <div class="tx-status">مكتمل</div>
+                    </div>
+                </div>
+
+                <!-- Transaction 7 -->
+                <div class="transaction-item">
+                    <div class="tx-left">
+                        <div class="tx-icon out">
+                            <i class="fa-solid fa-taxi"></i>
+                        </div>
+                        <div class="tx-info">
+                            <h4>Uber</h4>
+                            <p>12 أكتوبر 2023, 08:10 م</p>
+                        </div>
+                    </div>
+                    <div class="tx-right">
+                        <div class="tx-amount out">-4.200 ر.ع.</div>
+                        <div class="tx-status">مكتمل</div>
+                    </div>
+                </div>
+
+                <!-- Transaction 8 -->
+                <div class="transaction-item">
+                    <div class="tx-left">
+                        <div class="tx-icon out">
+                            <i class="fa-solid fa-gas-pump"></i>
+                        </div>
+                        <div class="tx-info">
+                            <h4>Shell Oman</h4>
+                            <p>10 أكتوبر 2023, 01:00 م</p>
+                        </div>
+                    </div>
+                    <div class="tx-right">
+                        <div class="tx-amount out">-12.000 ر.ع.</div>
+                        <div class="tx-status">مكتمل</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div class="bottom-nav">
+            <a href="#" class="nav-item">
+                <i class="fa-solid fa-house"></i>
+                <span>الرئيسية</span>
+            </a>
+            <a href="#" class="nav-item active">
+                <i class="fa-solid fa-wallet"></i>
+                <span>المعاملات</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fa-solid fa-credit-card"></i>
+                <span>البطاقات</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fa-solid fa-user"></i>
+                <span>حسابي</span>
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>

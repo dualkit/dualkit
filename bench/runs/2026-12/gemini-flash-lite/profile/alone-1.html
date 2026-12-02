@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الملف الشخصي - تطبيق الدفع</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Cairo Font for Arabic -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#0F172A',
+                        accent: '#0284C7',
+                        uaeGold: '#D4AF37',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+        }
+        /* Hide scrollbar for Chrome, Safari and Opera */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        /* Hide scrollbar for IE, Edge and Firefox */
+        .no-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+    </style>
+</head>
+<body class="bg-slate-900 flex justify-center items-center min-h-screen p-0 sm:p-4">
+
+    <!-- Mobile Frame Container -->
+    <div class="w-full sm:w-[390px] h-screen sm:h-[844px] bg-slate-50 sm:rounded-[40px] shadow-2xl overflow-hidden flex flex-col relative border-0 sm:border-[8px] border-slate-800">
+        
+        <!-- iOS Status Bar Simulation -->
+        <div class="bg-primary text-white px-6 pt-3 pb-2 flex justify-between items-center text-xs select-none">
+            <span>۹:۴۱</span>
+            <div class="flex items-center space-x-2 space-x-reverse">
+                <i class="fa-solid fa-signal text-[10px]"></i>
+                <i class="fa-solid fa-wifi text-[10px]"></i>
+                <i class="fa-solid fa-battery-full text-sm"></i>
+            </div>
+        </div>
+
+        <!-- App Bar / Header -->
+        <div class="bg-primary text-white px-6 pb-6 pt-2 flex items-center justify-between shadow-md">
+            <button class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white/20 transition">
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+            <h1 class="text-lg font-bold">الملف الشخصي</h1>
+            <div class="w-10"></div> <!-- Spacer for symmetry -->
+        </div>
+
+        <!-- Main Scrollable Content -->
+        <div class="flex-1 overflow-y-auto no-scrollbar pb-8">
+            
+            <!-- Profile Banner & Avatar Section -->
+            <div class="bg-primary pt-2 pb-8 px-6 flex flex-col items-center relative rounded-b-[30px] shadow-lg">
+                <!-- UAE Flag badge subtle hint -->
+                <div class="absolute top-3 left-6 flex items-center space-x-1 space-x-reverse bg-white/10 px-3 py-1 rounded-full text-xs text-slate-200 backdrop-blur-sm">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                    <span>الإمارات العربية المتحدة</span>
+                </div>
+
+                <!-- Avatar -->
+                <div class="relative mt-4 mb-3">
+                    <div class="w-24 h-24 rounded-full bg-gradient-to-tr from-accent to-emerald-400 p-1 shadow-xl">
+                        <div class="w-full h-full bg-slate-200 rounded-full flex items-center justify-center text-primary text-2xl font-bold overflow-hidden">
+                            <!-- Placeholder Initials or Image -->
+                            <span class="text-3xl">ل.م</span>
+                        </div>
+                    </div>
+                    <button class="absolute bottom-0 right-0 bg-white text-primary p-2 rounded-full shadow-md hover:bg-slate-100 transition">
+                        <i class="fa-solid fa-camera text-xs"></i>
+                    </button>
+                </div>
+
+                <!-- Name & Email Preview -->
+                <h2 class="text-xl font-bold text-white mb-0.5">ليلى المنصوري</h2>
+                <p class="text-slate-300 text-sm">layla@example.com</p>
+            </div>
+
+            <!-- Personal Information & Financial Details -->
+            <div class="px-5 mt-6 space-y-4">
+                
+                <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider px-1">المعلومات الشخصية وحساب الدفع</h3>
+
+                <!-- Email Card -->
+                <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 flex items-center justify-between transition hover:shadow-md">
+                    <div class="flex items-center space-x-3 space-x-reverse">
+                        <div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center text-lg">
+                            <i class="fa-regular fa-envelope"></i>
+                        </div>
+                        <div>
+                            <span class="block text-xs text-slate-400">البريد الإلكتروني</span>
+                            <span class="text-sm font-semibold text-slate-800">layla@example.com</span>
+                        </div>
+                    </div>
+                    <button class="text-accent text-sm font-semibold hover:text-sky-700 flex items-center space-x-1 space-x-reverse bg-sky-50 px-3 py-1.5 rounded-lg transition">
+                        <i class="fa-solid fa-pen text-xs ml-1"></i>
+                        <span>تعديل</span>
+                    </button>
+                </div>
+
+                <!-- Phone Number Card -->
+                <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 flex items-center justify-between transition hover:shadow-md">
+                    <div class="flex items-center space-x-3 space-x-reverse">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <div>
+                            <span class="block text-xs text-slate-400">رقم الهاتف المتحرك</span>
+                            <span class="text-sm font-semibold text-slate-800 font-mono" dir="ltr">+971 50 123 4567</span>
+                        </div>
+                    </div>
+                    <button class="text-accent text-sm font-semibold hover:text-sky-700 flex items-center space-x-1 space-x-reverse bg-sky-50 px-3 py-1.5 rounded-lg transition">
+                        <i class="fa-solid fa-pen text-xs ml-1"></i>
+                        <span>تعديل</span>
+                    </button>
+                </div>
+
+                <!-- IBAN Card -->
+                <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 flex flex-col space-y-3 transition hover:shadow-md">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-3 space-x-reverse">
+                            <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-building-columns"></i>
+                            </div>
+                            <div>
+                                <span class="block text-xs text-slate-400">رقم الحساب المصرفي الدولي (IBAN)</span>
+                                <span class="text-xs font-bold text-slate-700">الإمارات (AE)</span>
+                            </div>
+                        </div>
+                        <button class="text-accent text-sm font-semibold hover:text-sky-700 flex items-center space-x-1 space-x-reverse bg-sky-50 px-3 py-1.5 rounded-lg transition">
+                            <i class="fa-solid fa-pen text-xs ml-1"></i>
+                            <span>تعديل</span>
+                        </button>
+                    </div>
+                    <!-- IBAN Value Box -->
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 flex items-center justify-between">
+                        <span class="font-mono text-sm font-bold text-slate-800 tracking-wider" dir="ltr">AE07 0331 2345 6789 0123 456</span>
+                        <button class="text-slate-400 hover:text-slate-600 text-xs">
+                            <i class="fa-regular fa-copy"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Additional Security / Settings links -->
+                <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider px-1 pt-2">الأمان والخصوصية</h3>
+                
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden divide-y divide-slate-100">
+                    <a href="#" class="p-4 flex items-center justify-between hover:bg-slate-50 transition">
+                        <div class="flex items-center space-x-3 space-x-reverse text-slate-700">
+                            <i class="fa-solid fa-lock text-slate-400 w-5"></i>
+                            <span class="text-sm font-medium">تغيير رمز المرور</span>
+                        </div>
+                        <i class="fa-solid fa-chevron-left text-xs text-slate-300"></i>
+                    </a>
+                    <a href="#" class="p-4 flex items-center justify-between hover:bg-slate-50 transition">
+                        <div class="flex items-center space-x-3 space-x-reverse text-slate-700">
+                            <i class="fa-solid fa-fingerprint text-slate-400 w-5"></i>
+                            <span class="text-sm font-medium">مصادقة البصمة والوجه</span>
+                        </div>
+                        <div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-250 ease-in">
+                            <input type="checkbox" checked name="toggle" id="toggle" class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 appearance-none cursor-pointer checked:right-5 right-5 checked:bg-accent"/>
+                            <label for="toggle" class="toggle-label block overflow-hidden h-5 rounded-full bg-slate-300 cursor-pointer"></label>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Logout Button -->
+                <div class="pt-2">
+                    <button class="w-full py-3.5 rounded-2xl border border-rose-100 text-rose-600 bg-rose-50/50 font-semibold text-sm hover:bg-rose-100/50 transition flex items-center justify-center space-x-2 space-x-reverse">
+                        <i class="fa-solid fa-arrow-right-from-bracket ml-2"></i>
+                        <span>تسجيل الخروج</span>
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Bottom Navigation Bar Simulation -->
+        <div class="bg-white border-t border-slate-200 py-3 px-6 flex justify-around items-center text-slate-400 text-xs">
+            <button class="flex flex-col items-center space-y-1 hover:text-accent transition">
+                <i class="fa-solid fa-house text-lg"></i>
+                <span>الرئيسية</span>
+            </button>
+            <button class="flex flex-col items-center space-y-1 hover:text-accent transition">
+                <i class="fa-solid fa-wallet text-lg"></i>
+                <span>المحافظ</span>
+            </button>
+            <button class="flex flex-col items-center space-y-1 hover:text-accent transition">
+                <i class="fa-solid fa-arrow-right-arrow-left text-lg"></i>
+                <span>التحويلات</span>
+            </button>
+            <button class="flex flex-col items-center space-y-1 text-accent font-semibold transition">
+                <i class="fa-solid fa-user text-lg"></i>
+                <span>حسابي</span>
+            </button>
+        </div>
+
+        <!-- iPhone Home Indicator Bar -->
+        <div class="bg-white pb-2 pt-1 flex justify-center">
+            <div class="w-32 h-1 bg-slate-300 rounded-full"></div>
+        </div>
+
+    </div>
+
+</body>
+</html>

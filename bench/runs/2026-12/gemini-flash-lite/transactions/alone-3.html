@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محفظتي - المعاملات</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts - Cairo -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        omanGreen: '#005A36',
+                        omanRed: '#CE1126',
+                        omanGold: '#D4AF37',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-900 font-cairo flex items-center justify-center min-h-screen p-0 sm:p-4">
+
+    <!-- Phone Frame -->
+    <div class="w-full sm:w-[390px] h-screen sm:h-[844px] bg-slate-50 sm:rounded-[40px] shadow-2xl flex flex-col overflow-hidden relative border-0 sm:border-8 sm:border-slate-800">
+        
+        <!-- Status Bar (Mockup) -->
+        <div class="bg-omanGreen text-white px-6 pt-3 pb-2 flex justify-between items-center text-xs">
+            <span>9:41</span>
+            <div class="flex items-center space-x-2 space-x-reverse">
+                <i class="fa-solid fa-signal"></i>
+                <i class="fa-solid fa-wifi"></i>
+                <i class="fa-solid fa-battery-full"></i>
+            </div>
+        </div>
+
+        <!-- App Header -->
+        <header class="bg-omanGreen text-white px-6 pb-6 pt-2 rounded-b-[30px] shadow-md z-10">
+            <div class="flex justify-between items-center mb-4">
+                <button class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white/20 transition">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+                <h1 class="text-lg font-bold">سجل المعاملات</h1>
+                <button class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white/20 transition">
+                    <i class="fa-solid fa-search"></i>
+                </button>
+            </div>
+
+            <!-- Balance Card -->
+            <div class="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/10">
+                <p class="text-xs text-emerald-100 font-medium">الرصيد الإجمالي</p>
+                <div class="flex items-baseline justify-between mt-1">
+                    <h2 class="text-2xl font-black tracking-tight">١,٤٥,٨١٠</h2>
+                    <span class="text-xs font-bold text-omanGold">ر.ع.</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Filter Section -->
+        <div class="px-6 py-4 flex justify-between items-center bg-slate-50">
+            <h3 class="font-bold text-slate-800 text-sm">المعاملات الأخيرة</h3>
+            
+            <!-- Filter Dropdown Button -->
+            <div class="relative">
+                <button class="flex items-center space-x-2 space-x-reverse bg-white border border-slate-200 px-3 py-1.5 rounded-full text-xs font-semibold text-slate-700 shadow-sm hover:bg-slate-100 transition">
+                    <i class="fa-solid fa-filter text-omanGreen ml-1.5"></i>
+                    <span>هذا الشهر</span>
+                    <i class="fa-solid fa-chevron-down text-[10px] text-slate-400 mr-1"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Transactions List -->
+        <div class="flex-1 px-6 overflow-y-auto pb-6 space-y-3">
+
+            <!-- Transaction 1 -->
+            <div class="bg-white p-3.5 rounded-2xl shadow-sm border border-slate-100 flex items-center justify-between hover:shadow-md transition">
+                <div class="flex items-center space-x-3 space-x-reverse">
+                    <div class="w-11 h-11 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center text-lg shrink-0">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-slate-800 text-sm">Lulu Hypermarket</h4>
+                        <p class="text-[11px] text-slate-400 mt-0.5">٢٨ أكتوبر ٢٠٢٣، ٠٧:٣٠ م</p>
+                    </div>
+                </div>
+                <div class="text-left">
+                    <span class="text-red-600 font-bold text-sm block">-٣٥.٢٥٠</span>
+                    <span class="text-[10px] text-slate-400">ر.ع.</span>
+                </div>
+            </div>
+
+            <!-- Transaction 2 -->
+            <div class="bg-white p-3.5 rounded-2xl shadow-sm border border-slate-100 flex items-center justify-between hover:shadow-md transition">
+                <div class="flex items-center space-x-3 space-x-reverse">
+                    <div class="w-11 h-11 rounded-xl bg-red-50 text-red-600 flex items-center justify-center text-lg shrink-0">
+                        <i class="fa-solid fa-tv"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-slate-800 text-sm">Netflix</h4>
+                        <p class="text-[11px] text-slate-400 mt-0.5">٢٥ أكتوبر ٢٠٢٣، ١١:٠٠ ص</p>
+                    </div>
+                </div>
+                <div class="text-left">
+                    <span class="text-red-600 font-bold text-sm block">-٤.٢٠٠</span>
+                    <span class="text-[10px] text-slate-400">ر.ع.</span>
+                </div>
+            </div>
+
+            <!-- Transaction 3 -->
+            <div class="bg-white p-3.5 rounded-2xl shadow-sm border border-slate-100 flex items-center justify-between hover:shadow-md transition">
+                <div class="flex items-center space-x-3 space-x-reverse">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg shrink-0">
+                        <i class="fa-solid fa-building-columns"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-slate-800 text-sm">راتب الشركة</h4>
+                        <p class="text-[11px] text-slate-400 mt-0.5">٢٤ أكتوبر ٢٠٢٣، ٠٩:٠٠ ص</p>
+                    </div>
+                </div>
+                <div class="text-left">
+                    <span class="text-emerald-600 font-bold text-sm block">+٨٥٠.٠٠٠</span>
+                    <span class="text-[10px] text-slate-400">ر.ع.</span>
+                </div>
+            </div>
+
+            <!-- Transaction 4 -->
+            <div class="bg-white p-3.5 rounded-2xl shadow-sm border border-slate-100 flex items-center justify-between hover:shadow-md transition">
+                <div class="flex items-center space-x-3 space-x-reverse">
+                    <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-lg shrink-0">
+                        <i class="fa-solid fa-gas-pump"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-slate-800 text-sm">Shell Oman</h4>
+                        <p class="text-[11px] text-slate-400 mt-0.5">٢٠ أكتوبر ٢٠٢٣، ٠٤:١٥ م</p>
+                    </div>
+                </div>
+                <div class="text-left">
+                    <span class="text-red-600 font-bold text-sm block">-١٢.٠٠٠</span>
+                    <span class="text-[10px] text-slate-400">ر.ع.</span>
+                </div>
+            </div>
+
+            <!-- Transaction 5 -->
+            <div class="bg-white p-3.5 rounded-2xl shadow-sm border border-slate-100 flex items-center justify-between hover:shadow-md transition">
+                <div class="flex items-center space-x-3 space-x-reverse">
+                    <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-lg shrink-0">
+                        <i class="fa-solid fa-utensils"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-slate-800 text-sm">مطعم الشوكة الذهبية</h4>
+                        <p class="text-[11px] text-slate-400 mt-0.5">١٨ أكتوبر ٢٠٢٣، ٠٢:٢٠ م</p>
+                    </div>
+                </div>
+                <div class="text-left">
+                    <span class="text-red-600 font-bold text-sm block">-٦.٧٥٠</span>
+                    <span class="text-[10px] text-slate-400">ر.ع.</span>
+                </div>
+            </div>
+
+            <!-- Transaction 6 -->
+            <div class="bg-white p-3.5 rounded-2xl shadow-sm border border-slate-100 flex items-center justify-between hover:shadow-md transition">
+                <div class="flex items-center space-x-3 space-x-reverse">
+                    <div class="w-11 h-11 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-lg shrink-0">
+                        <i class="fa-brands fa-apple"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-slate-800 text-sm">Apple Services</h4>
+                        <p class="text-[11px] text-slate-400 mt-0.5">١٥ أكتوبر ٢٠٢٣، ٠١:١٠ ص</p>
+                    </div>
+                </div>
+                <div class="text-left">
+                    <span class="text-red-600 font-bold text-sm block">-٢.٩٩٠</span>
+                    <span class="text-[10px] text-slate-400">ر.ع.</span>
+                </div>
+            </div>
+
+            <!-- Transaction 7 -->
+            <div class="bg-white p-3.5 rounded-2xl shadow-sm border border-slate-100 flex items-center justify-between hover:shadow-md transition">
+                <div class="flex items-center space-x-3 space-x-reverse">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg shrink-0">
+                        <i class="fa-solid fa-money-bill-transfer"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-slate-800 text-sm">تحويل من أحمد</h4>
+                        <p class="text-[11px] text-slate-400 mt-0.5">١٠ أكتوبر ٢٠٢٣، ١٠:٠٠ ص</p>
+                    </div>
+                </div>
+                <div class="text-left">
+                    <span class="text-emerald-600 font-bold text-sm block">+٥٠.٠٠٠</span>
+                    <span class="text-[10px] text-slate-400">ر.ع.</span>
+                </div>
+            </div>
+
+            <!-- Transaction 8 -->
+            <div class="bg-white p-3.5 rounded-2xl shadow-sm border border-slate-100 flex items-center justify-between hover:shadow-md transition">
+                <div class="flex items-center space-x-3 space-x-reverse">
+                    <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center text-lg shrink-0">
+                        <i class="fa-solid fa-mug-hot"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-slate-800 text-sm">Caribou Coffee</h4>
+                        <p class="text-[11px] text-slate-400 mt-0.5">٠٥ أكتوبر ٢٠٢٣، ٠٨:٤٥ ص</p>
+                    </div>
+                </div>
+                <div class="text-left">
+                    <span class="text-red-600 font-bold text-sm block">-٢.٣٠٠</span>
+                    <span class="text-[10px] text-slate-400">ر.ع.</span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Bottom Navigation Bar -->
+        <nav class="bg-white border-t border-slate-100 py-3 px-6 flex justify-around items-center text-slate-400 text-xs">
+            <button class="flex flex-col items-center space-y-1 hover:text-omanGreen transition">
+                <i class="fa-solid fa-house text-base"></i>
+                <span>الرئيسية</span>
+            </button>
+            <button class="flex flex-col items-center space-y-1 text-omanGreen">
+                <i class="fa-solid fa-wallet text-base"></i>
+                <span>المعاملات</span>
+            </button>
+            <button class="flex flex-col items-center space-y-1 hover:text-omanGreen transition">
+                <i class="fa-solid fa-qrcode text-base"></i>
+                <span>مسح</span>
+            </button>
+            <button class="flex flex-col items-center space-y-1 hover:text-omanGreen transition">
+                <i class="fa-solid fa-gear text-base"></i>
+                <span>الإعدادات</span>
+            </button>
+        </nav>
+
+        <!-- Home Indicator (iPhone style) -->
+        <div class="bg-white pb-2 pt-1 flex justify-center">
+            <div class="w-32 h-1 bg-slate-300 rounded-full"></div>
+        </div>
+
+    </div>
+
+</body>
+</html>

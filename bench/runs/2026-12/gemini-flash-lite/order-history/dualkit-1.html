@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سجل الطلبات - المتجر السعودي</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :lang(ar) {
+            --type-label-size: 14px;
+            --type-caption-size: 14px;
+            --type-body-size: 16px;
+            letter-spacing: 0;
+            text-transform: none;
+            font-style: normal;
+            line-height: 1.7;
+            font-family: 'IBM Plex Sans Arabic', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #0f172a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #1e293b;
+        }
+
+        .phone-frame {
+            width: 100%;
+            max-width: 412px;
+            height: 100vh;
+            max-height: 844px;
+            background: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+        }
+
+        @media (min-width: 413px) {
+            .phone-frame {
+                border-radius: 40px;
+                border: 12px solid #334155;
+                box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        /* App Header */
+        .app-header {
+            background: #ffffff;
+            padding: 20px 20px 16px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .app-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .back-btn {
+            background: #f1f5f9;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #475569;
+        }
+
+        /* Filter Tabs */
+        .filter-tabs {
+            background: #ffffff;
+            padding: 0 20px 12px;
+            display: flex;
+            gap: 8px;
+            border-bottom: 1px solid #e2e8f0;
+            overflow-x: auto;
+        }
+
+        .tab {
+            background: #f1f5f9;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #64748b;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s;
+        }
+
+        .tab.active {
+            background: #0f172a;
+            color: #ffffff;
+        }
+
+        /* Orders Container */
+        .orders-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        /* Order Card */
+        .order-card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .order-id {
+            font-weight: 600;
+            font-size: 15px;
+            color: #0f172a;
+        }
+
+        /* Status Badges */
+        .badge {
+            font-size: 14px;
+            font-weight: 500;
+            padding: 4px 10px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .badge-delivered {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .badge-shipping {
+            background: #fef9c3;
+            color: #854d0e;
+        }
+
+        .badge-cancelled {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        /* Order Details Body */
+        .order-body {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-size: 14px;
+            color: #475569;
+        }
+
+        .order-date-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .date-icon {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        .order-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 10px;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        .order-total-label {
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        .order-total-amount {
+            font-weight: 700;
+            font-size: 16px;
+            color: #0f172a;
+        }
+
+        /* Bottom Nav */
+        .bottom-nav {
+            background: #ffffff;
+            border-top: 1px solid #e2e8f0;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            background: none;
+            border: none;
+            color: #94a3b8;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .nav-item.active {
+            color: #0f172a;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="phone-frame">
+        <!-- Header -->
+        <header class="app-header">
+            <h1 class="app-title">سجل الطلبات</h1>
+            <button class="back-btn" aria-label="رجوع">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-directional"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+        </header>
+
+        <!-- Filter Tabs -->
+        <div class="filter-tabs">
+            <button class="tab active">الكل (٤)</button>
+            <button class="tab">قيد التوصيل (١)</button>
+            <button class="tab">المكتملة (٢)</button>
+            <button class="tab">الملغاة (١)</button>
+        </div>
+
+        <!-- Orders List -->
+        <main class="orders-list">
+            
+            <!-- Order 1: On the way -->
+            <article class="order-card">
+                <div class="order-header">
+                    <span class="order-id"><bdi dir="ltr">#SA-48592</bdi></span>
+                    <span class="badge badge-shipping">قيد التوصيل</span>
+                </div>
+                <div class="order-body">
+                    <div class="order-date-row">
+                        <span>الميلادي:</span>
+                        <bdi dir="ltr">18 مايو 2024</bdi>
+                    </div>
+                    <div class="order-date-row">
+                        <span>الهجري:</span>
+                        <bdi dir="ltr">١٠ ذو القعدة ١٤٤٥ هـ</bdi>
+                    </div>
+                </div>
+                <div class="order-footer">
+                    <span class="order-total-label">إجمالي الطلب</span>
+                    <span class="order-total-amount"><bdi dir="ltr">1,250.50 ر.س</bdi></span>
+                </div>
+            </article>
+
+            <!-- Order 2: Delivered -->
+            <article class="order-card">
+                <div class="order-header">
+                    <span class="order-id"><bdi dir="ltr">#SA-48210</bdi></span>
+                    <span class="badge badge-delivered">تم التوصيل</span>
+                </div>
+                <div class="order-body">
+                    <div class="order-date-row">
+                        <span>الميلادي:</span>
+                        <bdi dir="ltr">12 مايو 2024</bdi>
+                    </div>
+                    <div class="order-date-row">
+                        <span>الهجري:</span>
+                        <bdi dir="ltr">٤ ذو القعدة ١٤٤٥ هـ</bdi>
+                    </div>
+                </div>
+                <div class="order-footer">
+                    <span class="order-total-label">إجمالي الطلب</span>
+                    <span class="order-total-amount"><bdi dir="ltr">349.00 ر.س</bdi></span>
+                </div>
+            </article>
+
+            <!-- Order 3: Delivered -->
+            <article class="order-card">
+                <div class="order-header">
+                    <span class="order-id"><bdi dir="ltr">#SA-46931</bdi></span>
+                    <span class="badge badge-delivered">تم التوصيل</span>
+                </div>
+                <div class="order-body">
+                    <div class="order-date-row">
+                        <span>الميلادي:</span>
+                        <bdi dir="ltr">15 أبريل 2024</bdi>
+                    </div>
+                    <div class="order-date-row">
+                        <span>الهجري:</span>
+                        <bdi dir="ltr">٦ شوال ١٤٤٥ هـ</bdi>
+                    </div>
+                </div>
+                <div class="order-footer">
+                    <span class="order-total-label">إجمالي الطلب</span>
+                    <span class="order-total-amount"><bdi dir="ltr">420.00 ر.س</bdi></span>
+                </div>
+            </article>
+
+            <!-- Order 4: Cancelled -->
+            <article class="order-card">
+                <div class="order-header">
+                    <span class="order-id"><bdi dir="ltr">#SA-47104</bdi></span>
+                    <span class="badge badge-cancelled">ملغي</span>
+                </div>
+                <div class="order-body">
+                    <div class="order-date-row">
+                        <span>الميلادي:</span>
+                        <bdi dir="ltr">28 أبريل 2024</bdi>
+                    </div>
+                    <div class="order-date-row">
+                        <span>الهجري:</span>
+                        <bdi dir="ltr">١٩ شوال ١٤٤٥ هـ</bdi>
+                    </div>
+                </div>
+                <div class="order-footer">
+                    <span class="order-total-label">إجمالي الطلب</span>
+                    <span class="order-total-amount"><bdi dir="ltr">89.00 ر.س</bdi></span>
+                </div>
+            </article>
+
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-item">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                <span>الرئيسية</span>
+            </button>
+            <button class="nav-item active">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                <span>الطلبات</span>
+            </button>
+            <button class="nav-item">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                <span>حسابي</span>
+            </button>
+        </nav>
+    </div>
+
+</body>
+</html>

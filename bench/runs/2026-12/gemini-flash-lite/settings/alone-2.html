@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إعدادات الحساب - بنك البحرين</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts - Cairo -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        bank: {
+                            primary: '#0A2540',
+                            accent: '#00A896',
+                            light: '#F4F7F6',
+                            border: '#E2E8F0'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+        }
+        /* Custom Toggle Switch styling */
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #00A896;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #00A896;
+        }
+    </style>
+</head>
+<body class="bg-slate-900 flex justify-center items-center min-h-screen p-0 sm:p-4">
+
+    <!-- Phone Frame Container -->
+    <div class="w-full max-w-[412px] h-[847px] bg-bank-light rounded-none sm:rounded-[40px] shadow-2xl overflow-hidden flex flex-col relative border-0 sm:border-8 sm:border-slate-800">
+        
+        <!-- Mobile Status Bar -->
+        <div class="bg-bank-primary text-white px-6 pt-3 pb-2 flex justify-between items-center text-xs select-none">
+            <span>9:41</span>
+            <div class="flex items-center space-x-2 space-x-reverse">
+                <i class="fa-solid fa-signal"></i>
+                <i class="fa-solid fa-wifi"></i>
+                <i class="fa-solid fa-battery-full text-sm"></i>
+            </div>
+        </div>
+
+        <!-- App Header -->
+        <div class="bg-bank-primary text-white px-6 pb-6 pt-3 flex items-center justify-between shadow-md">
+            <button class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white/20 transition">
+                <i class="fa-solid fa-arrow-right text-lg"></i>
+            </button>
+            <h1 class="text-lg font-bold">الإعدادات</h1>
+            <div class="w-10"></div> <!-- Spacer for alignment -->
+        </div>
+
+        <!-- Scrollable Content Area -->
+        <div class="flex-1 overflow-y-auto px-4 py-6 space-y-6">
+
+            <!-- Group 1: Account (الحساب) -->
+            <div>
+                <h2 class="text-xs font-bold text-slate-400 mb-2 px-2 uppercase tracking-wider">الحساب</h2>
+                <div class="bg-white rounded-2xl shadow-sm border border-bank-border overflow-hidden divide-y divide-bank-border">
+                    
+                    <!-- Name Row -->
+                    <div class="flex items-center justify-between p-4 hover:bg-slate-50 transition cursor-pointer">
+                        <div class="flex items-center space-x-3 space-x-reverse">
+                            <div class="w-10 h-10 rounded-xl bg-teal-50 text-bank-accent flex items-center justify-center">
+                                <i class="fa-regular fa-user text-lg"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-400">الاسم الكامل</p>
+                                <p class="text-sm font-bold text-bank-primary">محمد أحمد آل خليفة</p>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-left text-slate-300 text-sm"></i>
+                    </div>
+
+                    <!-- Phone Row -->
+                    <div class="flex items-center justify-between p-4 hover:bg-slate-50 transition cursor-pointer">
+                        <div class="flex items-center space-x-3 space-x-reverse">
+                            <div class="w-10 h-10 rounded-xl bg-teal-50 text-bank-accent flex items-center justify-center">
+                                <i class="fa-solid fa-phone text-lg"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-400">رقم الهاتف المحمول</p>
+                                <p class="text-sm font-bold text-bank-primary" dir="ltr">+973 3600 1234</p>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-left text-slate-300 text-sm"></i>
+                    </div>
+
+                    <!-- Language Row -->
+                    <div class="flex items-center justify-between p-4 hover:bg-slate-50 transition cursor-pointer">
+                        <div class="flex items-center space-x-3 space-x-reverse">
+                            <div class="w-10 h-10 rounded-xl bg-teal-50 text-bank-accent flex items-center justify-center">
+                                <i class="fa-solid fa-globe text-lg"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-400">لغة التطبيق</p>
+                                <p class="text-sm font-bold text-bank-primary">العربية</p>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-left text-slate-300 text-sm"></i>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Group 2: Security (الأمان) -->
+            <div>
+                <h2 class="text-xs font-bold text-slate-400 mb-2 px-2 uppercase tracking-wider">الأمان</h2>
+                <div class="bg-white rounded-2xl shadow-sm border border-bank-border overflow-hidden divide-y divide-bank-border">
+                    
+                    <!-- Face ID Toggle -->
+                    <div class="flex items-center justify-between p-4">
+                        <div class="flex items-center space-x-3 space-x-reverse">
+                            <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+                                <i class="fa-solid fa-face-recognition text-lg"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold text-bank-primary">بصمة الوجه</p>
+                                <p class="text-xs text-slate-400">تسجيل الدخول السريع والآمن</p>
+                            </div>
+                        </div>
+                        <!-- Toggle Switch -->
+                        <div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+                            <input type="checkbox" name="faceid" id="faceid" checked class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer rtl:right-0 checked:rtl:left-0 transition-all duration-300"/>
+                            <label for="faceid" class="toggle-label block overflow-hidden h-6 rounded-full bg-slate-300 cursor-pointer transition-colors duration-300"></label>
+                        </div>
+                    </div>
+
+                    <!-- Two-Step Login Toggle -->
+                    <div class="flex items-center justify-between p-4">
+                        <div class="flex items-center space-x-3 space-x-reverse">
+                            <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+                                <i class="fa-solid fa-shield-halved text-lg"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold text-bank-primary">تسجيل الدخول على مرحلتين</p>
+                                <p class="text-xs text-slate-400">حماية إضافية لحسابك المصرفي</p>
+                            </div>
+                        </div>
+                        <!-- Toggle Switch -->
+                        <div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+                            <input type="checkbox" name="twostep" id="twostep" checked class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer rtl:right-0 checked:rtl:left-0 transition-all duration-300"/>
+                            <label for="twostep" class="toggle-label block overflow-hidden h-6 rounded-full bg-slate-300 cursor-pointer transition-colors duration-300"></label>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Group 3: Notifications (الإشعارات) -->
+            <div>
+                <h2 class="text-xs font-bold text-slate-400 mb-2 px-2 uppercase tracking-wider">الإشعارات</h2>
+                <div class="bg-white rounded-2xl shadow-sm border border-bank-border overflow-hidden divide-y divide-bank-border">
+                    
+                    <!-- Transfers Toggle -->
+                    <div class="flex items-center justify-between p-4">
+                        <div class="flex items-center space-x-3 space-x-reverse">
+                            <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+                                <i class="fa-solid fa-arrow-right-arrow-left text-base"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold text-bank-primary">التحويلات</p>
+                                <p class="text-xs text-slate-400">تنبيهات الإيداع والاستلام</p>
+                            </div>
+                        </div>
+                        <!-- Toggle Switch -->
+                        <div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+                            <input type="checkbox" name="transfers" id="transfers" checked class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer rtl:right-0 checked:rtl:left-0 transition-all duration-300"/>
+                            <label for="transfers" class="toggle-label block overflow-hidden h-6 rounded-full bg-slate-300 cursor-pointer transition-colors duration-300"></label>
+                        </div>
+                    </div>
+
+                    <!-- Offers Toggle -->
+                    <div class="flex items-center justify-between p-4">
+                        <div class="flex items-center space-x-3 space-x-reverse">
+                            <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+                                <i class="fa-solid fa-percent text-base"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold text-bank-primary">العروض</p>
+                                <p class="text-xs text-slate-400">عروض القروض والبطاقات الحصرية</p>
+                            </div>
+                        </div>
+                        <!-- Toggle Switch -->
+                        <div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+                            <input type="checkbox" name="offers" id="offers" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer rtl:right-0 checked:rtl:left-0 transition-all duration-300"/>
+                            <label for="offers" class="toggle-label block overflow-hidden h-6 rounded-full bg-slate-300 cursor-pointer transition-colors duration-300"></label>
+                        </div>
+                    </div>
+
+                    <!-- Statements Toggle -->
+                    <div class="flex items-center justify-between p-4">
+                        <div class="flex items-center space-x-3 space-x-reverse">
+                            <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+                                <i class="fa-regular fa-file-lines text-lg"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold text-bank-primary">كشوفات الحساب</p>
+                                <p class="text-xs text-slate-400">إشعار صدور الكشف الشهري</p>
+                            </div>
+                        </div>
+                        <!-- Toggle Switch -->
+                        <div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+                            <input type="checkbox" name="statements" id="statements" checked class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer rtl:right-0 checked:rtl:left-0 transition-all duration-300"/>
+                            <label for="statements" class="toggle-label block overflow-hidden h-6 rounded-full bg-slate-300 cursor-pointer transition-colors duration-300"></label>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- App Version & Logout info -->
+            <div class="pt-2 pb-6 text-center space-y-3">
+                <button class="w-full py-3 px-4 rounded-2xl bg-red-50 text-red-600 font-bold text-sm hover:bg-red-100 transition flex items-center justify-center space-x-2 space-x-reverse">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                    <span>تسجيل الخروج</span>
+                </button>
+                <p class="text-xs text-slate-400">الإصدار 3.8.2 (492)</p>
+            </div>
+
+        </div>
+
+        <!-- Bottom Home Indicator (iOS style) -->
+        <div class="bg-bank-light py-2 flex justify-center items-center">
+            <div class="w-32 h-1 bg-slate-300 rounded-full"></div>
+        </div>
+
+    </div>
+
+</body>
+</html>

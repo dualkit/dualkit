@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-type, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>تطبيق البقالة - إضافة عنوان التوصيل</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts - Cairo -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        grocery: {
+                            50: '#f0fdf4',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex justify-center items-center min-h-screen p-0 sm:p-4">
+
+    <!-- Phone Container -->
+    <div class="w-full sm:max-w-md bg-white min-h-screen sm:min-h-[800px] sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden relative">
+        
+        <!-- App Header -->
+        <header class="bg-white border-b border-gray-100 px-4 py-4 flex items-center justify-between sticky top-0 z-10">
+            <button class="text-gray-600 hover:text-black">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                </svg>
+            </button>
+            <h1 class="text-lg font-bold text-gray-800">عنوان التوصيل</h1>
+            <div class="w-6"></div> <!-- Spacer for alignment -->
+        </header>
+
+        <!-- Form Body -->
+        <main class="flex-1 overflow-y-auto p-5 pb-24">
+            
+            <!-- Map Pin Banner / Simulation -->
+            <div class="bg-grocery-50 border border-grocery-500/30 rounded-2xl p-4 mb-6 flex items-center gap-3">
+                <div class="bg-grocery-500 text-white p-2.5 rounded-xl shadow-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                </div>
+                <div>
+                    <h2 class="text-sm font-bold text-gray-800">تحديد الموقع الحالي</h2>
+                    <p class="text-xs text-gray-500">نستخدم موقعك لتوصيل طلبك بأسرع وقت</p>
+                </div>
+            </div>
+
+            <form id="addressForm" class="space-y-4">
+                
+                <!-- Emirate Picker -->
+                <div>
+                    <label class="block text-xs font-semibold text-gray-600 mb-1.5">الإمارة</label>
+                    <div class="relative">
+                        <select name="emirate" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3.5 text-gray-800 text-sm focus:outline-none focus:border-grocery-500 focus:bg-white transition-all appearance-none">
+                            <option value="Dubai" selected>دبي (Dubai)</option>
+                            <option value="Abu Dhabi">أبوظبي (Abu Dhabi)</option>
+                            <option value="Sharjah">الشارقة (Sharjah)</option>
+                            <option value="Ajman">عجمان (Ajman)</option>
+                            <option value="Ras Al Khaimah">رأس الخيمة (Ras Al Khaimah)</option>
+                            <option value="Fujairah">الفجيرة (Fujairah)</option>
+                            <option value="Umm Al Quwain">أم القيوين (Umm Al Quwain)</option>
+                        </select>
+                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-500">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Area / Neighborhood -->
+                <div>
+                    <label class="block text-xs font-semibold text-gray-600 mb-1.5">المنطقة / الحي</label>
+                    <input type="text" placeholder="مثال: دبي مارينا، البرشاء، داون تاون" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3.5 text-gray-800 text-sm focus:outline-none focus:border-grocery-500 focus:bg-white transition-all">
+                </div>
+
+                <!-- Street -->
+                <div>
+                    <label class="block text-xs font-semibold text-gray-600 mb-1.5">الشارع</label>
+                    <input type="text" placeholder="مثال: شارع الشيخ زايد، شارع المرقبات" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3.5 text-gray-800 text-sm focus:outline-none focus:border-grocery-500 focus:bg-white transition-all">
+                </div>
+
+                <!-- Building or Villa -->
+                <div>
+                    <label class="block text-xs font-semibold text-gray-600 mb-1.5">رقم المبنى أو الفيلا</label>
+                    <input type="text" placeholder="مثال: مبنى 4، شقة 302 أو فيﻼ 12" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3.5 text-gray-800 text-sm focus:outline-none focus:border-grocery-500 focus:bg-white transition-all">
+                </div>
+
+                <!-- Makani Number -->
+                <div>
+                    <div class="flex justify-between items-center mb-1.5">
+                        <label class="block text-xs font-semibold text-gray-600">رقم المكاني (Makani)</label>
+                        <span class="text-[10px] text-grocery-600 font-medium bg-grocery-50 px-2 py-0.5 rounded-full">اختياري لدقة أسرع</span>
+                    </div>
+                    <input type="text" inputmode="numeric" placeholder="مثال: 30049 98312" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3.5 text-gray-800 text-sm focus:outline-none focus:border-grocery-500 focus:bg-white transition-all tracking-wider">
+                </div>
+
+                <!-- Phone Number -->
+                <div>
+                    <label class="block text-xs font-semibold text-gray-600 mb-1.5">رقم الهاتف المتحرك</label>
+                    <div class="flex">
+                        <span class="inline-flex items-center px-3.5 rounded-r-xl border border-l-0 border-gray-200 bg-gray-50 text-gray-500 text-sm font-medium">
+                            +971
+                        </span>
+                        <input type="tel" placeholder="050 123 4567" class="flex-1 bg-gray-50 border border-gray-200 rounded-l-xl px-4 py-3.5 text-gray-800 text-sm focus:outline-none focus:border-grocery-500 focus:bg-white transition-all">
+                    </div>
+                </div>
+
+            </form>
+        </main>
+
+        <!-- Fixed Bottom CTA -->
+        <footer class="absolute bottom-0 left-0 right-0 bg-white border-t border-gray-100 p-4 shadow-lg">
+            <button type="submit" form="addressForm" class="w-full bg-grocery-500 hover:bg-grocery-600 active:scale-[0.98] transition-all text-white font-bold py-4 rounded-xl shadow-lg shadow-grocery-500/25 flex items-center justify-center gap-2 text-base">
+                <span>حفظ العنوان</span>
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transform rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+            </button>
+        </footer>
+
+    </div>
+
+</body>
+</html>

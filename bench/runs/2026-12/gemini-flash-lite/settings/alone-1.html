@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إعدادات الحساب - بنك البحرين</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts (Cairo for professional Arabic UI) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        bankBlue: '#0F2942',
+                        bankGold: '#C5A059',
+                        bankLight: '#F4F6F9',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+        }
+        /* Custom Toggle Switch */
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #0F2942;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #0F2942;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex justify-center items-center min-h-screen p-0 sm:p-4">
+
+    <!-- Phone Frame Container -->
+    <div class="w-full sm:w-[390px] h-screen sm:h-[844px] bg-bankLight sm:rounded-[40px] shadow-2xl flex flex-col overflow-hidden relative border-0 sm:border-8 sm:border-gray-800">
+
+        <!-- Mobile Status Bar -->
+        <div class="bg-bankBlue text-white px-6 py-3 flex justify-between items-center text-sm">
+            <span class="font-semibold">09:41</span>
+            <div class="flex items-center space-x-2 space-x-reverse">
+                <i class="fa-solid fa-signal text-xs"></i>
+                <i class="fa-solid fa-wifi text-xs"></i>
+                <i class="fa-solid fa-battery-full text-sm"></i>
+            </div>
+        </div>
+
+        <!-- App Header -->
+        <div class="bg-bankBlue text-white px-6 pb-6 pt-2 flex items-center justify-between shadow-md">
+            <button class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition">
+                <i class="fa-solid fa-arrow-right text-lg"></i>
+            </button>
+            <h1 class="text-lg font-bold">الإعدادات</h1>
+            <div class="w-10"></div> <!-- Spacer for symmetry -->
+        </div>
+
+        <!-- Settings Scrollable Content -->
+        <div class="flex-1 overflow-y-auto px-4 py-6 space-y-6">
+
+            <!-- Group 1: Account -->
+            <div>
+                <h2 class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2 px-2">الحساب</h2>
+                <div class="bg-white rounded-2xl shadow-sm overflow-hidden divide-y divide-gray-100">
+                    
+                    <!-- Name Row -->
+                    <div class="flex items-center justify-between p-4 hover:bg-gray-50 transition cursor-pointer">
+                        <div class="flex items-center space-x-3 space-x-reverse">
+                            <div class="w-9 h-9 rounded-xl bg-bankBlue/10 text-bankBlue flex items-center justify-center">
+                                <i class="fa-regular fa-user"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-semibold text-gray-800">الاسم الكامل</p>
+                                <p class="text-xs text-gray-500">محمد أحمد عبدالله</p>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-left text-gray-400 text-xs"></i>
+                    </div>
+
+                    <!-- Phone Row -->
+                    <div class="flex items-center justify-between p-4 hover:bg-gray-50 transition cursor-pointer">
+                        <div class="flex items-center space-x-3 space-x-reverse">
+                            <div class="w-9 h-9 rounded-xl bg-bankBlue/10 text-bankBlue flex items-center justify-center">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-semibold text-gray-800">رقم الهاتف المحمول</p>
+                                <p class="text-xs text-gray-500 font-mono" dir="ltr">+973 3600 1234</p>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-left text-gray-400 text-xs"></i>
+                    </div>
+
+                    <!-- Language Row -->
+                    <div class="flex items-center justify-between p-4 hover:bg-gray-50 transition cursor-pointer">
+                        <div class="flex items-center space-x-3 space-x-reverse">
+                            <div class="w-9 h-9 rounded-xl bg-bankBlue/10 text-bankBlue flex items-center justify-center">
+                                <i class="fa-solid fa-globe"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-semibold text-gray-800">لغة التطبيق</p>
+                                <p class="text-xs text-gray-500">العربية</p>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-left text-gray-400 text-xs"></i>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Group 2: Security -->
+            <div>
+                <h2 class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2 px-2">الأمان</h2>
+                <div class="bg-white rounded-2xl shadow-sm overflow-hidden divide-y divide-gray-100">
+                    
+                    <!-- Face ID Toggle -->
+                    <div class="flex items-center justify-between p-4">
+                        <div class="flex items-center space-x-3 space-x-reverse">
+                            <div class="w-9 h-9 rounded-xl bg-bankBlue/10 text-bankBlue flex items-center justify-center">
+                                <i class="fa-solid fa-face-recognition"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-semibold text-gray-800">معرف الوجه (Face ID)</p>
+                                <p class="text-xs text-gray-500">تسجيل الدخول السريع</p>
+                            </div>
+                        </div>
+                        <!-- Toggle Switch -->
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" checked class="sr-only peer">
+                            <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-[-100%] peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:right-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-bankBlue"></div>
+                        </label>
+                    </div>
+
+                    <!-- Two-Step Login Toggle -->
+                    <div class="flex items-center justify-between p-4">
+                        <div class="flex items-center space-x-3 space-x-reverse">
+                            <div class="w-9 h-9 rounded-xl bg-bankBlue/10 text-bankBlue flex items-center justify-center">
+                                <i class="fa-solid fa-shield-halved"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-semibold text-gray-800">تسجيل الدخول بخطوتين</p>
+                                <p class="text-xs text-gray-500">حماية إضافية لحسابك</p>
+                            </div>
+                        </div>
+                        <!-- Toggle Switch -->
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" checked class="sr-only peer">
+                            <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-[-100%] peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:right-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-bankBlue"></div>
+                        </label>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Group 3: Notifications -->
+            <div>
+                <h2 class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2 px-2">الإشعارات</h2>
+                <div class="bg-white rounded-2xl shadow-sm overflow-hidden divide-y divide-gray-100">
+                    
+                    <!-- Transfers Toggle -->
+                    <div class="flex items-center justify-between p-4">
+                        <div class="flex items-center space-x-3 space-x-reverse">
+                            <div class="w-9 h-9 rounded-xl bg-bankBlue/10 text-bankBlue flex items-center justify-center">
+                                <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-semibold text-gray-800">التحويلات</p>
+                                <p class="text-xs text-gray-500">إشعارات الحوالات الواردة والصادرة</p>
+                            </div>
+                        </div>
+                        <!-- Toggle Switch -->
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" checked class="sr-only peer">
+                            <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-[-100%] peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:right-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-bankBlue"></div>
+                        </label>
+                    </div>
+
+                    <!-- Offers Toggle -->
+                    <div class="flex items-center justify-between p-4">
+                        <div class="flex items-center space-x-3 space-x-reverse">
+                            <div class="w-9 h-9 rounded-xl bg-bankBlue/10 text-bankBlue flex items-center justify-center">
+                                <i class="fa-solid fa-tag"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-semibold text-gray-800">العروض</p>
+                                <p class="text-xs text-gray-500">عروض البطاقات والقروض الترويجية</p>
+                            </div>
+                        </div>
+                        <!-- Toggle Switch -->
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" class="sr-only peer">
+                            <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-[-100%] peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:right-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-bankBlue"></div>
+                        </label>
+                    </div>
+
+                    <!-- Statements Toggle -->
+                    <div class="flex items-center justify-between p-4">
+                        <div class="flex items-center space-x-3 space-x-reverse">
+                            <div class="w-9 h-9 rounded-xl bg-bankBlue/10 text-bankBlue flex items-center justify-center">
+                                <i class="fa-regular fa-file-lines"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-semibold text-gray-800">كشوفات الحساب</p>
+                                <p class="text-xs text-gray-500">إشعار صدور الكشف الشهري</p>
+                            </div>
+                        </div>
+                        <!-- Toggle Switch -->
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" checked class="sr-only peer">
+                            <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-[-100%] peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:right-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-bankBlue"></div>
+                        </label>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Version Info -->
+            <div class="text-center pt-2 pb-6">
+                <p class="text-xs text-gray-400">الإصدار 3.4.1 (2023)</p>
+            </div>
+
+        </div>
+
+        <!-- Bottom Navigation Bar Indicator -->
+        <div class="bg-white py-2 flex justify-center items-center">
+            <div class="w-32 h-1 bg-gray-300 rounded-full"></div>
+        </div>
+
+    </div>
+
+</body>
+</html>

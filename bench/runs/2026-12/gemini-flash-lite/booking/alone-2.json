@@ -1,0 +1,277 @@
+{
+  "month": "2026-12",
+  "model": "gemini-flash-lite",
+  "screen": "booking",
+  "condition": "alone",
+  "run": 2,
+  "at": "2026-12-01T22:55:50.452Z",
+  "reply": "```html\n<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>حجز موعد - عيادات قطر</title>\n    <!-- Tailwind CSS -->\n    <script src=\"https://cdn.tailwindcss.com\"></script>\n    <!-- Google Fonts (Tajawal) -->\n    <link href=\"https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap\" rel=\"stylesheet\">\n    <script>\n        tailwind.config = {\n            theme: {\n                extend: {\n                    fontFamily: {\n                        tajawal: ['Tajawal', 'sans-serif'],\n                    },\n                    colors: {\n                        brand: {\n                            50: '#eef8f6',\n                            100: '#d4ede8',\n                            500: '#0d9488',\n                            600: '#0f766e',\n                            700: '#115e59',\n                        }\n                    }\n                }\n            }\n        }\n    </script>\n</head>\n<body class=\"bg-gray-100 font-tajawal flex items-center justify-center min-h-screen p-0 sm:p-4\">\n\n    <!-- Phone Frame Container -->\n    <div class=\"w-full max-w-[400px] bg-white h-screen sm:h-[844px] sm:rounded-[40px] shadow-2xl flex flex-col overflow-hidden relative border border-gray-200\">\n\n        <!-- Status Bar (Mock) -->\n        <div class=\"bg-brand-700 text-white px-6 py-2 flex justify-between items-center text-xs\">\n            <span>9:41</span>\n            <div class=\"flex items-center space-x-1 space-x-reverse\">\n                <span>5G</span>\n                <svg class=\"w-4 h-4\" fill=\"currentColor\" viewBox=\"0 0 24 24\"><path d=\"M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 19h15.3l-.62-1.39C20.26 16.07 21 14.12 21 12c0-4.97-4.03-9-9-9z\"/></svg>\n            </div>\n        </div>\n\n        <!-- App Header -->\n        <div class=\"bg-brand-700 text-white px-5 py-4 flex items-center shadow-md\">\n            <button class=\"focus:outline-none ml-4\">\n                <svg class=\"w-6 h-6\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\n                    <path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M9 5l7 7-7 7\"></path>\n                </svg>\n            </button>\n            <h1 class=\"text-lg font-bold\">حجز موعد طبي</h1>\n        </div>\n\n        <!-- Scrollable Content -->\n        <div class=\"flex-1 overflow-y-auto p-5 space-y-6 pb-24\">\n\n            <!-- Doctor Card -->\n            <div class=\"bg-brand-50 rounded-2xl p-4 flex items-center space-x-4 space-x-reverse border border-brand-100\">\n                <div class=\"w-16 h-16 rounded-full bg-brand-200 flex-shrink-0 overflow-hidden border-2 border-brand-500\">\n                    <img src=\"https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&q=80&w=150\" alt=\"د. أحمد المهندي\" class=\"w-full h-full object-cover\">\n                </div>\n                <div>\n                    <span class=\"text-xs bg-brand-500 text-white px-2 py-0.5 rounded-full inline-block mb-1\">استشاري طب الأسرة</span>\n                    <h2 class=\"text-base font-bold text-gray-800\">د. أحمد المهندي</h2>\n                    <p class=\"text-xs text-gray-500\">مركز الوكرة الصحي - قطر</p>\n                </div>\n            </div>\n\n            <!-- Month Calendar Section -->\n            <div class=\"bg-white rounded-2xl border border-gray-100 shadow-sm p-4\">\n                <!-- Month Navigation Header -->\n                <div class=\"flex justify-between items-center mb-4\">\n                    <button class=\"p-2 hover:bg-gray-100 rounded-full text-gray-600 transition\">\n                        <!-- Next Month (RTL context) -->\n                        <svg class=\"w-5 h-5\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M9 5l7 7-7 7\"></path></svg>\n                    </button>\n                    <h2 class=\"font-bold text-gray-800 text-base\">أكتوبر ٢٠٢٣</h2>\n                    <button class=\"p-2 hover:bg-gray-100 rounded-full text-gray-600 transition\">\n                        <!-- Previous Month (RTL context) -->\n                        <svg class=\"w-5 h-5\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M15 19l-7-7 7-7\"></path></svg>\n                    </button>\n                </div>\n\n                <!-- Week Days Header (Starts on Saturday) -->\n                <div class=\"grid grid-cols-7 gap-1 text-center mb-2\">\n                    <span class=\"text-xs font-semibold text-brand-600\">سبت</span>\n                    <span class=\"text-xs font-semibold text-gray-500\">أحد</span>\n                    <span class=\"text-xs font-semibold text-gray-500\">إثنين</span>\n                    <span class=\"text-xs font-semibold text-gray-500\">ثلاثاء</span>\n                    <span class=\"text-xs font-semibold text-gray-500\">أربعاء</span>\n                    <span class=\"text-xs font-semibold text-gray-500\">خميس</span>\n                    <span class=\"text-xs font-semibold text-gray-500\">جمعة</span>\n                </div>\n\n                <!-- Calendar Days Grid (Oct 2023 starts on Sunday, so Sat is blank, 1st is Sun) -->\n                <div class=\"grid grid-cols-7 gap-1 text-center text-sm\">\n                    <!-- Sat 30 Sept (Prev month) / Blank -->\n                    <div class=\"py-2 text-gray-300\">30</div>\n                    <!-- Oct Days -->\n                    <div class=\"py-2 text-gray-700 hover:bg-brand-50 rounded-lg cursor-pointer\">1</div>\n                    <div class=\"py-2 text-gray-700 hover:bg-brand-50 rounded-lg cursor-pointer\">2</div>\n                    <div class=\"py-2 text-gray-700 hover:bg-brand-50 rounded-lg cursor-pointer\">3</div>\n                    <div class=\"py-2 text-gray-700 hover:bg-brand-50 rounded-lg cursor-pointer\">4</div>\n                    <div class=\"py-2 text-gray-700 hover:bg-brand-50 rounded-lg cursor-pointer\">5</div>\n                    <div class=\"py-2 text-gray-700 hover:bg-brand-50 rounded-lg cursor-pointer\">6</div>\n\n                    <div class=\"py-2 text-gray-700 hover:bg-brand-50 rounded-lg cursor-pointer\">7</div>\n                    <div class=\"py-2 text-gray-700 hover:bg-brand-50 rounded-lg cursor-pointer\">8</div>\n                    <div class=\"py-2 text-gray-700 hover:bg-brand-50 rounded-lg cursor-pointer\">9</div>\n                    <div class=\"py-2 text-gray-700 hover:bg-brand-50 rounded-lg cursor-pointer\">10</div>\n                    <div class=\"py-2 text-gray-700 hover:bg-brand-50 rounded-lg cursor-pointer\">11</div>\n                    <div class=\"py-2 text-gray-700 hover:bg-brand-50 rounded-lg cursor-pointer\">12</div>\n                    <div class=\"py-2 text-gray-700 hover:bg-brand-50 rounded-lg cursor-pointer\">13</div>\n\n                    <div class=\"py-2 text-gray-700 hover:bg-brand-50 rounded-lg cursor-pointer\">14</div>\n                    <!-- Today Marked -->\n                    <div class=\"py-2 bg-brand-600 text-white font-bold rounded-lg cursor-pointer shadow-md\">15</div>\n                    <div class=\"py-2 text-gray-700 hover:bg-brand-50 rounded-lg cursor-pointer\">16</div>\n                    <div class=\"py-2 text-gray-700 hover:bg-brand-50 rounded-lg cursor-pointer\">17</div>\n                    <div class=\"py-2 text-gray-700 hover:bg-brand-50 rounded-lg cursor-pointer\">18</div>\n                    <div class=\"py-2 text-gray-700 hover:bg-brand-50 rounded-lg cursor-pointer\">19</div>\n                    <div class=\"py-2 text-gray-700 hover:bg-brand-50 rounded-lg cursor-pointer\">20</div>\n\n                    <div class=\"py-2 text-gray-700 hover:bg-brand-50 rounded-lg cursor-pointer\">21</div>\n                    <div class=\"py-2 text-gray-700 hover:bg-brand-50 rounded-lg cursor-pointer\">22</div>\n                    <div class=\"py-2 text-gray-700 hover:bg-brand-50 rounded-lg cursor-pointer\">23</div>\n                    <div class=\"py-2 text-gray-700 hover:bg-brand-50 rounded-lg cursor-pointer\">24</div>\n                    <div class=\"py-2 text-gray-700 hover:bg-brand-50 rounded-lg cursor-pointer\">25</div>\n                    <div class=\"py-2 text-gray-700 hover:bg-brand-50 rounded-lg cursor-pointer\">26</div>\n                    <div class=\"py-2 text-gray-700 hover:bg-brand-50 rounded-lg cursor-pointer\">27</div>\n\n                    <div class=\"py-2 text-gray-700 hover:bg-brand-50 rounded-lg cursor-pointer\">28</div>\n                    <div class=\"py-2 text-gray-700 hover:bg-brand-50 rounded-lg cursor-pointer\">29</div>\n                    <div class=\"py-2 text-gray-700 hover:bg-brand-50 rounded-lg cursor-pointer\">30</div>\n                    <div class=\"py-2 text-gray-700 hover:bg-brand-50 rounded-lg cursor-pointer\">31</div>\n                    <div class=\"py-2 text-gray-300\">1</div>\n                    <div class=\"py-2 text-gray-300\">2</div>\n                    <div class=\"py-2 text-gray-300\">3</div>\n                </div>\n            </div>\n\n            <!-- Time Slots Section (9:00 to 12:00 every 30 mins) -->\n            <div>\n                <h3 class=\"font-bold text-gray-800 text-sm mb-3\">الأوقات المتاحة (صباحاً)</h3>\n                <div class=\"grid grid-cols-3 gap-2\">\n                    <button class=\"py-2.5 px-3 border border-brand-500 bg-brand-50 text-brand-700 rounded-xl text-xs font-semibold text-center transition\">\n                        ٠٩:٠٠ ص\n                    </button>\n                    <button class=\"py-2.5 px-3 border border-gray-200 hover:border-brand-500 text-gray-700 rounded-xl text-xs font-semibold text-center transition\">\n                        ٠٩:٣٠ ص\n                    </button>\n                    <button class=\"py-2.5 px-3 border border-gray-200 hover:border-brand-500 text-gray-700 rounded-xl text-xs font-semibold text-center transition\">\n                        ١٠:٠٠ ص\n                    </button>\n                    <button class=\"py-2.5 px-3 border border-gray-200 hover:border-brand-500 text-gray-700 rounded-xl text-xs font-semibold text-center transition\">\n                        ١٠:٣٠ ص\n                    </button>\n                    <button class=\"py-2.5 px-3 border border-gray-200 hover:border-brand-500 text-gray-700 rounded-xl text-xs font-semibold text-center transition\">\n                        ١١:٠٠ ص\n                    </button>\n                    <button class=\"py-2.5 px-3 border border-gray-200 hover:border-brand-500 text-gray-700 rounded-xl text-xs font-semibold text-center transition\">\n                        ١١:٣٠ ص\n                    </button>\n                    <button class=\"py-2.5 px-3 border border-gray-200 hover:border-brand-500 text-gray-700 rounded-xl text-xs font-semibold text-center transition\">\n                        ١٢:٠٠ م\n                    </button>\n                </div>\n            </div>\n\n        </div>\n\n        <!-- Fixed Bottom CTA -->\n        <div class=\"absolute bottom-0 left-0 right-0 bg-white border-t border-gray-100 p-4 shadow-lg\">\n            <button class=\"w-full bg-brand-600 hover:bg-brand-700 text-white py-3.5 rounded-2xl font-bold text-base shadow-lg shadow-brand-600/30 transition\">\n                تأكيد الحجز\n            </button>\n        </div>\n\n    </div>\n\n</body>\n</html>\n```",
+  "usage": {
+    "input": 145,
+    "output": 3506
+  },
+  "ms": 9705,
+  "finish": "STOP",
+  "reasoningTokens": 1015,
+  "servedModel": "gemini-3.5-flash-lite",
+  "ok": true,
+  "rulesPassed": 33,
+  "score": 86,
+  "missing": [],
+  "findings": [
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 156,
+        "y": 136,
+        "width": 108,
+        "height": 12
+      },
+      "message": "\"استشاري طب الأسرة\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"text-xs bg-brand-500 text-white px-2 py-0.5 rounded-full inline-block mb-1\">استشاري طب الأسرة</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 153,
+        "y": 182,
+        "width": 119,
+        "height": 12
+      },
+      "message": "\"مركز الوكرة الصحي - قطر\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<p class=\"text-xs text-gray-500\">مركز الوكرة الصحي - قطر</p>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 317.28125,
+        "y": 308,
+        "width": 28,
+        "height": 12
+      },
+      "message": "\"سبت\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"text-xs font-semibold text-brand-600\">سبت</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 277.359375,
+        "y": 308,
+        "width": 17,
+        "height": 12
+      },
+      "message": "\"أحد\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"text-xs font-semibold text-gray-500\">أحد</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 226.9375,
+        "y": 308,
+        "width": 27,
+        "height": 12
+      },
+      "message": "\"إثنين\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"text-xs font-semibold text-gray-500\">إثنين</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 181,
+        "y": 308,
+        "width": 28,
+        "height": 12
+      },
+      "message": "\"ثلاثاء\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"text-xs font-semibold text-gray-500\">ثلاثاء</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 133.078125,
+        "y": 308,
+        "width": 33,
+        "height": 12
+      },
+      "message": "\"أربعاء\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"text-xs font-semibold text-gray-500\">أربعاء</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 85.640625,
+        "y": 308,
+        "width": 37,
+        "height": 12
+      },
+      "message": "\"خميس\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"text-xs font-semibold text-gray-500\">خميس</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 43.21875,
+        "y": 308,
+        "width": 31,
+        "height": 12
+      },
+      "message": "\"جمعة\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"text-xs font-semibold text-gray-500\">جمعة</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 294.171875,
+        "y": 612,
+        "width": 39,
+        "height": 12
+      },
+      "message": "\"٠٩:٠٠ ص\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<button class=\"py-2.5 px-3 border border-brand-500 bg-brand-50 text-brand-700 rounded-xl text-xs font-semibold text-center transition\">\n                        "
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 174,
+        "y": 612,
+        "width": 42,
+        "height": 12
+      },
+      "message": "\"٠٩:٣٠ ص\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<button class=\"py-2.5 px-3 border border-gray-200 hover:border-brand-500 text-gray-700 rounded-xl text-xs font-semibold text-center transition\">\n               "
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 57.84375,
+        "y": 612,
+        "width": 37,
+        "height": 12
+      },
+      "message": "\"١٠:٠٠ ص\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<button class=\"py-2.5 px-3 border border-gray-200 hover:border-brand-500 text-gray-700 rounded-xl text-xs font-semibold text-center transition\">\n               "
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 293.671875,
+        "y": 658,
+        "width": 40,
+        "height": 12
+      },
+      "message": "\"١٠:٣٠ ص\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<button class=\"py-2.5 px-3 border border-gray-200 hover:border-brand-500 text-gray-700 rounded-xl text-xs font-semibold text-center transition\">\n               "
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 177,
+        "y": 658,
+        "width": 36,
+        "height": 12
+      },
+      "message": "\"١١:٠٠ ص\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<button class=\"py-2.5 px-3 border border-gray-200 hover:border-brand-500 text-gray-700 rounded-xl text-xs font-semibold text-center transition\">\n               "
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 56.84375,
+        "y": 658,
+        "width": 39,
+        "height": 12
+      },
+      "message": "\"١١:٣٠ ص\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<button class=\"py-2.5 px-3 border border-gray-200 hover:border-brand-500 text-gray-700 rounded-xl text-xs font-semibold text-center transition\">\n               "
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 299.171875,
+        "y": 704,
+        "width": 29,
+        "height": 12
+      },
+      "message": "\"١٢:٠٠ م\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<button class=\"py-2.5 px-3 border border-gray-200 hover:border-brand-500 text-gray-700 rounded-xl text-xs font-semibold text-center transition\">\n               "
+    },
+    {
+      "rule": "layout/physical-spacing",
+      "title": "Spacing that does not mirror",
+      "severity": "note",
+      "box": {
+        "x": 345,
+        "y": 51,
+        "width": 24,
+        "height": 24
+      },
+      "message": "margin-left: 16px stays on the same side in Arabic.",
+      "fix": "Use margin-inline-start, padding-inline-end and the other logical properties.",
+      "snippet": "<button class=\"focus:outline-none ml-4\">\n                <svg class=\"w-6 h-6\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\n                    <path s"
+    },
+    {
+      "rule": "layout/physical-spacing",
+      "title": "Spacing that does not mirror",
+      "severity": "note",
+      "box": {
+        "x": 148,
+        "y": 130,
+        "width": 124,
+        "height": 66
+      },
+      "message": "margin-right: 16px stays on the same side in Arabic.",
+      "fix": "Use margin-inline-start, padding-inline-end and the other logical properties.",
+      "snippet": "<div>\n                    <span class=\"text-xs bg-brand-500 text-white px-2 py-0.5 rounded-full inline-block mb-1\">استشاري طب الأسرة</span>\n                    "
+    }
+  ],
+  "unreadableStylesheets": 1,
+  "pageHeight": 844
+}

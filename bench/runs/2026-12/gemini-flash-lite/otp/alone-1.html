@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رمز التحقق - التطبيق البنكي</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo for professional Arabic banking look -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        saudiGreen: '#006C35',
+                        saudiGold: '#C59B27',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-900 flex items-center justify-center min-h-screen font-cairo">
+
+    <!-- Phone Container -->
+    <div class="w-[390px] h-[844px] bg-white rounded-[48px] shadow-2xl overflow-hidden flex flex-col justify-between relative border-[10px] border-slate-800">
+        
+        <!-- Phone Notch & Status Bar -->
+        <div class="w-full pt-3 px-6 flex justify-between items-center text-slate-800 text-sm bg-white z-10">
+            <span class="font-bold">9:41</span>
+            <div class="w-24 h-5 bg-slate-800 rounded-full absolute left-1/2 -translate-x-1/2 top-2"></div>
+            <div class="flex items-center space-x-1 space-x-reverse">
+                <!-- Signal / Wifi / Battery Icons -->
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M2 11a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1v-5zM8 7a1 1 0 011-1h2a1 1 0 011 1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V7zM14 4a1 1 0 011-1h2a1 1 0 011 1v12a1 1 0 01-1 1h-2a1 1 0 01-1-1V4z"/></svg>
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 19h15.3l-.62-1.39C20.26 16.07 21 14.12 21 12c0-4.97-4.03-9-9-9z"/></svg>
+            </div>
+        </div>
+
+        <!-- App Content Area -->
+        <div class="px-8 pt-6 flex-1 flex flex-col justify-between">
+            
+            <div>
+                <!-- Top Navigation / Back Button -->
+                <div class="flex items-center justify-between mb-8">
+                    <button class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-700 hover:bg-slate-200 transition">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+                        </svg>
+                    </button>
+                    <!-- Bank Logo Placeholder -->
+                    <div class="flex items-center gap-2">
+                        <span class="font-bold text-saudiGreen text-lg">الوطني السعودي</span>
+                        <div class="w-8 h-8 rounded-lg bg-saudiGreen flex items-center justify-center text-white font-bold text-sm">بنك</div>
+                    </div>
+                </div>
+
+                <!-- Title and Subtitle -->
+                <div class="mb-8">
+                    <h1 class="text-2xl font-bold text-slate-900 mb-2">أدخل الرمز</h1>
+                    <p class="text-slate-500 text-sm leading-relaxed">
+                        تم إرسال رمز مكون من 6 أرقام إلى الرقم 
+                        <span class="font-semibold text-slate-800 dir-ltr inline-block">+966 55 123 4567</span>
+                    </p>
+                </div>
+
+                <!-- 6-Digit OTP Inputs -->
+                <div class="flex justify-between gap-2 mb-8" dir="ltr">
+                    <input type="text" maxlength="1" class="otp-input w-12 h-14 text-center text-xl font-bold bg-slate-50 border-2 border-slate-200 rounded-2xl focus:border-saudiGreen focus:bg-white focus:outline-none transition shadow-sm" />
+                    <input type="text" maxlength="1" class="otp-input w-12 h-14 text-center text-xl font-bold bg-slate-50 border-2 border-slate-200 rounded-2xl focus:border-saudiGreen focus:bg-white focus:outline-none transition shadow-sm" />
+                    <input type="text" maxlength="1" class="otp-input w-12 h-14 text-center text-xl font-bold bg-slate-50 border-2 border-slate-200 rounded-2xl focus:border-saudiGreen focus:bg-white focus:outline-none transition shadow-sm" />
+                    <input type="text" maxlength="1" class="otp-input w-12 h-14 text-center text-xl font-bold bg-slate-50 border-2 border-slate-200 rounded-2xl focus:border-saudiGreen focus:bg-white focus:outline-none transition shadow-sm" />
+                    <input type="text" maxlength="1" class="otp-input w-12 h-14 text-center text-xl font-bold bg-slate-50 border-2 border-slate-200 rounded-2xl focus:border-saudiGreen focus:bg-white focus:outline-none transition shadow-sm" />
+                    <input type="text" maxlength="1" class="otp-input w-12 h-14 text-center text-xl font-bold bg-slate-50 border-2 border-slate-200 rounded-2xl focus:border-saudiGreen focus:bg-white focus:outline-none transition shadow-sm" />
+                </div>
+
+                <!-- Countdown Timer / Resend -->
+                <div class="text-center mb-6">
+                    <p class="text-sm text-slate-500">
+                        إعادة الإرسال خلال 
+                        <span id="countdown" class="font-semibold text-saudiGreen">0:45</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Verify Button & Home Indicator -->
+            <div class="pb-8">
+                <button class="w-full bg-saudiGreen hover:bg-emerald-800 text-white font-bold py-4 rounded-2xl shadow-lg shadow-saudiGreen/30 transition duration-200 text-base">
+                    تحقق
+                </button>
+                
+                <!-- iPhone Home Indicator Bar -->
+                <div class="w-32 h-1 bg-slate-300 rounded-full mx-auto mt-8"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Simple Script for OTP Input Navigation -->
+    <script>
+        const inputs = document.querySelectorAll('.otp-input');
+
+        inputs.forEach((input, index) => {
+            input.addEventListener('input', (e) => {
+                const value = e.target.value;
+                if (value && index < inputs.length - 1) {
+                    inputs[index + 1].focus();
+                }
+            });
+
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Backspace' && !input.value && index > 0) {
+                    inputs[index - 1].focus();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,641 @@
+{
+  "month": "2026-12",
+  "model": "gemini-flash-lite",
+  "screen": "transactions",
+  "condition": "alone",
+  "run": 1,
+  "at": "2026-12-01T22:58:47.092Z",
+  "reply": "```html\n<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>محفظتي - المعاملات</title>\n    <!-- Google Fonts: Cairo -->\n    <link href=\"https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap\" rel=\"stylesheet\">\n    <!-- FontAwesome for Icons -->\n    <link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css\">\n    <style>\n        * {\n            box-sizing: border-box;\n            margin: 0;\n            padding: 0;\n            font-family: 'Cairo', sans-serif;\n        }\n\n        body {\n            background-color: #0f172a;\n            display: flex;\n            justify-content: center;\n            align-items: center;\n            min-height: 100vh;\n            color: #1e293b;\n        }\n\n        /* Phone Container */\n        .phone-container {\n            width: 100%;\n            max-width: 390px;\n            height: 844px;\n            background-color: #f8fafc;\n            border-radius: 40px;\n            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);\n            display: flex;\n            flex-direction: column;\n            overflow: hidden;\n            position: relative;\n            border: 10px solid #1e293b;\n        }\n\n        /* Status Bar */\n        .status-bar {\n            display: flex;\n            justify-content: space-between;\n            align-items: center;\n            padding: 14px 24px 0 24px;\n            font-size: 14px;\n            font-weight: 600;\n            color: #0f172a;\n            background-color: #f8fafc;\n        }\n\n        /* App Header */\n        .app-header {\n            padding: 16px 20px;\n            display: flex;\n            justify-content: space-between;\n            align-items: center;\n            background-color: #f8fafc;\n        }\n\n        .app-header h1 {\n            font-size: 20px;\n            font-weight: 700;\n            color: #0f172a;\n        }\n\n        .icon-btn {\n            width: 40px;\n            height: 40px;\n            border-radius: 50%;\n            background-color: #e2e8f0;\n            border: none;\n            display: flex;\n            justify-content: center;\n            align-items: center;\n            cursor: pointer;\n            color: #334155;\n            transition: background 0.2s;\n        }\n\n        .icon-btn:hover {\n            background-color: #cbd5e1;\n        }\n\n        /* Main Content Scrollable */\n        .content {\n            flex: 1;\n            overflow-y: auto;\n            padding: 0 20px 20px 20px;\n        }\n\n        .content::-webkit-scrollbar {\n            display: none;\n        }\n\n        /* Balance Card */\n        .balance-card {\n            background: linear-gradient(135deg, #047857 0%, #065f46 100%);\n            color: white;\n            padding: 20px;\n            border-radius: 20px;\n            margin-bottom: 20px;\n            box-shadow: 0 10px 15px -3px rgba(4, 120, 87, 0.2);\n        }\n\n        .balance-title {\n            font-size: 13px;\n            opacity: 0.9;\n            margin-bottom: 6px;\n        }\n\n        .balance-amount {\n            font-size: 26px;\n            font-weight: 700;\n            display: flex;\n            align-items: baseline;\n            gap: 6px;\n        }\n\n        .balance-amount span {\n            font-size: 14px;\n            font-weight: 400;\n        }\n\n        /* Filter Section */\n        .filter-section {\n            display: flex;\n            gap: 8px;\n            margin-bottom: 20px;\n            overflow-x: auto;\n            padding-bottom: 4px;\n        }\n\n        .filter-section::-webkit-scrollbar {\n            display: none;\n        }\n\n        .filter-chip {\n            padding: 6px 14px;\n            border-radius: 20px;\n            font-size: 13px;\n            font-weight: 600;\n            border: 1px solid #cbd5e1;\n            background-color: white;\n            color: #64748b;\n            cursor: pointer;\n            white-space: nowrap;\n            transition: all 0.2s;\n        }\n\n        .filter-chip.active {\n            background-color: #047857;\n            color: white;\n            border-color: #047857;\n        }\n\n        /* Transactions Section */\n        .section-title {\n            font-size: 15px;\n            font-weight: 700;\n            color: #334155;\n            margin-bottom: 12px;\n            display: flex;\n            justify-content: space-between;\n            align-items: center;\n        }\n\n        .transactions-list {\n            display: flex;\n            flex-direction: column;\n            gap: 12px;\n        }\n\n        .transaction-item {\n            background-color: white;\n            padding: 12px 16px;\n            border-radius: 16px;\n            display: flex;\n            align-items: center;\n            justify-content: space-between;\n            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);\n            transition: transform 0.1s;\n        }\n\n        .transaction-item:active {\n            transform: scale(0.98);\n        }\n\n        .tx-left {\n            display: flex;\n            align-items: center;\n            gap: 12px;\n        }\n\n        .tx-icon {\n            width: 44px;\n            height: 44px;\n            border-radius: 12px;\n            display: flex;\n            justify-content: center;\n            align-items: center;\n            font-size: 16px;\n        }\n\n        .tx-icon.out {\n            background-color: #fee2e2;\n            color: #dc2626;\n        }\n\n        .tx-icon.in {\n            background-color: #d1fae5;\n            color: #059669;\n        }\n\n        .tx-info h4 {\n            font-size: 14px;\n            font-weight: 700;\n            color: #1e293b;\n            margin-bottom: 2px;\n        }\n\n        .tx-info p {\n            font-size: 11px;\n            color: #94a3b8;\n        }\n\n        .tx-right {\n            text-align: left;\n        }\n\n        .tx-amount {\n            font-size: 14px;\n            font-weight: 700;\n            margin-bottom: 2px;\n            direction: ltr;\n        }\n\n        .tx-amount.out {\n            color: #dc2626;\n        }\n\n        .tx-amount.in {\n            color: #059669;\n        }\n\n        .tx-status {\n            font-size: 10px;\n            color: #94a3b8;\n        }\n\n        /* Bottom Navigation */\n        .bottom-nav {\n            height: 65px;\n            background-color: white;\n            border-top: 1px solid #e2e8f0;\n            display: flex;\n            justify-content: space-around;\n            align-items: center;\n            padding-bottom: 10px;\n        }\n\n        .nav-item {\n            display: flex;\n            flex-direction: column;\n            align-items: center;\n            color: #94a3b8;\n            text-decoration: none;\n            font-size: 10px;\n            gap: 4px;\n            cursor: pointer;\n        }\n\n        .nav-item i {\n            font-size: 18px;\n        }\n\n        .nav-item.active {\n            color: #047857;\n        }\n    </style>\n</head>\n<body>\n\n    <div class=\"phone-container\">\n        <!-- Status Bar -->\n        <div class=\"status-bar\">\n            <span>09:41</span>\n            <div style=\"display: flex; gap: 6px;\">\n                <i class=\"fa-solid fa-signal\"></i>\n                <i class=\"fa-solid fa-wifi\"></i>\n                <i class=\"fa-solid fa-battery-full\"></i>\n            </div>\n        </div>\n\n        <!-- App Header -->\n        <div class=\"app-header\">\n            <h1>المعاملات</h1>\n            <button class=\"icon-btn\">\n                <i class=\"fa-solid fa-magnifying-glass\"></i>\n            </button>\n        </div>\n\n        <!-- Main Content -->\n        <div class=\"content\">\n            <!-- Balance Card -->\n            <div class=\"balance-card\">\n                <div class=\"balance-title\">الرصيد الإجمالي</div>\n                <div class=\"balance-amount\">\n                    1,452.800 <span>ر.ع.</span>\n                </div>\n            </div>\n\n            <!-- Filter Section -->\n            <div class=\"filter-section\">\n                <button class=\"filter-chip active\">هذا الشهر</button>\n                <button class=\"filter-chip\">الكل</button>\n                <button class=\"filter-chip\">وارد</button>\n                <button class=\"filter-chip\">صادر</button>\n            </div>\n\n            <!-- Transactions List -->\n            <div class=\"section-title\">\n                <span>سجل الحركات</span>\n                <span style=\"font-size: 11px; color: #64748b; font-weight: normal;\">أكتوبر ٢٠٢٣</span>\n            </div>\n\n            <div class=\"transactions-list\">\n                \n                <!-- Transaction 1 -->\n                <div class=\"transaction-item\">\n                    <div class=\"tx-left\">\n                        <div class=\"tx-icon out\">\n                            <i class=\"fa-solid fa-cart-shopping\"></i>\n                        </div>\n                        <div class=\"tx-info\">\n                            <h4>Lulu Hypermarket</h4>\n                            <p>28 أكتوبر 2023, 04:30 م</p>\n                        </div>\n                    </div>\n                    <div class=\"tx-right\">\n                        <div class=\"tx-amount out\">-25.400 ر.ع.</div>\n                        <div class=\"tx-status\">مكتمل</div>\n                    </div>\n                </div>\n\n                <!-- Transaction 2 -->\n                <div class=\"transaction-item\">\n                    <div class=\"tx-left\">\n                        <div class=\"tx-icon out\">\n                            <i class=\"fa-solid fa-film\"></i>\n                        </div>\n                        <div class=\"tx-info\">\n                            <h4>Netflix</h4>\n                            <p>25 أكتوبر 2023, 11:00 ص</p>\n                        </div>\n                    </div>\n                    <div class=\"tx-right\">\n                        <div class=\"tx-amount out\">-4.900 ر.ع.</div>\n                        <div class=\"tx-status\">مكتمل</div>\n                    </div>\n                </div>\n\n                <!-- Transaction 3 -->\n                <div class=\"transaction-item\">\n                    <div class=\"tx-left\">\n                        <div class=\"tx-icon in\">\n                            <i class=\"fa-solid fa-building-columns\"></i>\n                        </div>\n                        <div class=\"tx-info\">\n                            <h4>راتب الشركة</h4>\n                            <p>24 أكتوبر 2023, 08:00 ص</p>\n                        </div>\n                    </div>\n                    <div class=\"tx-right\">\n                        <div class=\"tx-amount in\">+850.000 ر.ع.</div>\n                        <div class=\"tx-status\">مكتمل</div>\n                    </div>\n                </div>\n\n                <!-- Transaction 4 -->\n                <div class=\"transaction-item\">\n                    <div class=\"tx-left\">\n                        <div class=\"tx-icon out\">\n                            <i class=\"fa-solid fa-mug-hot\"></i>\n                        </div>\n                        <div class=\"tx-info\">\n                            <h4>Starbucks</h4>\n                            <p>20 أكتوبر 2023, 09:15 ص</p>\n                        </div>\n                    </div>\n                    <div class=\"tx-right\">\n                        <div class=\"tx-amount out\">-2.300 ر.ع.</div>\n                        <div class=\"tx-status\">مكتمل</div>\n                    </div>\n                </div>\n\n                <!-- Transaction 5 -->\n                <div class=\"transaction-item\">\n                    <div class=\"tx-left\">\n                        <div class=\"tx-icon out\">\n                            <i class=\"fa-solid fa-mobile-screen\"></i>\n                        </div>\n                        <div class=\"tx-info\">\n                            <h4>عمانتل (Omantel)</h4>\n                            <p>18 أكتوبر 2023, 02:45 م</p>\n                        </div>\n                    </div>\n                    <div class=\"tx-right\">\n                        <div class=\"tx-amount out\">-15.000 ر.ع.</div>\n                        <div class=\"tx-status\">مكتمل</div>\n                    </div>\n                </div>\n\n                <!-- Transaction 6 -->\n                <div class=\"transaction-item\">\n                    <div class=\"tx-left\">\n                        <div class=\"tx-icon in\">\n                            <i class=\"fa-solid fa-arrow-down-left\"></i>\n                        </div>\n                        <div class=\"tx-info\">\n                            <h4>تحويل من أحمد</h4>\n                            <p>15 أكتوبر 2023, 06:20 م</p>\n                        </div>\n                    </div>\n                    <div class=\"tx-right\">\n                        <div class=\"tx-amount in\">+50.000 ر.ع.</div>\n                        <div class=\"tx-status\">مكتمل</div>\n                    </div>\n                </div>\n\n                <!-- Transaction 7 -->\n                <div class=\"transaction-item\">\n                    <div class=\"tx-left\">\n                        <div class=\"tx-icon out\">\n                            <i class=\"fa-solid fa-taxi\"></i>\n                        </div>\n                        <div class=\"tx-info\">\n                            <h4>Uber</h4>\n                            <p>12 أكتوبر 2023, 08:10 م</p>\n                        </div>\n                    </div>\n                    <div class=\"tx-right\">\n                        <div class=\"tx-amount out\">-4.200 ر.ع.</div>\n                        <div class=\"tx-status\">مكتمل</div>\n                    </div>\n                </div>\n\n                <!-- Transaction 8 -->\n                <div class=\"transaction-item\">\n                    <div class=\"tx-left\">\n                        <div class=\"tx-icon out\">\n                            <i class=\"fa-solid fa-gas-pump\"></i>\n                        </div>\n                        <div class=\"tx-info\">\n                            <h4>Shell Oman</h4>\n                            <p>10 أكتوبر 2023, 01:00 م</p>\n                        </div>\n                    </div>\n                    <div class=\"tx-right\">\n                        <div class=\"tx-amount out\">-12.000 ر.ع.</div>\n                        <div class=\"tx-status\">مكتمل</div>\n                    </div>\n                </div>\n\n            </div>\n        </div>\n\n        <!-- Bottom Navigation -->\n        <div class=\"bottom-nav\">\n            <a href=\"#\" class=\"nav-item\">\n                <i class=\"fa-solid fa-house\"></i>\n                <span>الرئيسية</span>\n            </a>\n            <a href=\"#\" class=\"nav-item active\">\n                <i class=\"fa-solid fa-wallet\"></i>\n                <span>المعاملات</span>\n            </a>\n            <a href=\"#\" class=\"nav-item\">\n                <i class=\"fa-solid fa-credit-card\"></i>\n                <span>البطاقات</span>\n            </a>\n            <a href=\"#\" class=\"nav-item\">\n                <i class=\"fa-solid fa-user\"></i>\n                <span>حسابي</span>\n            </a>\n        </div>\n    </div>\n\n</body>\n</html>\n```",
+  "usage": {
+    "input": 143,
+    "output": 4050
+  },
+  "ms": 11256,
+  "finish": "STOP",
+  "reasoningTokens": 867,
+  "servedModel": "gemini-3.5-flash-lite",
+  "ok": true,
+  "rulesPassed": 30,
+  "score": 42,
+  "missing": [],
+  "findings": [
+    {
+      "rule": "layout/text-align-left",
+      "title": "Arabic text forced to the left",
+      "severity": "error",
+      "box": {
+        "x": 46,
+        "y": 404.5,
+        "width": 71,
+        "height": 19
+      },
+      "message": "This right-to-left text is aligned left.",
+      "fix": "Use text-align: start.",
+      "snippet": "<div class=\"tx-status\">مكتمل</div>"
+    },
+    {
+      "rule": "layout/text-align-left",
+      "title": "Arabic text forced to the left",
+      "severity": "error",
+      "box": {
+        "x": 46,
+        "y": 488.5,
+        "width": 63,
+        "height": 19
+      },
+      "message": "This right-to-left text is aligned left.",
+      "fix": "Use text-align: start.",
+      "snippet": "<div class=\"tx-status\">مكتمل</div>"
+    },
+    {
+      "rule": "layout/text-align-left",
+      "title": "Arabic text forced to the left",
+      "severity": "error",
+      "box": {
+        "x": 46,
+        "y": 572.5,
+        "width": 81,
+        "height": 19
+      },
+      "message": "This right-to-left text is aligned left.",
+      "fix": "Use text-align: start.",
+      "snippet": "<div class=\"tx-status\">مكتمل</div>"
+    },
+    {
+      "rule": "layout/text-align-left",
+      "title": "Arabic text forced to the left",
+      "severity": "error",
+      "box": {
+        "x": 46,
+        "y": 656.5,
+        "width": 63,
+        "height": 19
+      },
+      "message": "This right-to-left text is aligned left.",
+      "fix": "Use text-align: start.",
+      "snippet": "<div class=\"tx-status\">مكتمل</div>"
+    },
+    {
+      "rule": "layout/text-align-left",
+      "title": "Arabic text forced to the left",
+      "severity": "error",
+      "box": {
+        "x": 46,
+        "y": 740.5,
+        "width": 71,
+        "height": 19
+      },
+      "message": "This right-to-left text is aligned left.",
+      "fix": "Use text-align: start.",
+      "snippet": "<div class=\"tx-status\">مكتمل</div>"
+    },
+    {
+      "rule": "layout/text-align-left",
+      "title": "Arabic text forced to the left",
+      "severity": "error",
+      "box": {
+        "x": 46,
+        "y": 824.5,
+        "width": 73,
+        "height": 19
+      },
+      "message": "This right-to-left text is aligned left.",
+      "fix": "Use text-align: start.",
+      "snippet": "<div class=\"tx-status\">مكتمل</div>"
+    },
+    {
+      "rule": "layout/text-align-left",
+      "title": "Arabic text forced to the left",
+      "severity": "error",
+      "box": {
+        "x": 46,
+        "y": 908.5,
+        "width": 63,
+        "height": 19
+      },
+      "message": "This right-to-left text is aligned left.",
+      "fix": "Use text-align: start.",
+      "snippet": "<div class=\"tx-status\">مكتمل</div>"
+    },
+    {
+      "rule": "layout/text-align-left",
+      "title": "Arabic text forced to the left",
+      "severity": "error",
+      "box": {
+        "x": 46,
+        "y": 992.5,
+        "width": 71,
+        "height": 19
+      },
+      "message": "This right-to-left text is aligned left.",
+      "fix": "Use text-align: start.",
+      "snippet": "<div class=\"tx-status\">مكتمل</div>"
+    },
+    {
+      "rule": "bidi/punctuation-flip",
+      "title": "Punctuation at the wrong end",
+      "severity": "warning",
+      "box": {
+        "x": 46,
+        "y": 376.5,
+        "width": 71,
+        "height": 26
+      },
+      "message": "\"-25.400 ر.ع.\" runs left to right, so its last mark moves to the start.",
+      "fix": "Give the block the direction of its own text, with dir=\"ltr\", dir=\"rtl\" or dir=\"auto\".",
+      "snippet": "<div class=\"tx-amount out\">-25.400 ر.ع.</div>"
+    },
+    {
+      "rule": "bidi/punctuation-flip",
+      "title": "Punctuation at the wrong end",
+      "severity": "warning",
+      "box": {
+        "x": 46,
+        "y": 460.5,
+        "width": 63,
+        "height": 26
+      },
+      "message": "\"-4.900 ر.ع.\" runs left to right, so its last mark moves to the start.",
+      "fix": "Give the block the direction of its own text, with dir=\"ltr\", dir=\"rtl\" or dir=\"auto\".",
+      "snippet": "<div class=\"tx-amount out\">-4.900 ر.ع.</div>"
+    },
+    {
+      "rule": "bidi/punctuation-flip",
+      "title": "Punctuation at the wrong end",
+      "severity": "warning",
+      "box": {
+        "x": 46,
+        "y": 544.5,
+        "width": 81,
+        "height": 26
+      },
+      "message": "\"+850.000 ر.ع.\" runs left to right, so its last mark moves to the start.",
+      "fix": "Give the block the direction of its own text, with dir=\"ltr\", dir=\"rtl\" or dir=\"auto\".",
+      "snippet": "<div class=\"tx-amount in\">+850.000 ر.ع.</div>"
+    },
+    {
+      "rule": "bidi/punctuation-flip",
+      "title": "Punctuation at the wrong end",
+      "severity": "warning",
+      "box": {
+        "x": 46,
+        "y": 628.5,
+        "width": 63,
+        "height": 26
+      },
+      "message": "\"-2.300 ر.ع.\" runs left to right, so its last mark moves to the start.",
+      "fix": "Give the block the direction of its own text, with dir=\"ltr\", dir=\"rtl\" or dir=\"auto\".",
+      "snippet": "<div class=\"tx-amount out\">-2.300 ر.ع.</div>"
+    },
+    {
+      "rule": "bidi/punctuation-flip",
+      "title": "Punctuation at the wrong end",
+      "severity": "warning",
+      "box": {
+        "x": 182,
+        "y": 712,
+        "width": 106,
+        "height": 26
+      },
+      "message": "\"عمانتل (Omantel)\" runs right to left, so its last mark moves to the start.",
+      "fix": "Give the block the direction of its own text, with dir=\"ltr\", dir=\"rtl\" or dir=\"auto\".",
+      "snippet": "<h4>عمانتل (Omantel)</h4>"
+    },
+    {
+      "rule": "bidi/punctuation-flip",
+      "title": "Punctuation at the wrong end",
+      "severity": "warning",
+      "box": {
+        "x": 46,
+        "y": 712.5,
+        "width": 71,
+        "height": 26
+      },
+      "message": "\"-15.000 ر.ع.\" runs left to right, so its last mark moves to the start.",
+      "fix": "Give the block the direction of its own text, with dir=\"ltr\", dir=\"rtl\" or dir=\"auto\".",
+      "snippet": "<div class=\"tx-amount out\">-15.000 ر.ع.</div>"
+    },
+    {
+      "rule": "bidi/punctuation-flip",
+      "title": "Punctuation at the wrong end",
+      "severity": "warning",
+      "box": {
+        "x": 46,
+        "y": 796.5,
+        "width": 73,
+        "height": 26
+      },
+      "message": "\"+50.000 ر.ع.\" runs left to right, so its last mark moves to the start.",
+      "fix": "Give the block the direction of its own text, with dir=\"ltr\", dir=\"rtl\" or dir=\"auto\".",
+      "snippet": "<div class=\"tx-amount in\">+50.000 ر.ع.</div>"
+    },
+    {
+      "rule": "bidi/punctuation-flip",
+      "title": "Punctuation at the wrong end",
+      "severity": "warning",
+      "box": {
+        "x": 46,
+        "y": 880.5,
+        "width": 63,
+        "height": 26
+      },
+      "message": "\"-4.200 ر.ع.\" runs left to right, so its last mark moves to the start.",
+      "fix": "Give the block the direction of its own text, with dir=\"ltr\", dir=\"rtl\" or dir=\"auto\".",
+      "snippet": "<div class=\"tx-amount out\">-4.200 ر.ع.</div>"
+    },
+    {
+      "rule": "bidi/punctuation-flip",
+      "title": "Punctuation at the wrong end",
+      "severity": "warning",
+      "box": {
+        "x": 46,
+        "y": 964.5,
+        "width": 71,
+        "height": 26
+      },
+      "message": "\"-12.000 ر.ع.\" runs left to right, so its last mark moves to the start.",
+      "fix": "Give the block the direction of its own text, with dir=\"ltr\", dir=\"rtl\" or dir=\"auto\".",
+      "snippet": "<div class=\"tx-amount out\">-12.000 ر.ع.</div>"
+    },
+    {
+      "rule": "content/mixed-digits",
+      "title": "Two digit systems on one screen",
+      "severity": "warning",
+      "box": {
+        "x": 30,
+        "y": 327.5,
+        "width": 49,
+        "height": 20
+      },
+      "message": "\"أكتوبر ٢٠٢٣\" uses a different digit system from the rest of the screen.",
+      "fix": "Pick one digit system for the product and format every number with it.",
+      "snippet": "<span style=\"font-size: 11px; color: #64748b; font-weight: normal;\">أكتوبر ٢٠٢٣</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 258,
+        "y": 142,
+        "width": 82,
+        "height": 24
+      },
+      "message": "\"الرصيد الإجمالي\" is 13px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<div class=\"balance-title\">الرصيد الإجمالي</div>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 289,
+        "y": 268,
+        "width": 56,
+        "height": 24
+      },
+      "message": "\"هذا الشهر\" is 13px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<button class=\"filter-chip active\">هذا الشهر</button>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 225,
+        "y": 268,
+        "width": 26,
+        "height": 24
+      },
+      "message": "\"الكل\" is 13px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<button class=\"filter-chip\">الكل</button>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 166,
+        "y": 268,
+        "width": 21,
+        "height": 24
+      },
+      "message": "\"وارد\" is 13px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<button class=\"filter-chip\">وارد</button>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 103,
+        "y": 268,
+        "width": 25,
+        "height": 24
+      },
+      "message": "\"صادر\" is 13px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<button class=\"filter-chip\">صادر</button>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 30,
+        "y": 327.5,
+        "width": 49,
+        "height": 20
+      },
+      "message": "\"أكتوبر ٢٠٢٣\" is 11px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span style=\"font-size: 11px; color: #64748b; font-weight: normal;\">أكتوبر ٢٠٢٣</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 184,
+        "y": 404,
+        "width": 104,
+        "height": 20
+      },
+      "message": "\"28 أكتوبر 2023, 04:30 م\" is 11px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<p>28 أكتوبر 2023, 04:30 م</p>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 46,
+        "y": 404.5,
+        "width": 30,
+        "height": 19
+      },
+      "message": "\"مكتمل\" is 10px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<div class=\"tx-status\">مكتمل</div>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 178,
+        "y": 488,
+        "width": 110,
+        "height": 20
+      },
+      "message": "\"25 أكتوبر 2023, 11:00 ص\" is 11px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<p>25 أكتوبر 2023, 11:00 ص</p>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 46,
+        "y": 488.5,
+        "width": 30,
+        "height": 19
+      },
+      "message": "\"مكتمل\" is 10px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<div class=\"tx-status\">مكتمل</div>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 178,
+        "y": 572,
+        "width": 110,
+        "height": 20
+      },
+      "message": "\"24 أكتوبر 2023, 08:00 ص\" is 11px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<p>24 أكتوبر 2023, 08:00 ص</p>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 46,
+        "y": 572.5,
+        "width": 30,
+        "height": 19
+      },
+      "message": "\"مكتمل\" is 10px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<div class=\"tx-status\">مكتمل</div>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 178,
+        "y": 656,
+        "width": 110,
+        "height": 20
+      },
+      "message": "\"20 أكتوبر 2023, 09:15 ص\" is 11px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<p>20 أكتوبر 2023, 09:15 ص</p>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 46,
+        "y": 656.5,
+        "width": 30,
+        "height": 19
+      },
+      "message": "\"مكتمل\" is 10px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<div class=\"tx-status\">مكتمل</div>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 184,
+        "y": 740,
+        "width": 104,
+        "height": 20
+      },
+      "message": "\"18 أكتوبر 2023, 02:45 م\" is 11px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<p>18 أكتوبر 2023, 02:45 م</p>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 46,
+        "y": 740.5,
+        "width": 30,
+        "height": 19
+      },
+      "message": "\"مكتمل\" is 10px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<div class=\"tx-status\">مكتمل</div>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 184,
+        "y": 824,
+        "width": 104,
+        "height": 20
+      },
+      "message": "\"15 أكتوبر 2023, 06:20 م\" is 11px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<p>15 أكتوبر 2023, 06:20 م</p>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 46,
+        "y": 824.5,
+        "width": 30,
+        "height": 19
+      },
+      "message": "\"مكتمل\" is 10px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<div class=\"tx-status\">مكتمل</div>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 184,
+        "y": 908,
+        "width": 104,
+        "height": 20
+      },
+      "message": "\"12 أكتوبر 2023, 08:10 م\" is 11px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<p>12 أكتوبر 2023, 08:10 م</p>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 46,
+        "y": 908.5,
+        "width": 30,
+        "height": 19
+      },
+      "message": "\"مكتمل\" is 10px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<div class=\"tx-status\">مكتمل</div>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 184,
+        "y": 992,
+        "width": 104,
+        "height": 20
+      },
+      "message": "\"10 أكتوبر 2023, 01:00 م\" is 11px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<p>10 أكتوبر 2023, 01:00 م</p>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 46,
+        "y": 992.5,
+        "width": 30,
+        "height": 19
+      },
+      "message": "\"مكتمل\" is 10px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<div class=\"tx-status\">مكتمل</div>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 318.5,
+        "y": 798.5,
+        "width": 33,
+        "height": 19
+      },
+      "message": "\"الرئيسية\" is 10px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span>الرئيسية</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 218.5,
+        "y": 798.5,
+        "width": 43,
+        "height": 19
+      },
+      "message": "\"المعاملات\" is 10px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span>المعاملات</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 125.5,
+        "y": 798.5,
+        "width": 36,
+        "height": 19
+      },
+      "message": "\"البطاقات\" is 10px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span>البطاقات</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 38.5,
+        "y": 798.5,
+        "width": 30,
+        "height": 19
+      },
+      "message": "\"حسابي\" is 10px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span>حسابي</span>"
+    }
+  ],
+  "unreadableStylesheets": 2,
+  "pageHeight": 844
+}

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>حجز موعد - عيادة الخليج الطبية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :lang(ar) {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      letter-spacing: 0;
+      line-height: 1.7;
+    }
+    /* Enforce 14px UI floor & Arabic typography rules */
+    body {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      background-color: #f0f4f8;
+      color: #1e293b;
+    }
+    .ui-floor {
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-0 sm:p-4">
+
+  <!-- Mobile Phone Frame -->
+  <div class="w-full sm:max-w-md bg-white sm:rounded-3xl shadow-xl overflow-hidden flex flex-col h-screen sm:h-auto sm:min-h-[844px]">
+    
+    <!-- App Bar -->
+    <header class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-white sticky top-0 z-10">
+      <button class="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center text-slate-600 hover:bg-slate-100 transition-colors" aria-label="رجوع">
+        <!-- Back arrow points right in RTL -->
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+        </svg>
+      </button>
+      <h1 class="font-bold text-slate-800 text-base">حجز موعد جديد</h1>
+      <div class="w-10"></div> <!-- Spacer for balance -->
+    </header>
+
+    <!-- Main Content Scrollable Area -->
+    <main class="flex-1 overflow-y-auto p-5 space-y-6">
+
+      <!-- Doctor Profile Card -->
+      <div class="bg-teal-50/50 border border-teal-100/60 rounded-2xl p-4 flex items-center gap-4">
+        <div class="w-16 h-16 rounded-2xl bg-teal-600 text-white flex items-center justify-center font-bold text-xl shadow-inner shrink-0">
+          د.ط
+        </div>
+        <div>
+          <h2 class="font-bold text-slate-900 text-lg">د. طلال آل ثاني</h2>
+          <p class="text-teal-700 ui-floor font-medium">استشاري أمراض القلب والأوعية الدموية</p>
+          <div class="flex items-center gap-1.5 mt-1 text-slate-600 ui-floor">
+            <svg class="w-4 h-4 text-amber-500 fill-amber-500" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <span><bdi>4.9</bdi> (<bdi>120</bdi> تقييم)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Calendar Section -->
+      <section class="bg-white border border-slate-100 rounded-2xl p-4 shadow-sm">
+        <!-- Month Navigation Header -->
+        <div class="flex items-center justify-between mb-4">
+          <h3 id="month-year-title" class="font-bold text-slate-800 text-base">مارس 2025</h3>
+          <div class="flex items-center gap-1">
+            <!-- Previous month points right (backwards in time) -->
+            <button id="prev-month" class="w-8 h-8 rounded-lg border border-slate-200 flex items-center justify-center text-slate-600 hover:bg-slate-50 transition-colors" aria-label="الشهر السابق">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
+            </button>
+            <!-- Next month points left (forwards in time) -->
+            <button id="next-month" class="w-8 h-8 rounded-lg border border-slate-200 flex items-center justify-center text-slate-600 hover:bg-slate-50 transition-colors" aria-label="الشهر التالي">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Weekdays Header (Starting on Saturday) at 14px floor -->
+        <div class="grid grid-cols-7 text-center ui-floor font-semibold text-slate-400 mb-2">
+          <div>سبت</div>
+          <div>أحد</div>
+          <div>اثنين</div>
+          <div>ثلاثاء</div>
+          <div>أربعاء</div>
+          <div>خميس</div>
+          <div>جمعة</div>
+        </div>
+
+        <!-- Days Grid -->
+        <div id="calendar-grid" class="grid grid-cols-7 gap-y-1 text-center ui-floor">
+          <!-- Populated dynamically via JavaScript -->
+        </div>
+      </section>
+
+      <!-- Time Slots Section -->
+      <section class="space-y-3">
+        <h3 class="font-bold text-slate-800 text-sm">الأوقات المتاحة</h3>
+        <div class="grid grid-cols-3 gap-2.5" id="time-slots-container">
+          <!-- Time slots from 9:00 to 12:00 every 30 mins -->
+          <button type="button" class="time-slot py-2.5 px-3 rounded-xl border border-slate-200 text-slate-700 ui-floor font-medium hover:border-teal-600 hover:text-teal-600 transition-all text-center focus:outline-none focus:ring-2 focus:ring-teal-500/20"><bdi>09:00 ص</bdi></button>
+          <button type="button" class="time-slot py-2.5 px-3 rounded-xl border border-slate-200 text-slate-700 ui-floor font-medium hover:border-teal-600 hover:text-teal-600 transition-all text-center focus:outline-none focus:ring-2 focus:ring-teal-500/20"><bdi>09:30 ص</bdi></button>
+          <button type="button" class="time-slot py-2.5 px-3 rounded-xl border border-slate-200 text-slate-700 ui-floor font-medium hover:border-teal-600 hover:text-teal-600 transition-all text-center focus:outline-none focus:ring-2 focus:ring-teal-500/20"><bdi>10:00 ص</bdi></button>
+          <button type="button" class="time-slot py-2.5 px-3 rounded-xl border border-slate-200 text-slate-700 ui-floor font-medium hover:border-teal-600 hover:text-teal-600 transition-all text-center focus:outline-none focus:ring-2 focus:ring-teal-500/20"><bdi>10:30 ص</bdi></button>
+          <button type="button" class="time-slot py-2.5 px-3 rounded-xl border border-slate-200 text-slate-700 ui-floor font-medium hover:border-teal-600 hover:text-teal-600 transition-all text-center focus:outline-none focus:ring-2 focus:ring-teal-500/20"><bdi>11:00 ص</bdi></button>
+          <button type="button" class="time-slot py-2.5 px-3 rounded-xl border border-slate-200 text-slate-700 ui-floor font-medium hover:border-teal-600 hover:text-teal-600 transition-all text-center focus:outline-none focus:ring-2 focus:ring-teal-500/20"><bdi>11:30 ص</bdi></button>
+          <button type="button" class="time-slot py-2.5 px-3 rounded-xl border border-slate-200 text-slate-700 ui-floor font-medium hover:border-teal-600 hover:text-teal-600 transition-all text-center focus:outline-none focus:ring-2 focus:ring-teal-500/20"><bdi>12:00 م</bdi></button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer Action -->
+    <footer class="p-5 border-t border-slate-100 bg-white">
+      <button id="confirm-btn" class="w-full bg-teal-600 hover:bg-teal-700 text-white font-bold py-3.5 px-4 rounded-2xl shadow-lg shadow-teal-600/20 transition-all disabled:opacity-50 disabled:cursor-not-allowed">
+        تأكيد الحجز
+      </button>
+    </footer>
+
+  </div>
+
+  <script>
+    // Calendar logic with Saturday start week
+    const monthsArabic = [
+      'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
+      'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'
+    ];
+
+    let currentDate = new Date(2025, 2, 1); // March 2025 default to match sample
+
+    function renderCalendar() {
+      const year = currentDate.getFullYear();
+      const month = currentDate.getMonth();
+
+      // Title
+      document.getElementById('month-year-title').textContent = `${monthsArabic[month]} ${year}`;
+
+      const grid = document.getElementById('calendar-grid');
+      grid.innerHTML = '';
+
+      // First day of month
+      const firstDayIndex = new Date(year, month, 1).getDay(); // Sunday = 0, Sat = 6
+      // Shift so Saturday = 0
+      const saturdayStartOffset = (firstDayIndex + 1) % 7;
+
+      const totalDays = new Date(year, month + 1, 0).getDate();
+      const prevMonthDays = new Date(year, month, 0).getDate();
+
+      // Padding for previous month
+      for (let i = saturdayStartOffset - 1; i >= 0; i--) {
+        const dayDiv = document.createElement('div');
+        dayDiv.className = 'py-2 text-slate-300 ui-floor select-none';
+        dayDiv.textContent = prevMonthDays - i;
+        grid.appendChild(dayDiv);
+      }
+
+      // Current month days
+      const today = new Date();
+      for (let day = 1; day <= totalDays; day++) {
+        const dayDiv = document.createElement('button');
+        dayDiv.type = 'button';
+        dayDiv.className = 'py-2 rounded-xl text-slate-700 font-medium hover:bg-teal-50 hover:text-teal-600 transition-all flex items-center justify-center';
+        
+        // Check if today (simulated for March 15, 2025 or real today)
+        const isToday = year === today.getFullYear() && month === today.getMonth() && day === today.getDate();
+        if (isToday || (year === 2025 && month === 2 && day === 15)) {
+          dayDiv.classList.add('bg-teal-600', 'text-white', 'hover:bg-teal-700', 'hover:text-white', 'shadow-md', 'shadow-teal-600/20');
+        }
+
+        dayDiv.textContent = day;
+        
+        dayDiv.addEventListener('click', () => {
+          document.querySelectorAll('#calendar-grid button').forEach(b => {
+            if(!b.classList.contains('bg-teal-600')) b.classList.remove('bg-teal-50', 'text-teal-600', 'ring-2', 'ring-teal-600');
+          });
+          if(!dayDiv.classList.contains('bg-teal-600')) {
+            dayDiv.classList.add('bg-teal-50', 'text-teal-600', 'font-bold');
+          }
+        });
+
+        grid.appendChild(dayDiv);
+      }
+    }
+
+    document.getElementById('prev-month').addEventListener('click', () => {
+      currentDate.setMonth(currentDate.getMonth() - 1);
+      renderCalendar();
+    });
+
+    document.getElementById('next-month').addEventListener('click', () => {
+      currentDate.setMonth(currentDate.getMonth() + 1);
+      renderCalendar();
+    });
+
+    // Time slot selection
+    const timeSlots = document.querySelectorAll('.time-slot');
+    timeSlots.forEach(slot => {
+      slot.addEventListener('click', () => {
+        timeSlots.forEach(s => {
+          s.classList.remove('border-teal-600', 'bg-teal-50', 'text-teal-700', 'font-bold');
+        });
+        slot.classList.add('border-teal-600', 'bg-teal-50', 'text-teal-700', 'font-bold');
+      });
+    });
+
+    // Initial render
+    renderCalendar();
+  </script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>رمز التحقق - التطبيق البنكي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+    }
+    :lang(ar) {
+      letter-spacing: 0;
+      line-height: 1.7;
+    }
+    .text-floor-sm {
+      font-size: 14px !important;
+    }
+    /* Hide scrollbars for clean mobile appearance */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-slate-900 min-h-screen flex items-center justify-center p-0 sm:p-4">
+
+  <!-- Mobile Screen Container -->
+  <div class="w-full sm:max-w-[400px] h-screen sm:h-[800px] bg-slate-50 sm:rounded-[40px] shadow-2xl overflow-hidden flex flex-col justify-between relative border-0 sm:border-8 sm:border-slate-800">
+    
+    <!-- Status Bar & Top Navigation -->
+    <header class="px-6 pt-8 pb-4 flex items-center justify-between">
+      <button aria-label="رجوع" class="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-slate-700 hover:bg-slate-100 transition-colors">
+        <svg class="w-5 h-5 rtl:-scale-x-100" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+        </svg>
+      </button>
+      
+      <!-- Bank Brand / Logo Placeholder -->
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-lg bg-emerald-700 flex items-center justify-center text-white font-bold text-sm">مصرف</div>
+      </div>
+
+      <!-- Language Switcher -->
+      <button id="lang-switch" class="text-xs font-medium text-slate-600 bg-white px-3 py-1.5 rounded-full shadow-sm hover:bg-slate-100 transition-colors">
+        English
+      </button>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="px-6 flex-1 flex flex-col justify-center max-w-sm mx-auto w-full -mt-12">
+      
+      <!-- Title & Subtitle -->
+      <div class="text-center mb-8">
+        <h1 class="text-2xl font-bold text-slate-900 mb-3">أدخل الرمز</h1>
+        <p class="text-slate-600 text-floor-sm leading-relaxed">
+          أرسلنا رمز التحقق المكون من 6 أرقام إلى الرقم <bdi dir="ltr">+966 55 123 4567</bdi>
+        </p>
+      </div>
+
+      <!-- Code Input Boxes (LTR container for proper digit sequencing) -->
+      <div class="mb-8" dir="ltr">
+        <div class="flex justify-center gap-2 sm:gap-3" id="otp-container">
+          <input type="text" inputmode="numeric" maxlength="1" class="w-12 h-14 text-center text-xl font-bold bg-white border-2 border-slate-200 rounded-2xl focus:border-emerald-600 focus:outline-none transition-all shadow-sm" autofocus>
+          <input type="text" inputmode="numeric" maxlength="1" class="w-12 h-14 text-center text-xl font-bold bg-white border-2 border-slate-200 rounded-2xl focus:border-emerald-600 focus:outline-none transition-all shadow-sm">
+          <input type="text" inputmode="numeric" maxlength="1" class="w-12 h-14 text-center text-xl font-bold bg-white border-2 border-slate-200 rounded-2xl focus:border-emerald-600 focus:outline-none transition-all shadow-sm">
+          <input type="text" inputmode="numeric" maxlength="1" class="w-12 h-14 text-center text-xl font-bold bg-white border-2 border-slate-200 rounded-2xl focus:border-emerald-600 focus:outline-none transition-all shadow-sm">
+          <input type="text" inputmode="numeric" maxlength="1" class="w-12 h-14 text-center text-xl font-bold bg-white border-2 border-slate-200 rounded-2xl focus:border-emerald-600 focus:outline-none transition-all shadow-sm">
+          <input type="text" inputmode="numeric" maxlength="1" class="w-12 h-14 text-center text-xl font-bold bg-white border-2 border-slate-200 rounded-2xl focus:border-emerald-600 focus:outline-none transition-all shadow-sm">
+        </div>
+      </div>
+
+      <!-- Countdown / Resend -->
+      <div class="text-center mb-8">
+        <p class="text-slate-500 text-floor-sm">
+          إعادة الإرسال خلال <bdi dir="ltr">0:45</bdi>
+        </p>
+        <button class="text-emerald-700 font-semibold text-floor-sm mt-2 hover:underline disabled:opacity-50 disabled:no-underline" disabled>
+          إعادة إرسال الرمز
+        </button>
+      </div>
+
+      <!-- Verify Action Button -->
+      <button class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-semibold py-4 rounded-2xl shadow-lg shadow-emerald-700/20 transition-all active:scale-[0.99] text-base">
+        تحقق
+      </button>
+
+    </main>
+
+    <!-- Bottom Indicator for Mobile View -->
+    <footer class="py-3 flex justify-center">
+      <div class="w-32 h-1 bg-slate-300 rounded-full"></div>
+    </footer>
+
+  </div>
+
+  <!-- Interactive OTP & Language Switcher Script -->
+  <script>
+    const inputs = document.querySelectorAll('#otp-container input');
+
+    inputs.forEach((input, index) => {
+      input.addEventListener('input', (e) => {
+        const value = e.target.value;
+        if (value && index < inputs.length - 1) {
+          inputs[index + 1].focus();
+        }
+      });
+
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace' && !input.value && index > 0) {
+          inputs[index - 1].focus();
+        }
+      });
+    });
+
+    // Simple language switch demonstration toggle
+    const langSwitch = document.getElementById('lang-switch');
+    let isArabic = true;
+
+    langSwitch.addEventListener('click', () => {
+      isArabic = !isArabic;
+      if (isArabic) {
+        document.documentElement.lang = 'ar';
+        document.documentElement.dir = 'rtl';
+        langSwitch.textContent = 'English';
+        document.querySelector('h1').textContent = 'أدخل الرمز';
+        document.querySelector('main p').innerHTML = 'أرسلنا رمز التحقق المكون من 6 أرقام إلى الرقم <bdi dir="ltr">+966 55 123 4567</bdi>';
+        document.querySelector('button.bg-emerald-700').textContent = 'تحقق';
+      } else {
+        document.documentElement.lang = 'en';
+        document.documentElement.dir = 'ltr';
+        langSwitch.textContent = 'العربية';
+        document.querySelector('h1').textContent = 'Enter the code';
+        document.querySelector('main p').innerHTML = 'We sent a 6-digit code to <bdi dir="ltr">+966 55 123 4567</bdi>';
+        document.querySelector('button.bg-emerald-700').textContent = 'Verify';
+      }
+    });
+  </script>
+</body>
+</html>

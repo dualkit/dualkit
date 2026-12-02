@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>رمز التحقق لمرة واحدة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-color: #0b6b47;
+      --primary-dark: #074e33;
+      --primary-light: #e8f5ee;
+      --bg-color: #f7f9fa;
+      --card-bg: #ffffff;
+      --text-main: #1d2939;
+      --text-muted: #667085;
+      --border-color: #d0d5dd;
+      --border-focus: #0b6b47;
+      --error-color: #d92d20;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Tajawal', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: #121826;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    /* Phone Simulator Container */
+    .phone-container {
+      width: 100%;
+      max-width: 390px;
+      min-height: 780px;
+      background-color: var(--card-bg);
+      border-radius: 40px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      border: 8px solid #222b3d;
+    }
+
+    /* Status Bar */
+    .status-bar {
+      height: 44px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 24px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-main);
+      z-index: 10;
+    }
+
+    .status-icons {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .status-icons svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+    }
+
+    /* App Header / Navigation */
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 20px 8px;
+    }
+
+    .back-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .back-btn:hover {
+      background: var(--bg-color);
+    }
+
+    .back-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: var(--text-main);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
+
+    /* Content Area */
+    .content {
+      flex: 1;
+      padding: 24px 24px 32px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .app-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      align-self: flex-start;
+      background: var(--primary-light);
+      color: var(--primary-color);
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+
+    .app-badge svg {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
+    }
+
+    .heading-group {
+      margin-bottom: 32px;
+    }
+
+    .title {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 8px;
+      letter-spacing: -0.5px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--text-muted);
+    }
+
+    .phone-number {
+      direction: ltr;
+      display: inline-block;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    /* OTP Inputs */
+    .otp-container {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      direction: ltr; /* Keeps inputs ordered left-to-right */
+      margin-bottom: 28px;
+    }
+
+    .otp-input {
+      width: 48px;
+      height: 56px;
+      text-align: center;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-main);
+      background-color: var(--bg-color);
+      border: 1.5px solid var(--border-color);
+      border-radius: 12px;
+      outline: none;
+      transition: all 0.2s ease;
+      caret-color: var(--primary-color);
+    }
+
+    .otp-input:focus {
+      border-color: var(--border-focus);
+      background-color: #ffffff;
+      box-shadow: 0 0 0 4px rgba(11, 107, 71, 0.12);
+    }
+
+    .otp-input.filled {
+      border-color: var(--primary-color);
+      background-color: #ffffff;
+    }
+
+    /* Resend Section */
+    .resend-section {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: auto;
+      min-height: 36px;
+    }
+
+    .countdown-text {
+      font-size: 14px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .countdown-number {
+      font-weight: 700;
+      color: var(--text-main);
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .resend-btn {
+      background: none;
+      border: none;
+      color: var(--primary-color);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      transition: background 0.2s;
+    }
+
+    .resend-btn:hover {
+      background: var(--primary-light);
+    }
+
+    /* Action Buttons */
+    .footer-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .verify-btn {
+      width: 100%;
+      height: 52px;
+      background-color: var(--primary-color);
+      color: #ffffff;
+      border: none;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(11, 107, 71, 0.25);
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .verify-btn:hover {
+      background-color: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .verify-btn:active {
+      transform: translateY(0);
+    }
+
+    .verify-btn:disabled {
+      background-color: #d0d5dd;
+      color: #98a2b3;
+      box-shadow: none;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .security-notice {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    .security-notice svg {
+      width: 14px;
+      height: 14px;
+      stroke: var(--text-muted);
+      stroke-width: 2;
+      fill: none;
+    }
+
+    /* Home Indicator */
+    .home-indicator {
+      width: 134px;
+      height: 5px;
+      background-color: #d0d5dd;
+      border-radius: 100px;
+      margin: 12px auto 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="phone-container">
+    <!-- Top Status Bar -->
+    <div class="status-bar">
+      <span>09:41</span>
+      <div class="status-icons">
+        <!-- Signal -->
+        <svg viewBox="0 0 24 24"><path d="M2 20h20L22 4z"/></svg>
+        <!-- Wifi -->
+        <svg viewBox="0 0 24 24"><path d="M12 4C7.31 4 3.07 5.9 0 8.98L12 21 24 8.98C20.93 5.9 16.69 4 12 4zm0 3.5c3.5 0 6.72 1.39 9.11 3.67L12 19.34 2.89 11.17C5.28 8.89 8.5 7.5 12 7.5z"/></svg>
+        <!-- Battery -->
+        <svg viewBox="0 0 24 24"><path d="M17 5v14H7V5h10m1-2H6c-.55 0-1 .45-1 1v16c0 .55.45 1 1 1h12c.55 0 1-.45 1-1V4c0-.55-.45-1-1-1zm3 6h1v6h-1z"/></svg>
+      </div>
+    </div>
+
+    <!-- Navigation Header -->
+    <div class="nav-bar">
+      <button class="back-btn" aria-label="رجوع">
+        <svg viewBox="0 0 24 24">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content">
+      <div class="app-badge">
+        <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+        توثيق إلكتروني آمن
+      </div>
+
+      <div class="heading-group">
+        <h1 class="title">أدخل رمز التحقق</h1>
+        <p class="subtitle">
+          تم إرسال رمز التحقق المكوّن من 6 أرقام إلى 
+          <span class="phone-number">+966 55 123 4567</span>
+        </p>
+      </div>
+
+      <!-- 6-digit input boxes -->
+      <div class="otp-container" id="otp-container">
+        <input type="text" inputmode="numeric" maxlength="1" class="otp-input" data-index="0" autofocus>
+        <input type="text" inputmode="numeric" maxlength="1" class="otp-input" data-index="1">
+        <input type="text" inputmode="numeric" maxlength="1" class="otp-input" data-index="2">
+        <input type="text" inputmode="numeric" maxlength="1" class="otp-input" data-index="3">
+        <input type="text" inputmode="numeric" maxlength="1" class="otp-input" data-index="4">
+        <input type="text" inputmode="numeric" maxlength="1" class="otp-input" data-index="5">
+      </div>
+
+      <!-- Countdown / Resend -->
+      <div class="resend-section">
+        <div class="countdown-text" id="countdown-wrapper">
+          <span>إعادة الإرسال خلال</span>
+          <span class="countdown-number" id="timer">0:45</span>
+        </div>
+        <button class="resend-btn" id="resend-btn">إعادة إرسال الرمز</button>
+      </div>
+
+      <!-- Actions -->
+      <div class="footer-actions">
+        <button class="verify-btn" id="verify-btn" disabled>تأكيد</button>
+        <div class="security-notice">
+          <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+          لا تشارك رمز التوثيق السري مع أي شخص
+        </div>
+      </div>
+    </div>
+
+    <!-- Home Bar Indicator -->
+    <div class="home-indicator"></div>
+  </div>
+
+  <script>
+    const inputs = document.querySelectorAll('.otp-input');
+    const verifyBtn = document.getElementById('verify-btn');
+    const timerElem = document.getElementById('timer');
+    const countdownWrapper = document.getElementById('countdown-wrapper');
+    const resendBtn = document.getElementById('resend-btn');
+
+    // Handle Input Navigation & Paste
+    inputs.forEach((input, index) => {
+      input.addEventListener('input', (e) => {
+        const val = e.target.value.replace(/[^0-9]/g, '');
+        e.target.value = val;
+
+        if (val) {
+          input.classList.add('filled');
+          if (index < inputs.length - 1) {
+            inputs[index + 1].focus();
+          }
+        } else {
+          input.classList.remove('filled');
+        }
+        checkCompletion();
+      });
+
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace' && !e.target.value && index > 0) {
+          inputs[index - 1].focus();
+        }
+      });
+
+      // Handle paste of whole OTP
+      input.addEventListener('paste', (e) => {
+        e.preventDefault();
+        const pastedData = (e.clipboardData || window.clipboardData).getData('text').trim();
+        const digits = pastedData.replace(/\D/g, '').slice(0, 6);
+
+        if (digits.length > 0) {
+          digits.split('').forEach((char, idx) => {
+            if (inputs[idx]) {
+              inputs[idx].value = char;
+              inputs[idx].classList.add('filled');
+            }
+          });
+          const focusIndex = Math.min(digits.length, 5);
+          inputs[focusIndex].focus();
+          checkCompletion();
+        }
+      });
+    });
+
+    function checkCompletion() {
+      const isComplete = Array.from(inputs).every(input => input.value.trim().length === 1);
+      verifyBtn.disabled = !isComplete;
+    }
+
+    // Countdown Timer logic
+    let remainingTime = 45;
+    let timerInterval = null;
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      countdownWrapper.style.display = 'flex';
+      resendBtn.style.display = 'none';
+
+      timerInterval = setInterval(() => {
+        remainingTime--;
+        const secondsFormatted = remainingTime < 10 ? `0${remainingTime}` : remainingTime;
+        timerElem.textContent = `0:${secondsFormatted}`;
+
+        if (remainingTime <= 0) {
+          clearInterval(timerInterval);
+          countdownWrapper.style.display = 'none';
+          resendBtn.style.display = 'block';
+        }
+      }, 1000);
+    }
+
+    // Resend Button Action
+    resendBtn.addEventListener('click', () => {
+      remainingTime = 45;
+      timerElem.textContent = '0:45';
+      startTimer();
+      inputs.forEach(input => {
+        input.value = '';
+        input.classList.remove('filled');
+      });
+      inputs[0].focus();
+      checkCompletion();
+    });
+
+    // Verification trigger
+    verifyBtn.addEventListener('click', () => {
+      const code = Array.from(inputs).map(i => i.value).join('');
+      verifyBtn.textContent = 'جاري التحقق...';
+      verifyBtn.disabled = true;
+
+      setTimeout(() => {
+        alert('تم تأكيد الرمز بنجاح: ' + code);
+        verifyBtn.textContent = 'تأكيد';
+        verifyBtn.disabled = false;
+      }, 800);
+    });
+
+    // Initialize timer on load
+    startTimer();
+  </script>
+</body>
+</html>

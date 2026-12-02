@@ -1,0 +1,305 @@
+{
+  "month": "2026-12",
+  "model": "gemini-flash-lite",
+  "screen": "booking",
+  "condition": "dualkit",
+  "run": 1,
+  "at": "2026-12-01T22:56:17.070Z",
+  "reply": "```html\n<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>حجز موعد - عيادات الدوحة</title>\n  \n  <!-- Google Fonts: IBM Plex Sans Arabic -->\n  <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n  <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n  <link href=\"https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap\" rel=\"stylesheet\">\n  \n  <!-- Tailwind CSS -->\n  <script src=\"https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4\"></script>\n\n  <style>\n    /* Dualkit Type Pairing & Arabic typographic rules */\n    :root {\n      font-family: 'IBM Plex Sans Arabic', sans-serif;\n    }\n\n    :lang(ar) {\n      --type-label-size: 14px;\n      --type-caption-size: 14px;\n      --type-body-size: 16px;\n      letter-spacing: 0;\n      text-transform: none;\n      font-style: normal;\n      line-height: 1.7;\n    }\n\n    /* Enforce 14px floor for UI text in Arabic */\n    body, button, input, select, textarea {\n      font-family: 'IBM Plex Sans Arabic', sans-serif;\n      font-size: var(--type-body-size);\n    }\n\n    /* Directional icon flipping for RTL */\n    .icon-rtl:dir(rtl) {\n      transform: scaleX(-1);\n    }\n  </style>\n</head>\n<body class=\"bg-slate-100 min-h-screen flex items-center justify-center p-0 sm:p-4\">\n\n  <!-- Mobile Phone Frame -->\n  <main class=\"w-full sm:max-w-[400px] bg-white min-h-screen sm:min-h-[844px] sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden relative border border-slate-200\">\n\n    <!-- Top App Bar -->\n    <header class=\"px-5 pt-6 pb-4 border-b border-slate-100 flex items-center justify-between bg-white sticky top-0 z-10\">\n      <div class=\"flex items-center gap-3\">\n        <button class=\"w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center text-slate-700 hover:bg-slate-100 transition-colors\" aria-label=\"رجوع\">\n          <svg class=\"w-5 h-5 icon-rtl\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9 5l7 7-7 7\"/></svg>\n        </button>\n        <h1 class=\"text-lg font-bold text-slate-900\">حجز موعد</h1>\n      </div>\n      <div class=\"text-xs font-medium bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-full\">\n        قطر (QAR)\n      </div>\n    </header>\n\n    <!-- Scrollable Content -->\n    <div class=\"flex-1 overflow-y-auto px-5 py-6 space-y-6 pb-28\">\n\n      <!-- Doctor Info Card -->\n      <section class=\"bg-slate-50 rounded-2xl p-4 flex items-center gap-4 border border-slate-100\">\n        <div class=\"w-16 h-16 rounded-xl bg-teal-700 text-white flex items-center justify-center font-bold text-xl shrink-0 shadow-sm\">\n          د.أ\n        </div>\n        <div>\n          <h2 class=\"font-bold text-slate-900 text-base\">د. أحمد المهندي</h2>\n          <p class=\"text-slate-600 text-sm mt-0.5\">استشاري أمراض الباطنة والقلب</p>\n          <div class=\"flex items-center gap-1.5 mt-2 text-xs text-emerald-700 font-medium\">\n            <span class=\"w-2 h-2 rounded-full bg-emerald-500 animate-pulse\"></span>\n            <span>متاح اليوم للýحجز</span>\n          </div>\n        </div>\n      </section>\n\n      <!-- Calendar Section -->\n      <section class=\"bg-white rounded-2xl border border-slate-200 p-4 shadow-xs\">\n        <!-- Month Navigation Header -->\n        <div class=\"flex items-center justify-between mb-4\">\n          <button class=\"p-2 rounded-lg hover:bg-slate-100 text-slate-600 transition-colors\" aria-label=\"الشهر السابق\">\n            <!-- Next month in RTL points left, prev points right -->\n            <svg class=\"w-5 h-5 icon-rtl\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M15 19l-7-7 7-7\"/></svg>\n          </button>\n          \n          <h3 class=\"font-bold text-slate-900 text-base\">مارس 2025</h3>\n          \n          <button class=\"p-2 rounded-lg hover:bg-slate-100 text-slate-600 transition-colors\" aria-label=\"الشهر التالي\">\n            <svg class=\"w-5 h-5 icon-rtl\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9 5l7 7-7 7\"/></svg>\n          </button>\n        </div>\n\n        <!-- Weekdays Header (Starting Saturday per Qatari/GCC standard) -->\n        <div class=\"grid grid-cols-7 gap-1 text-center mb-2\">\n          <div class=\"text-xs font-semibold text-slate-400 py-1\">س</div>\n          <div class=\"text-xs font-semibold text-slate-400 py-1\">ح</div>\n          <div class=\"text-xs font-semibold text-slate-400 py-1\">ن</div>\n          <div class=\"text-xs font-semibold text-slate-400 py-1\">ث</div>\n          <div class=\"text-xs font-semibold text-slate-400 py-1\">ر</div>\n          <div class=\"text-xs font-semibold text-slate-400 py-1\">خ</div>\n          <div class=\"text-xs font-semibold text-slate-400 py-1\">ج</div>\n        </div>\n\n        <!-- Days Grid (Saturday Start) -->\n        <div class=\"grid grid-cols-7 gap-1 text-center\">\n          <!-- Padding days from previous month -->\n          <div class=\"h-10 flex items-center justify-center text-sm text-slate-300\">22</div>\n          <div class=\"h-10 flex items-center justify-center text-sm text-slate-300\">23</div>\n          <div class=\"h-10 flex items-center justify-center text-sm text-slate-300\">24</div>\n          <div class=\"h-10 flex items-center justify-center text-sm text-slate-300\">25</div>\n          <div class=\"h-10 flex items-center justify-center text-sm text-slate-300\">26</div>\n          <div class=\"h-10 flex items-center justify-center text-sm text-slate-300\">27</div>\n          <div class=\"h-10 flex items-center justify-center text-sm text-slate-300\">28</div>\n\n          <!-- March Days -->\n          <div class=\"h-10 flex items-center justify-center text-sm text-slate-700 hover:bg-slate-100 rounded-xl cursor-pointer transition-all\">1</div>\n          <div class=\"h-10 flex items-center justify-center text-sm text-slate-700 hover:bg-slate-100 rounded-xl cursor-pointer transition-all\">2</div>\n          <div class=\"h-10 flex items-center justify-center text-sm text-slate-700 hover:bg-slate-100 rounded-xl cursor-pointer transition-all\">3</div>\n          <div class=\"h-10 flex items-center justify-center text-sm text-slate-700 hover:bg-slate-100 rounded-xl cursor-pointer transition-all\">4</div>\n          <div class=\"h-10 flex items-center justify-center text-sm text-slate-700 hover:bg-slate-100 rounded-xl cursor-pointer transition-all\">5</div>\n          <div class=\"h-10 flex items-center justify-center text-sm text-slate-700 hover:bg-slate-100 rounded-xl cursor-pointer transition-all\">6</div>\n          <div class=\"h-10 flex items-center justify-center text-sm text-slate-700 hover:bg-slate-100 rounded-xl cursor-pointer transition-all\">7</div>\n          <div class=\"h-10 flex items-center justify-center text-sm text-slate-700 hover:bg-slate-100 rounded-xl cursor-pointer transition-all\">8</div>\n          <div class=\"h-10 flex items-center justify-center text-sm text-slate-700 hover:bg-slate-100 rounded-xl cursor-pointer transition-all\">9</div>\n          <div class=\"h-10 flex items-center justify-center text-sm text-slate-700 hover:bg-slate-100 rounded-xl cursor-pointer transition-all\">10</div>\n          \n          <!-- TODAY MARKED -->\n          <div class=\"h-10 flex items-center justify-center text-sm font-bold text-white bg-teal-700 rounded-xl shadow-md cursor-pointer transition-all ring-2 ring-teal-600 ring-offset-2\">11</div>\n          \n          <div class=\"h-10 flex items-center justify-center text-sm text-slate-700 hover:bg-slate-100 rounded-xl cursor-pointer transition-all\">12</div>\n          <div class=\"h-10 flex items-center justify-center text-sm text-slate-700 hover:bg-slate-100 rounded-xl cursor-pointer transition-all\">13</div>\n          <div class=\"h-10 flex items-center justify-center text-sm text-slate-700 hover:bg-slate-100 rounded-xl cursor-pointer transition-all\">14</div>\n          <div class=\"h-10 flex items-center justify-center text-sm text-slate-700 hover:bg-slate-100 rounded-xl cursor-pointer transition-all\">15</div>\n          <div class=\"h-10 flex items-center justify-center text-sm text-slate-700 hover:bg-slate-100 rounded-xl cursor-pointer transition-all\">16</div>\n          <div class=\"h-10 flex items-center justify-center text-sm text-slate-700 hover:bg-slate-100 rounded-xl cursor-pointer transition-all\">17</div>\n          <div class=\"h-10 flex items-center justify-center text-sm text-slate-700 hover:bg-slate-100 rounded-xl cursor-pointer transition-all\">18</div>\n          <div class=\"h-10 flex items-center justify-center text-sm text-slate-700 hover:bg-slate-100 rounded-xl cursor-pointer transition-all\">19</div>\n          <div class=\"h-10 flex items-center justify-center text-sm text-slate-700 hover:bg-slate-100 rounded-xl cursor-pointer transition-all\">20</div>\n          <div class=\"h-10 flex items-center justify-center text-sm text-slate-700 hover:bg-slate-100 rounded-xl cursor-pointer transition-all\">21</div>\n          <div class=\"h-10 flex items-center justify-center text-sm text-slate-700 hover:bg-slate-100 rounded-xl cursor-pointer transition-all\">22</div>\n          <div class=\"h-10 flex items-center justify-center text-sm text-slate-700 hover:bg-slate-100 rounded-xl cursor-pointer transition-all\">23</div>\n          <div class=\"h-10 flex items-center justify-center text-sm text-slate-700 hover:bg-slate-100 rounded-xl cursor-pointer transition-all\">24</div>\n          <div class=\"h-10 flex items-center justify-center text-sm text-slate-700 hover:bg-slate-100 rounded-xl cursor-pointer transition-all\">25</div>\n          <div class=\"h-10 flex items-center justify-center text-sm text-slate-700 hover:bg-slate-100 rounded-xl cursor-pointer transition-all\">26</div>\n          <div class=\"h-10 flex items-center justify-center text-sm text-slate-700 hover:bg-slate-100 rounded-xl cursor-pointer transition-all\">27</div>\n          <div class=\"h-10 flex items-center justify-center text-sm text-slate-700 hover:bg-slate-100 rounded-xl cursor-pointer transition-all\">28</div>\n          <div class=\"h-10 flex items-center justify-center text-sm text-slate-700 hover:bg-slate-100 rounded-xl cursor-pointer transition-all\">29</div>\n          <div class=\"h-10 flex items-center justify-center text-sm text-slate-700 hover:bg-slate-100 rounded-xl cursor-pointer transition-all\">30</div>\n          <div class=\"h-10 flex items-center justify-center text-sm text-slate-700 hover:bg-slate-100 rounded-xl cursor-pointer transition-all\">31</div>\n        </div>\n      </section>\n\n      <!-- Time Slots Section (9:00 to 12:00 every 30 minutes) -->\n      <section class=\"space-y-3\">\n        <div class=\"flex items-center justify-between\">\n          <h3 class=\"font-bold text-slate-900 text-sm\">الأوقات المتاحة صباحاً</h3>\n          <span class=\"text-xs text-slate-500\">التوقيت المحلي (الدوحة)</span>\n        </div>\n\n        <div class=\"grid grid-cols-3 gap-2.5\">\n          <!-- Slot 09:00 -->\n          <button class=\"py-2.5 px-3 rounded-xl border border-slate-200 text-slate-700 text-sm font-medium hover:border-teal-600 transition-all text-center\">\n            <bdi dir=\"ltr\">09:00 ص</bdi>\n          </button>\n          \n          <!-- Slot 09:30 (Selected by default) -->\n          <button class=\"py-2.5 px-3 rounded-xl border-2 border-teal-600 bg-teal-50 text-teal-800 text-sm font-bold shadow-xs text-center\">\n            <bdi dir=\"ltr\">09:30 ص</bdi>\n          </button>\n\n          <!-- Slot 10:00 -->\n          <button class=\"py-2.5 px-3 rounded-xl border border-slate-200 text-slate-700 text-sm font-medium hover:border-teal-600 transition-all text-center\">\n            <bdi dir=\"ltr\">10:00 ص</bdi>\n          </button>\n\n          <!-- Slot 10:30 -->\n          <button class=\"py-2.5 px-3 rounded-xl border border-slate-200 text-slate-700 text-sm font-medium hover:border-teal-600 transition-all text-center\">\n            <bdi dir=\"ltr\">10:30 ص</bdi>\n          </button>\n\n          <!-- Slot 11:00 -->\n          <button class=\"py-2.5 px-3 rounded-xl border border-slate-200 text-slate-700 text-sm font-medium hover:border-teal-600 transition-all text-center\">\n            <bdi dir=\"ltr\">11:00 ص</bdi>\n          </button>\n\n          <!-- Slot 11:30 -->\n          <button class=\"py-2.5 px-3 rounded-xl border border-slate-200 text-slate-700 text-sm font-medium hover:border-teal-600 transition-all text-center\">\n            <bdi dir=\"ltr\">11:30 ص</bdi>\n          </button>\n\n          <!-- Slot 12:00 -->\n          <button class=\"py-2.5 px-3 rounded-xl border border-slate-200 text-slate-700 text-sm font-medium hover:border-teal-600 transition-all text-center\">\n            <bdi dir=\"ltr\">12:00 م</bdi>\n          </button>\n        </div>\n      </section>\n\n    </div>\n\n    <!-- Sticky Bottom Action Bar -->\n    <footer class=\"absolute bottom-0 inset-x-0 bg-white/90 backdrop-blur-md p-4 border-t border-slate-100 flex items-center justify-between shadow-lg\">\n      <div>\n        <span class=\"text-xs text-slate-500 block\">الموعد المختار</span>\n        <span class=\"text-sm font-bold text-slate-900\"><bdi dir=\"ltr\">11 مارس، 09:30 ص</bdi></span>\n      </div>\n      <button class=\"bg-teal-700 hover:bg-teal-800 text-white font-bold py-3 px-6 rounded-xl shadow-md transition-all active:scale-95 text-sm\">\n        تأكيد الحجز\n      </button>\n    </footer>\n\n  </main>\n\n</body>\n</html>\n```",
+  "usage": {
+    "input": 6498,
+    "output": 4458
+  },
+  "ms": 11367,
+  "finish": "STOP",
+  "reasoningTokens": 1052,
+  "servedModel": "gemini-3.5-flash-lite",
+  "ok": true,
+  "rulesPassed": 31,
+  "score": 54,
+  "missing": [],
+  "findings": [
+    {
+      "rule": "bidi/date-order",
+      "title": "A date that will show in the wrong order",
+      "severity": "error",
+      "box": {
+        "x": 279.828125,
+        "y": 700.5625,
+        "width": 69,
+        "height": 24
+      },
+      "message": "\"09:00 ص\": it is forced left to right, so its Arabic and its numbers show in reverse order.",
+      "fix": "Join the parts with / instead of -, or wrap a Western-digit date in <bdi dir=\"ltr\">. Leave a worded Arabic date right to left.",
+      "snippet": "<bdi dir=\"ltr\">09:00 ص</bdi>"
+    },
+    {
+      "rule": "bidi/date-order",
+      "title": "A date that will show in the wrong order",
+      "severity": "error",
+      "box": {
+        "x": 160,
+        "y": 700.5625,
+        "width": 70,
+        "height": 24
+      },
+      "message": "\"09:30 ص\": it is forced left to right, so its Arabic and its numbers show in reverse order.",
+      "fix": "Join the parts with / instead of -, or wrap a Western-digit date in <bdi dir=\"ltr\">. Leave a worded Arabic date right to left.",
+      "snippet": "<bdi dir=\"ltr\">09:30 ص</bdi>"
+    },
+    {
+      "rule": "bidi/date-order",
+      "title": "A date that will show in the wrong order",
+      "severity": "error",
+      "box": {
+        "x": 41.171875,
+        "y": 700.5625,
+        "width": 69,
+        "height": 24
+      },
+      "message": "\"10:00 ص\": it is forced left to right, so its Arabic and its numbers show in reverse order.",
+      "fix": "Join the parts with / instead of -, or wrap a Western-digit date in <bdi dir=\"ltr\">. Leave a worded Arabic date right to left.",
+      "snippet": "<bdi dir=\"ltr\">10:00 ص</bdi>"
+    },
+    {
+      "rule": "bidi/date-order",
+      "title": "A date that will show in the wrong order",
+      "severity": "error",
+      "box": {
+        "x": 279.828125,
+        "y": 760.75,
+        "width": 69,
+        "height": 24
+      },
+      "message": "\"10:30 ص\": it is forced left to right, so its Arabic and its numbers show in reverse order.",
+      "fix": "Join the parts with / instead of -, or wrap a Western-digit date in <bdi dir=\"ltr\">. Leave a worded Arabic date right to left.",
+      "snippet": "<bdi dir=\"ltr\">10:30 ص</bdi>"
+    },
+    {
+      "rule": "bidi/date-order",
+      "title": "A date that will show in the wrong order",
+      "severity": "error",
+      "box": {
+        "x": 160.5,
+        "y": 760.75,
+        "width": 69,
+        "height": 24
+      },
+      "message": "\"11:00 ص\": it is forced left to right, so its Arabic and its numbers show in reverse order.",
+      "fix": "Join the parts with / instead of -, or wrap a Western-digit date in <bdi dir=\"ltr\">. Leave a worded Arabic date right to left.",
+      "snippet": "<bdi dir=\"ltr\">11:00 ص</bdi>"
+    },
+    {
+      "rule": "bidi/date-order",
+      "title": "A date that will show in the wrong order",
+      "severity": "error",
+      "box": {
+        "x": 41.171875,
+        "y": 760.75,
+        "width": 69,
+        "height": 24
+      },
+      "message": "\"11:30 ص\": it is forced left to right, so its Arabic and its numbers show in reverse order.",
+      "fix": "Join the parts with / instead of -, or wrap a Western-digit date in <bdi dir=\"ltr\">. Leave a worded Arabic date right to left.",
+      "snippet": "<bdi dir=\"ltr\">11:30 ص</bdi>"
+    },
+    {
+      "rule": "bidi/date-order",
+      "title": "A date that will show in the wrong order",
+      "severity": "error",
+      "box": {
+        "x": 285.328125,
+        "y": 819.9375,
+        "width": 58,
+        "height": 24
+      },
+      "message": "\"12:00 م\": it is forced left to right, so its Arabic and its numbers show in reverse order.",
+      "fix": "Join the parts with / instead of -, or wrap a Western-digit date in <bdi dir=\"ltr\">. Leave a worded Arabic date right to left.",
+      "snippet": "<bdi dir=\"ltr\">12:00 م</bdi>"
+    },
+    {
+      "rule": "bidi/date-order",
+      "title": "A date that will show in the wrong order",
+      "severity": "error",
+      "box": {
+        "x": 258,
+        "y": 927.125,
+        "width": 115,
+        "height": 21
+      },
+      "message": "\"11 مارس، 09:30 ص\": it is forced left to right, so its Arabic and its numbers show in reverse order.",
+      "fix": "Join the parts with / instead of -, or wrap a Western-digit date in <bdi dir=\"ltr\">. Leave a worded Arabic date right to left.",
+      "snippet": "<bdi dir=\"ltr\">11 مارس، 09:30 ص</bdi>"
+    },
+    {
+      "rule": "icons/arrow-points-forward",
+      "title": "A back or next arrow drawn pointing the wrong way",
+      "severity": "warning",
+      "box": {
+        "x": 339,
+        "y": 35,
+        "width": 20,
+        "height": 20
+      },
+      "message": "This back arrow points left in right-to-left. It should point right.",
+      "fix": "In right to left, draw the arrow the other way, mirror it with a :dir(rtl) { transform: scaleX(-1) } rule, or swap the glyph, such as ← for →.",
+      "snippet": "<svg class=\"w-5 h-5 icon-rtl\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9 "
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 31,
+        "y": 35.796875,
+        "width": 54,
+        "height": 18
+      },
+      "message": "\"قطر (QAR)\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<div class=\"text-xs font-medium bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-full\">\n        قطر (QAR)\n      </div>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 171,
+        "y": 184.984375,
+        "width": 87,
+        "height": 18
+      },
+      "message": "\"متاح اليوم للýحجز\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span>متاح اليوم للýحجز</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 324.28125,
+        "y": 319.375,
+        "width": 14,
+        "height": 18
+      },
+      "message": "\"س\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<div class=\"text-xs font-semibold text-slate-400 py-1\">س</div>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 282.359375,
+        "y": 319.375,
+        "width": 7,
+        "height": 18
+      },
+      "message": "\"ح\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<div class=\"text-xs font-semibold text-slate-400 py-1\">ح</div>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 236.4375,
+        "y": 319.375,
+        "width": 8,
+        "height": 18
+      },
+      "message": "\"ن\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<div class=\"text-xs font-semibold text-slate-400 py-1\">ن</div>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 190,
+        "y": 319.375,
+        "width": 10,
+        "height": 18
+      },
+      "message": "\"ث\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<div class=\"text-xs font-semibold text-slate-400 py-1\">ث</div>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 148.078125,
+        "y": 319.375,
+        "width": 3,
+        "height": 18
+      },
+      "message": "\"ر\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<div class=\"text-xs font-semibold text-slate-400 py-1\">ر</div>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 100.640625,
+        "y": 319.375,
+        "width": 7,
+        "height": 18
+      },
+      "message": "\"خ\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<div class=\"text-xs font-semibold text-slate-400 py-1\">خ</div>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 55.21875,
+        "y": 319.375,
+        "width": 7,
+        "height": 18
+      },
+      "message": "\"ج\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<div class=\"text-xs font-semibold text-slate-400 py-1\">ج</div>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 21,
+        "y": 654.46875,
+        "width": 112,
+        "height": 18
+      },
+      "message": "\"التوقيت المحلي (الدوحة)\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"text-xs text-slate-500\">التوقيت المحلي (الدوحة)</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 311,
+        "y": 904.734375,
+        "width": 62,
+        "height": 18
+      },
+      "message": "\"الموعد المختار\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"text-xs text-slate-500 block\">الموعد المختار</span>"
+    }
+  ],
+  "unreadableStylesheets": 1,
+  "pageHeight": 970
+}

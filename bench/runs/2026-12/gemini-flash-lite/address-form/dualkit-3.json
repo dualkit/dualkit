@@ -1,0 +1,67 @@
+{
+  "month": "2026-12",
+  "model": "gemini-flash-lite",
+  "screen": "address-form",
+  "condition": "dualkit",
+  "run": 3,
+  "at": "2026-12-01T22:50:19.896Z",
+  "reply": "```html\n<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>عنوان التوصيل - تطبيق البقالة</title>\n  <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n  <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n  <link href=\"https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap\" rel=\"stylesheet\">\n  <style>\n    :root {\n      --primary: #059669;\n      --primary-dark: #047857;\n      --bg-color: #f3f4f6;\n      --card-bg: #ffffff;\n      --text-main: #1f2937;\n      --text-muted: #6b7280;\n      --border-color: #d1d5db;\n      --focus-ring: rgba(5, 150, 105, 0.2);\n    }\n\n    /* Dualkit Arabic type pairing rules */\n    :lang(ar) {\n      --type-label-size: 14px;\n      --type-caption-size: 14px;\n      --type-body-size: 16px;\n      letter-spacing: 0;\n      text-transform: none;\n      font-style: normal;\n      line-height: 1.7;\n      font-family: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif;\n    }\n\n    * {\n      box-sizing: border-box;\n      margin: 0;\n      padding: 0;\n    }\n\n    body {\n      background-color: var(--bg-color);\n      color: var(--text-main);\n      font-size: var(--type-body-size);\n      display: flex;\n      justify-content: center;\n      align-items: center;\n      min-height: 100vh;\n    }\n\n    .phone-frame {\n      width: 100%;\n      max-width: 430px;\n      height: 100vh;\n      max-height: 932px;\n      background-color: var(--card-bg);\n      display: flex;\n      flex-direction: column;\n      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);\n      position: relative;\n      overflow: hidden;\n    }\n\n    @media (min-width: 432px) {\n      .phone-frame {\n        height: 884px;\n        border-radius: 40px;\n        border: 8px solid #111827;\n      }\n    }\n\n    /* Header */\n    header {\n      display: flex;\n      align-items: center;\n      justify-content: space-between;\n      padding: 16px 20px;\n      border-bottom: 1px solid #e5e7eb;\n      background-color: #ffffff;\n      position: sticky;\n      top: 0;\n      z-index: 10;\n    }\n\n    .header-title {\n      font-size: 18px;\n      font-weight: 600;\n      color: var(--text-main);\n    }\n\n    .icon-btn {\n      background: none;\n      border: none;\n      cursor: pointer;\n      padding: 8px;\n      border-radius: 50%;\n      display: flex;\n      align-items: center;\n      justify-content: center;\n      color: var(--text-main);\n    }\n\n    .icon-btn:hover {\n      background-color: var(--bg-color);\n    }\n\n    /* Mirror directional back icon for RTL */\n    .icon-directional:dir(rtl) {\n      transform: scaleX(-1);\n    }\n\n    /* Form Body */\n    .form-scroll {\n      flex: 1;\n      overflow-y: auto;\n      padding: 20px;\n    }\n\n    .form-group {\n      margin-bottom: 20px;\n    }\n\n    label {\n      display: block;\n      font-size: var(--type-label-size);\n      font-weight: 500;\n      margin-bottom: 8px;\n      color: var(--text-main);\n    }\n\n    .required::after {\n      content: \" *\";\n      color: #dc2626;\n    }\n\n    input, select {\n      width: 100%;\n      height: 48px;\n      padding: 0 16px;\n      font-size: var(--type-body-size);\n      font-family: inherit;\n      border: 1px solid var(--border-color);\n      border-radius: 12px;\n      background-color: #ffffff;\n      color: var(--text-main);\n      transition: border-color 0.2s, box-shadow 0.2s;\n    }\n\n    input:focus, select:focus {\n      outline: none;\n      border-color: var(--primary);\n      box-shadow: 0 0 0 3px var(--focus-ring);\n    }\n\n    select {\n      appearance: none;\n      background-image: url(\"data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e\");\n      background-repeat: no-repeat;\n      background-position: left 16px center;\n      background-size: 16px;\n    }\n\n    .hint {\n      display: block;\n      font-size: var(--type-caption-size);\n      color: var(--text-muted);\n      margin-top: 6px;\n    }\n\n    /* Phone & LTR Input wrappers */\n    .phone-input-wrapper {\n      display: flex;\n      align-items: center;\n      border: 1px solid var(--border-color);\n      border-radius: 12px;\n      overflow: hidden;\n      background-color: #ffffff;\n      transition: border-color 0.2s, box-shadow 0.2s;\n    }\n\n    .phone-input-wrapper:focus-within {\n      border-color: var(--primary);\n      box-shadow: 0 0 0 3px var(--focus-ring);\n    }\n\n    .country-code {\n      padding: 0 16px;\n      background-color: #f9fafb;\n      border-inline-end: 1px solid var(--border-color);\n      color: var(--text-muted);\n      font-weight: 500;\n      height: 48px;\n      display: flex;\n      align-items: center;\n    }\n\n    .phone-input-wrapper input {\n      border: none;\n      box-shadow: none;\n    }\n\n    .phone-input-wrapper input:focus {\n      box-shadow: none;\n    }\n\n    /* Footer / Submit */\n    .form-footer {\n      padding: 16px 20px;\n      background-color: #ffffff;\n      border-top: 1px solid #e5e7eb;\n    }\n\n    .btn-primary {\n      width: 100%;\n      height: 52px;\n      background-color: var(--primary);\n      color: #ffffff;\n      border: none;\n      border-radius: 12px;\n      font-size: 16px;\n      font-weight: 600;\n      font-family: inherit;\n      cursor: pointer;\n      display: flex;\n      align-items: center;\n      justify-content: center;\n      transition: background-color 0.2s;\n    }\n\n    .btn-primary:hover {\n      background-color: var(--primary-dark);\n    }\n\n    .btn-primary:active {\n      transform: scale(0.98);\n    }\n  </style>\n</head>\n<body>\n\n  <div class=\"phone-frame\">\n    <!-- Header -->\n    <header>\n      <button class=\"icon-btn\" aria-label=\"الرجوع\">\n        <svg class=\"icon-directional\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n          <polyline points=\"15 18 9 12 15 6\"></polyline>\n        </svg>\n      </button>\n      <h1 class=\"header-title\">إضافة عنوان توصيل جديد</h1>\n      <div style=\"width: 40px;\"></div> <!-- Spacer for symmetry -->\n    </header>\n\n    <!-- Form Content -->\n    <div class=\"form-scroll\">\n      <form id=\"addressForm\" onsubmit=\"event.preventDefault();\">\n        \n        <!-- Emirate Picker -->\n        <div class=\"form-group\">\n          <label for=\"emirate\" class=\"required\">الإمارة</label>\n          <select id=\"emirate\" name=\"emirate\" required>\n            <option value=\"dubai\" selected>دبي</option>\n            <option value=\"abu-dhabi\">أبوظبي</option>\n            <option value=\"sharjah\">الشارقة</option>\n            <option value=\"ajman\">عجمان</option>\n            <option value=\"umm-al-quwain\">أم القيوين</option>\n            <option value=\"ras-al-khaimah\">رأس الخيمة</option>\n            <option value=\"fujairah\">الفجيرة</option>\n          </select>\n        </div>\n\n        <!-- Area / Community -->\n        <div class=\"form-group\">\n          <label for=\"area\" class=\"required\">المنطقة أو الحي</label>\n          <input type=\"text\" id=\"area\" name=\"area\" dir=\"auto\" placeholder=\"مثال: البرشاء 1، دبي مارينا\" required>\n        </div>\n\n        <!-- Street -->\n        <div class=\"form-group\">\n          <label for=\"street\" class=\"required\">الشارع</label>\n          <input type=\"text\" id=\"street\" name=\"street\" dir=\"auto\" placeholder=\"مثال: شارع المعري\" required>\n        </div>\n\n        <!-- Building or Villa -->\n        <div class=\"form-group\">\n          <label for=\"building\" class=\"required\">رقم المبنى أو الفيلا</label>\n          <input type=\"text\" id=\"building\" name=\"building\" dir=\"auto\" placeholder=\"مثال: مبنى 4، شقة 202 أو فيﻼ 12\" required>\n        </div>\n\n        <!-- Makani Number -->\n        <div class=\"form-group\">\n          <label for=\"makani\">رقم مكاني (اختياري)</label>\n          <input type=\"text\" id=\"makani\" name=\"makani\" dir=\"ltr\" inputmode=\"numeric\" maxlength=\"10\" placeholder=\"30492 98312\">\n          <span class=\"hint\">رقم مكاني الفريد المكون من 10 أرقام لموقع دقيق</span>\n        </div>\n\n        <!-- Phone Number -->\n        <div class=\"form-group\">\n          <label for=\"phone\" class=\"required\">رقم الهاتف المتحرك</label>\n          <div class=\"phone-input-wrapper\">\n            <span class=\"country-code\" dir=\"ltr\">+971</span>\n            <input type=\"tel\" id=\"phone\" name=\"phone\" dir=\"ltr\" inputmode=\"tel\" autocomplete=\"tel\" placeholder=\"50 123 4567\" required>\n          </div>\n          <span class=\"hint\">للتواصل عند وصول طلب البقالة، مثال: <bdi dir=\"ltr\">050 123 4567</bdi></span>\n        </div>\n\n      </form>\n    </div>\n\n    <!-- Footer Submit Button -->\n    <div class=\"form-footer\">\n      <button type=\"submit\" form=\"addressForm\" class=\"btn-primary\">حفظ العنوان</button>\n    </div>\n  </div>\n\n</body>\n</html>\n```",
+  "usage": {
+    "input": 6495,
+    "output": 3043
+  },
+  "ms": 9719,
+  "finish": "STOP",
+  "reasoningTokens": 1418,
+  "servedModel": "gemini-3.5-flash-lite",
+  "ok": true,
+  "rulesPassed": 33,
+  "score": 88,
+  "missing": [],
+  "findings": [
+    {
+      "rule": "bidi/field-placeholder",
+      "title": "An Arabic hint on the wrong side of the field",
+      "severity": "warning",
+      "box": {
+        "x": 20,
+        "y": 224.59375,
+        "width": 350,
+        "height": 48
+      },
+      "message": "The placeholder \"مثال: البرشاء 1، دبي مارينا\" is Arabic in a left-to-right field.",
+      "fix": "Keep dir=\"ltr\" for what people type, and right-align the Arabic hint with input:placeholder-shown { direction: rtl } or ::placeholder { text-align: right }.",
+      "snippet": "<input type=\"text\" id=\"area\" name=\"area\" dir=\"auto\" placeholder=\"مثال: البرشاء 1، دبي مارينا\" required=\"\">"
+    },
+    {
+      "rule": "bidi/field-placeholder",
+      "title": "An Arabic hint on the wrong side of the field",
+      "severity": "warning",
+      "box": {
+        "x": 20,
+        "y": 324.390625,
+        "width": 350,
+        "height": 48
+      },
+      "message": "The placeholder \"مثال: شارع المعري\" is Arabic in a left-to-right field.",
+      "fix": "Keep dir=\"ltr\" for what people type, and right-align the Arabic hint with input:placeholder-shown { direction: rtl } or ::placeholder { text-align: right }.",
+      "snippet": "<input type=\"text\" id=\"street\" name=\"street\" dir=\"auto\" placeholder=\"مثال: شارع المعري\" required=\"\">"
+    },
+    {
+      "rule": "bidi/field-placeholder",
+      "title": "An Arabic hint on the wrong side of the field",
+      "severity": "warning",
+      "box": {
+        "x": 20,
+        "y": 424.1875,
+        "width": 350,
+        "height": 48
+      },
+      "message": "The placeholder \"مثال: مبنى 4، شقة 202 أو فيﻼ 12\" is Arabic in a left-to-right field.",
+      "fix": "Keep dir=\"ltr\" for what people type, and right-align the Arabic hint with input:placeholder-shown { direction: rtl } or ::placeholder { text-align: right }.",
+      "snippet": "<input type=\"text\" id=\"building\" name=\"building\" dir=\"auto\" placeholder=\"مثال: مبنى 4، شقة 202 أو فيﻼ 12\" required=\"\">"
+    }
+  ],
+  "unreadableStylesheets": 1,
+  "pageHeight": 844
+}

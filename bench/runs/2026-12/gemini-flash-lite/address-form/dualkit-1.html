@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إضافة عنوان التوصيل - بقالة دبي</title>
+    <!-- Google Fonts: IBM Plex Sans Arabic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :lang(ar) {
+            font-family: 'IBM Plex Sans Arabic', sans-serif;
+            letter-spacing: 0 !important;
+            line-height: 1.7;
+        }
+        /* Enforce minimum 14px size floor for Arabic UI */
+        body {
+            font-size: 16px;
+        }
+        .text-arabic-sm {
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-900 flex justify-center items-center min-h-screen p-0 sm:py-6">
+
+    <!-- Mobile Device Container -->
+    <div class="w-full sm:max-w-[414px] bg-white sm:rounded-3xl shadow-2xl min-h-screen sm:min-h-[844px] flex flex-col justify-between overflow-hidden relative">
+        
+        <!-- Header -->
+        <header class="sticky top-0 z-20 bg-white border-b border-gray-100 px-4 py-4 flex items-center justify-between">
+            <button class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-gray-100 transition" aria-label="الرجوع">
+                <svg class="w-6 h-6 text-gray-700 rtl:-scale-x-100" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                </svg>
+            </button>
+            <h1 class="font-semibold text-lg text-gray-900">إضافة عنوان توصيل</h1>
+            <div class="w-10"></div> <!-- Spacer for balance -->
+        </header>
+
+        <!-- Form Body -->
+        <main class="flex-1 px-5 py-6 overflow-y-auto">
+            
+            <!-- Quick GPS Notice -->
+            <div class="mb-6 bg-brand-50 border border-brand-100 rounded-2xl p-4 flex items-start gap-3">
+                <div class="w-10 h-10 rounded-xl bg-brand-500 text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h2 class="font-semibold text-brand-700 text-arabic-sm">حدد موقعك بدقة لتوصيل أسرع</h2>
+                    <p class="text-gray-600 text-arabic-sm mt-0.5">يمكنك ملء التفاصيل أدناه أو استخدام رقم مكاني للتعرف على الموقع الفوري.</p>
+                </div>
+            </div>
+
+            <form id="address-form" class="space-y-5" onsubmit="event.preventDefault(); alert('تم حفظ العنوان بنجاح!');">
+                
+                <!-- Emirate Picker -->
+                <div class="space-y-1.5">
+                    <label for="emirate" class="block font-medium text-arabic-sm text-gray-700">الإمارة</label>
+                    <div class="relative">
+                        <select id="emirate" name="emirate" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3.5 appearance-none focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 text-gray-800 text-arabic-sm">
+                            <option value="Dubai" selected>دبي (Dubai)</option>
+                            <option value="AbuDhabi">أبوظبي (Abu Dhabi)</option>
+                            <option value="Sharjah">الشارقة (Sharjah)</option>
+                            <option value="Ajman">عجمان (Ajman)</option>
+                            <option value="UmmAlQuwain">أم القيوين (Umm Al Quwain)</option>
+                            <option value="RasAlKhaimah">رأس الخيمة (Ras Al Khaimah)</option>
+                            <option value="Fujairah">الفجيرة (Fujairah)</option>
+                        </select>
+                        <div class="pointer-events-none absolute inset-y-0 start-0 flex items-center px-4 text-gray-500">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Area -->
+                <div class="space-y-1.5">
+                    <label for="area" class="block font-medium text-arabic-sm text-gray-700">المنطقة</label>
+                    <input type="text" id="area" name="area" placeholder="مثال: داون تاون دبي، المرقبات" required dir="auto"
+                        class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3.5 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 text-gray-800 text-arabic-sm">
+                </div>
+
+                <!-- Street -->
+                <div class="space-y-1.5">
+                    <label for="street" class="block font-medium text-arabic-sm text-gray-700">الشارع</label>
+                    <input type="text" id="street" name="street" placeholder="مثال: شارع الشيخ زايد، شارع المنهول" required dir="auto"
+                        class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3.5 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 text-gray-800 text-arabic-sm">
+                </div>
+
+                <!-- Building or Villa -->
+                <div class="space-y-1.5">
+                    <label for="building" class="block font-medium text-arabic-sm text-gray-700">المبنى أو الفيلا</label>
+                    <input type="text" id="building" name="building" placeholder="مثال: برج خليفة، شقة رقم 402" required dir="auto"
+                        class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3.5 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 text-gray-800 text-arabic-sm">
+                </div>
+
+                <!-- Makani Number -->
+                <div class="space-y-1.5">
+                    <div class="flex justify-between items-center">
+                        <label for="makani" class="block font-medium text-arabic-sm text-gray-700">رقم مكاني <span class="text-gray-400 font-normal">(اختياري)</span></label>
+                        <span class="text-xs text-gray-400"><bdi dir="ltr">10 أرقام</bdi></span>
+                    </div>
+                    <input type="text" id="makani" name="makani" placeholder="30294 92831" maxlength="11" inputmode="numeric" dir="ltr"
+                        class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3.5 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 text-gray-800 text-arabic-sm tracking-wider">
+                    <p class="text-xs text-gray-500">رقم فريد للمبنى تجده على اللوحة الخضراء عند المدخل.</p>
+                </div>
+
+                <!-- Phone Number -->
+                <div class="space-y-1.5">
+                    <label for="phone" class="block font-medium text-arabic-sm text-gray-700">رقم الهاتف للتواصل</label>
+                    <div class="relative flex items-center">
+                        <div class="absolute start-3.5 flex items-center gap-1.5 text-gray-500 border-e border-gray-200 pe-3 text-arabic-sm">
+                            <span class="text-lg">🇦🇪</span>
+                            <span class="font-medium"><bdi dir="ltr">+971</bdi></span>
+                        </div>
+                        <input type="tel" id="phone" name="phone" placeholder="050 123 4567" required inputmode="tel" dir="ltr"
+                            class="w-full bg-gray-50 border border-gray-200 rounded-xl ps-24 pe-4 py-3.5 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 text-gray-800 text-arabic-sm font-medium tracking-wide">
+                    </div>
+                    <p class="text-xs text-gray-500">مثال: <bdi dir="ltr">050 123 4567</bdi></p>
+                </div>
+
+                <!-- Spacer to prevent sticky button overlap -->
+                <div class="h-6"></div>
+
+                <!-- Sticky Footer inside flow for mobile layout view -->
+                <div class="pt-2 pb-6">
+                    <button type="submit" 
+                        class="w-full bg-brand-600 hover:bg-brand-700 active:scale-[0.99] transition text-white font-semibold py-4 rounded-2xl shadow-lg shadow-brand-500/25 flex items-center justify-center gap-2 text-arabic-sm">
+                        <span>حفظ العنوان</span>
+                    </button>
+                </div>
+            </form>
+        </main>
+    </div>
+
+</body>
+</html>

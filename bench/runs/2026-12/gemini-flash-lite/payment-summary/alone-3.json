@@ -1,0 +1,151 @@
+{
+  "month": "2026-12",
+  "model": "gemini-flash-lite",
+  "screen": "payment-summary",
+  "condition": "alone",
+  "run": 3,
+  "at": "2026-12-01T22:47:31.384Z",
+  "reply": "```html\n<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>ملخص الدفع</title>\n    <!-- Tailwind CSS CDN -->\n    <script src=\"https://cdn.tailwindcss.com\"></script>\n    <!-- Google Fonts - Cairo -->\n    <link href=\"https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap\" rel=\"stylesheet\">\n    <script>\n        tailwind.config = {\n            theme: {\n                extend: {\n                    fontFamily: {\n                        cairo: ['Cairo', 'sans-serif'],\n                    },\n                    colors: {\n                        brand: {\n                            50: '#eef2ff',\n                            600: '#4f46e5',\n                            700: '#4338ca',\n                        }\n                    }\n                }\n            }\n        }\n    </script>\n</head>\n<body class=\"bg-slate-100 font-cairo flex items-center justify-center min-h-screen p-0 sm:p-4\">\n\n    <!-- Phone Screen Container -->\n    <div class=\"w-full sm:max-w-[390px] h-screen sm:h-[844px] bg-white sm:rounded-[40px] shadow-2xl flex flex-col justify-between overflow-hidden relative border border-slate-200\">\n\n        <!-- Top Notch / Status Bar Simulation (Optional for mobile feel) -->\n        <div class=\"w-full pt-4 px-6 flex justify-between items-center text-xs text-slate-400\">\n            <span>9:41</span>\n            <div class=\"flex items-center gap-1.5\">\n                <span>5G</span>\n                <svg class=\"w-4 h-4\" fill=\"currentColor\" viewBox=\"0 0 24 24\"><path d=\"M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 19h15.3l-.62-1.39C20.26 16.07 21 14.12 21 12c0-4.97-4.03-9-9-9zm0 2c3.87 0 7 3.13 7 7 0 1.66-.59 3.18-1.57 4.38L16.2 15H7.8l-1.23 1.38C5.59 15.18 5 13.66 5 12c0-3.87 3.13-7 7-7z\"/></svg>\n            </div>\n        </div>\n\n        <!-- Header -->\n        <div class=\"px-6 py-4 flex items-center gap-4 border-b border-slate-100\">\n            <button class=\"w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center text-slate-700 hover:bg-slate-100 transition\">\n                <svg class=\"w-5 h-5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" viewBox=\"0 0 24 24\">\n                    <path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9 5l7 7-7 7\"></path>\n                </svg>\n            </button>\n            <h1 class=\"text-lg font-bold text-slate-800\">ملخص الدفع</h1>\n        </div>\n\n        <!-- Main Scrollable Content -->\n        <div class=\"flex-1 overflow-y-auto px-6 py-6 space-y-6\">\n\n            <!-- Amount Card -->\n            <div class=\"bg-gradient-to-br from-brand-600 to-brand-700 rounded-3xl p-6 text-white shadow-lg shadow-brand-600/20 text-center relative overflow-hidden\">\n                <div class=\"absolute -right-8 -top-8 w-32 h-32 bg-white/10 rounded-full blur-2xl\"></div>\n                <p class=\"text-brand-50 text-sm font-medium mb-1\">المبلغ المستحق</p>\n                <div class=\"flex items-baseline justify-center gap-1.5\">\n                    <span class=\"text-4xl font-extrabold tracking-tight\">1,234.50</span>\n                    <span class=\"text-lg font-semibold text-brand-50\">د.إ</span>\n                </div>\n            </div>\n\n            <!-- Details Section -->\n            <div class=\"bg-slate-50 rounded-2xl p-4 space-y-4 border border-slate-100\">\n                <!-- Due Date -->\n                <div class=\"flex justify-between items-center py-2 border-b border-slate-200/60\">\n                    <span class=\"text-slate-500 text-sm\">تاريخ الاستحقاق</span>\n                    <div class=\"text-left\">\n                        <p class=\"text-slate-800 font-semibold text-sm\">3 نوفمبر 2026</p>\n                        <p class=\"text-xs text-slate-400\">22 جمادى الأولى 1448 هـ</p>\n                    </div>\n                </div>\n\n                <!-- Items Count -->\n                <div class=\"flex justify-between items-center py-1\">\n                    <span class=\"text-slate-500 text-sm\">تفاصيل الطلب</span>\n                    <span class=\"text-slate-800 font-semibold text-sm bg-slate-200/60 px-3 py-1 rounded-full\">لديك ٣ عناصر في هذا الطلب</span>\n                </div>\n            </div>\n\n            <!-- SMS Receipt Input Section -->\n            <div class=\"space-y-2\">\n                <label class=\"block text-slate-700 text-sm font-semibold\">رقم الجوال لإرسال الإيصال</label>\n                <div class=\"relative flex items-center\">\n                    <span class=\"absolute right-4 text-slate-400 font-medium text-sm flex items-center gap-1\">\n                        🇦🇪 +971\n                    </span>\n                    <input type=\"tel\" placeholder=\"050 123 4567\" class=\"w-full bg-slate-50 border border-slate-200 rounded-2xl py-3.5 pr-24 pl-4 text-slate-800 text-sm focus:outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-50 transition\" />\n                </div>\n                <p class=\"text-xs text-slate-400 pr-1\">سنقوم بإرسال تفاصيل وطابع الدفع إلى رقم هاتفك عبر رسالة نصية.</p>\n            </div>\n\n        </div>\n\n        <!-- Footer / Action Button -->\n        <div class=\"p-6 bg-white border-t border-slate-100\">\n            <button class=\"w-full bg-brand-600 hover:bg-brand-700 active:scale-[0.98] transition text-white font-bold py-4 rounded-2xl shadow-lg shadow-brand-600/30 text-base\">\n                ادفع الآن\n            </button>\n            <div class=\"flex items-center justify-center gap-2 mt-4 text-xs text-slate-400\">\n                <svg class=\"w-4 h-4 text-emerald-500\" fill=\"currentColor\" viewBox=\"0 0 24 24\"><path d=\"M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z\"/></svg>\n                <span>دفع آمن ومشفّر بالكامل</span>\n            </div>\n        </div>\n\n    </div>\n\n</body>\n</html>\n```",
+  "usage": {
+    "input": 188,
+    "output": 2014
+  },
+  "ms": 17728,
+  "finish": "STOP",
+  "reasoningTokens": 775,
+  "servedModel": "gemini-3.5-flash-lite",
+  "ok": true,
+  "rulesPassed": 30,
+  "score": 61,
+  "missing": [],
+  "findings": [
+    {
+      "rule": "bidi/unisolated-number",
+      "title": "A number that will show in reverse",
+      "severity": "error",
+      "box": {
+        "x": 297,
+        "y": 470,
+        "width": 52,
+        "height": 26
+      },
+      "message": "\"🇦🇪 +971\" is not isolated, so its groups can show in reverse order.",
+      "fix": "Wrap the number in <bdi>, or give its element dir=\"ltr\".",
+      "snippet": "<span class=\"absolute right-4 text-slate-400 font-medium text-sm flex items-center gap-1\">\n                        🇦🇪 +971\n                    </span>"
+    },
+    {
+      "rule": "layout/text-align-left",
+      "title": "Arabic text forced to the left",
+      "severity": "error",
+      "box": {
+        "x": 42,
+        "y": 292,
+        "width": 133,
+        "height": 20
+      },
+      "message": "This right-to-left text is aligned left.",
+      "fix": "Use text-align: start.",
+      "snippet": "<p class=\"text-slate-800 font-semibold text-sm\">3 نوفمبر 2026</p>"
+    },
+    {
+      "rule": "content/mixed-digits",
+      "title": "Two digit systems on one screen",
+      "severity": "warning",
+      "box": {
+        "x": 54,
+        "y": 358,
+        "width": 162,
+        "height": 26
+      },
+      "message": "\"لديك ٣ عناصر في هذا الطلب\" uses a different digit system from the rest of the screen.",
+      "fix": "Pick one digit system for the product and format every number with it.",
+      "snippet": "<span class=\"text-slate-800 font-semibold text-sm bg-slate-200/60 px-3 py-1 rounded-full\">لديك ٣ عناصر في هذا الطلب</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 42,
+        "y": 308,
+        "width": 133,
+        "height": 23
+      },
+      "message": "\"22 جمادى الأولى 1448 هـ\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<p class=\"text-xs text-slate-400\">22 جمادى الأولى 1448 هـ</p>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 31,
+        "y": 512,
+        "width": 330,
+        "height": 23
+      },
+      "message": "\"سنقوم بإرسال تفاصيل وطابع الدفع إلى رقم …\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<p class=\"text-xs text-slate-400 pr-1\">سنقوم بإرسال تفاصيل وطابع الدفع إلى رقم هاتفك عبر رسالة نصية.</p>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 121,
+        "y": 799,
+        "width": 124,
+        "height": 23
+      },
+      "message": "\"دفع آمن ومشفّر بالكامل\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span>دفع آمن ومشفّر بالكامل</span>"
+    },
+    {
+      "rule": "layout/physical-inset",
+      "title": "Position, float or border that does not mirror",
+      "severity": "note",
+      "box": {
+        "x": 269,
+        "y": 98,
+        "width": 128,
+        "height": 128
+      },
+      "message": "right: -32px stays on the same side in Arabic.",
+      "fix": "Use inset-inline-start, float: inline-start, border-inline-start and border-start-start-radius.",
+      "snippet": "<div class=\"absolute -right-8 -top-8 w-32 h-32 bg-white/10 rounded-full blur-2xl\"></div>"
+    },
+    {
+      "rule": "layout/physical-inset",
+      "title": "Position, float or border that does not mirror",
+      "severity": "note",
+      "box": {
+        "x": 297,
+        "y": 473,
+        "width": 52,
+        "height": 20
+      },
+      "message": "right: 16px stays on the same side in Arabic.",
+      "fix": "Use inset-inline-start, float: inline-start, border-inline-start and border-start-start-radius.",
+      "snippet": "<span class=\"absolute right-4 text-slate-400 font-medium text-sm flex items-center gap-1\">\n                        🇦🇪 +971\n                    </span>"
+    },
+    {
+      "rule": "layout/physical-spacing",
+      "title": "Spacing that does not mirror",
+      "severity": "note",
+      "box": {
+        "x": 25,
+        "y": 516,
+        "width": 340,
+        "height": 16
+      },
+      "message": "padding-right: 4px stays on the same side in Arabic.",
+      "fix": "Use margin-inline-start, padding-inline-end and the other logical properties.",
+      "snippet": "<p class=\"text-xs text-slate-400 pr-1\">سنقوم بإرسال تفاصيل وطابع الدفع إلى رقم هاتفك عبر رسالة نصية.</p>"
+    }
+  ],
+  "unreadableStylesheets": 1,
+  "pageHeight": 844
+}

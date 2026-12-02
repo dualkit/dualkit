@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>رمز التحقق - مصرف الراجحي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :lang(ar) {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      letter-spacing: 0;
+      line-height: 1.7;
+      --type-body-size: 16px;
+      --type-label-size: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #0f172a;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .phone-frame {
+      width: 100%;
+      max-width: 412px;
+      height: 100vh;
+      max-height: 860px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 32px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media (min-width: 480px) {
+      .phone-frame {
+        border-radius: 44px;
+        height: 844px;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+        border: 10px solid #1e293b;
+      }
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 32px;
+    }
+
+    .back-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      margin-inline-start: -8px;
+      color: #334155;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bank-brand {
+      font-weight: 700;
+      font-size: 16px;
+      color: #006C35; /* Saudi National / Fintech Green */
+    }
+
+    .content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0 0 12px 0;
+    }
+
+    p {
+      font-size: var(--type-body-size);
+      color: #475569;
+      margin: 0 0 32px 0;
+    }
+
+    .phone-highlight {
+      font-weight: 600;
+      color: #0f172a;
+      unicode-bidi: isolate;
+    }
+
+    /* OTP Inputs Grid */
+    .otp-container {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin-bottom: 24px;
+      direction: ltr; /* Ensure boxes flow naturally left-to-right for standard OTP entry */
+    }
+
+    .otp-input {
+      width: 100%;
+      height: 56px;
+      font-size: 22px;
+      font-weight: 600;
+      text-align: center;
+      background-color: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      color: #0f172a;
+      transition: all 0.2s ease;
+    }
+
+    .otp-input:focus {
+      outline: none;
+      border-color: #006C35;
+      background-color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(0, 108, 53, 0.12);
+    }
+
+    .timer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: var(--type-label-size);
+      color: #64748b;
+      margin-bottom: 40px;
+    }
+
+    .resend-link {
+      background: none;
+      border: none;
+      color: #006C35;
+      font-weight: 600;
+      font-size: var(--type-label-size);
+      cursor: pointer;
+      padding: 0;
+      font-family: inherit;
+    }
+
+    .resend-link:disabled {
+      color: #94a3b8;
+      cursor: not-allowed;
+    }
+
+    .actions {
+      margin-top: auto;
+    }
+
+    .btn-primary {
+      width: 100%;
+      height: 52px;
+      background-color: #006C35;
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-primary:hover {
+      background-color: #00562a;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.99);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="phone-frame">
+    <div>
+      <!-- Top Bar -->
+      <div class="header-top">
+        <button class="back-btn" aria-label="رجوع">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-directional">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+        <span class="bank-brand">مصرف الراجحي</span>
+      </div>
+
+      <!-- Main Heading & Subtitle -->
+      <h1>أدخل رمز التحقق</h1>
+      <p>
+        أرسلنا رمزاً مكوناً من 6 أرقام إلى 
+        <bdi dir="ltr">+966 55 123 4567</bdi>
+      </p>
+
+      <!-- 6-digit Code Inputs -->
+      <div class="otp-container">
+        <input type="text" inputmode="numeric" maxlength="1" class="otp-input" autocomplete="one-time-code" autofocus>
+        <input type="text" inputmode="numeric" maxlength="1" class="otp-input">
+        <input type="text" inputmode="numeric" maxlength="1" class="otp-input">
+        <input type="text" inputmode="numeric" maxlength="1" class="otp-input">
+        <input type="text" inputmode="numeric" maxlength="1" class="otp-input">
+        <input type="text" inputmode="numeric" maxlength="1" class="otp-input">
+      </div>
+
+      <!-- Countdown / Resend -->
+      <div class="timer-row">
+        <span>إعادة الإرسال خلال <bdi dir="ltr">0:45</bdi></span>
+        <button class="resend-link" disabled>إعادة إرسال الرمز</button>
+      </div>
+    </div>
+
+    <!-- Verify Button (Using neutral verbal noun: التحقق) -->
+    <div class="actions">
+      <button type="button" class="btn-primary">التحقق</button>
+    </div>
+  </div>
+
+  <script>
+    // Simple auto-advance behavior for OTP boxes
+    const inputs = document.querySelectorAll('.otp-input');
+
+    inputs.forEach((input, index) => {
+      input.addEventListener('input', (e) => {
+        const value = e.target.value;
+        if (value && index < inputs.length - 1) {
+          inputs[index + 1].focus();
+        }
+      });
+
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace' && !input.value && index > 0) {
+          inputs[index - 1].focus();
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

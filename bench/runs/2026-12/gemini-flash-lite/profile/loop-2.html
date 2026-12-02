@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الملف الشخصي - محفظة الإمارات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      font-family: 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+    }
+    :lang(ar) {
+      letter-spacing: 0;
+      text-transform: none;
+      line-height: 1.6;
+    }
+    /* Enforce 14px minimum floor for all Arabic UI text */
+    body, button, input, span, p {
+      font-size: 1rem;
+    }
+    .text-arabic-sm {
+      font-size: 0.875rem; /* 14px floor */
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 flex justify-center items-center min-h-screen p-0 sm:py-6">
+  <!-- Mobile Phone Frame Wrapper -->
+  <div class="w-full max-w-sm bg-white min-h-screen sm:min-h-[auto] sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col">
+    
+    <!-- Header -->
+    <header class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-white sticky top-0 z-10">
+      <h1 class="font-bold text-lg text-slate-800">الملف الشخصي</h1>
+      <button class="text-emerald-700 font-medium text-arabic-sm hover:underline">إغلاق</button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="p-6 flex-1 space-y-6">
+      
+      <!-- User Avatar & Status Section -->
+      <div class="flex flex-col items-center text-center pb-4 border-b border-slate-100">
+        <div class="w-20 h-20 rounded-full bg-emerald-100 text-emerald-800 font-bold text-2xl flex items-center justify-center mb-3 shadow-inner">
+          ل.م
+        </div>
+        <h2 class="font-bold text-xl text-slate-900">ليلى المنصوري</h2>
+        <p class="text-arabic-sm text-slate-500 mt-1"><bdi dir="ltr">layla@example.com</bdi></p>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 mt-3 rounded-full text-arabic-sm bg-emerald-50 text-emerald-800 font-medium">
+          <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+          حساب موثق في دولة الإمارات
+        </span>
+      </div>
+
+      <!-- Profile Details & Editable Fields (Name/Email, Phone, IBAN) -->
+      <div class="space-y-4">
+        
+        <!-- 1. Name & Email Block -->
+        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100 flex items-center justify-between">
+          <div class="space-y-0.5">
+            <span class="block text-arabic-sm font-medium text-slate-400">الاسم البريد الإلكتروني</span>
+            <p class="font-semibold text-slate-800 text-arabic-sm">ليلى المنصوري</p>
+            <p class="text-arabic-sm text-slate-600"><bdi dir="ltr">layla@example.com</bdi></p>
+          </div>
+          <button class="px-3 py-1.5 bg-white border border-slate-200 text-emerald-700 rounded-xl text-arabic-sm font-medium shadow-sm hover:bg-emerald-50 transition-colors shrink-0 ms-3">
+            تعديل
+          </button>
+        </div>
+
+        <!-- 2. Phone Number Block -->
+        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100 flex items-center justify-between">
+          <div class="space-y-0.5">
+            <span class="block text-arabic-sm font-medium text-slate-400">رقم الهاتف المتحرك</span>
+            <p class="font-semibold text-slate-800 text-arabic-sm"><bdi dir="ltr">+971 50 123 4567</bdi></p>
+          </div>
+          <button class="px-3 py-1.5 bg-white border border-slate-200 text-emerald-700 rounded-xl text-arabic-sm font-medium shadow-sm hover:bg-emerald-50 transition-colors shrink-0 ms-3">
+            تعديل
+          </button>
+        </div>
+
+        <!-- 3. IBAN Block -->
+        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100 flex items-center justify-between">
+          <div class="space-y-0.5">
+            <span class="block text-arabic-sm font-medium text-slate-400">رقم الحساب الدولي (IBAN)</span>
+            <p class="font-semibold text-slate-800 text-arabic-sm font-mono tracking-wider"><bdi dir="ltr">AE07 0331 2345 6789 0123 456</bdi></p>
+          </div>
+          <button class="px-3 py-1.5 bg-white border border-slate-200 text-emerald-700 rounded-xl text-arabic-sm font-medium shadow-sm hover:bg-emerald-50 transition-colors shrink-0 ms-3">
+            تعديل
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Additional Security Info -->
+      <div class="pt-4 border-t border-slate-100">
+        <div class="flex items-center justify-between text-arabic-sm text-slate-600 py-2">
+          <span>هوية الإمارات المرتبطة</span>
+          <span class="font-medium text-slate-800"><bdi dir="ltr">784-1990-1234567-1</bdi></span>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Footer Action -->
+    <footer class="p-6 bg-white border-t border-slate-100">
+      <button class="w-full py-3 px-4 bg-emerald-600 text-white font-semibold rounded-2xl shadow-lg shadow-emerald-600/20 hover:bg-emerald-700 transition-colors text-center text-arabic-sm">
+        حفظ التغييرات
+      </button>
+    </footer>
+
+  </div>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ملخص الدفع</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eefcf6',
+                            500: '#00A86B', // UAE Fintech green vibe
+                            600: '#008F5A',
+                            700: '#007348',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-100 font-cairo flex items-center justify-center min-h-screen p-0 m-0 sm:py-6">
+
+    <!-- Phone Container -->
+    <div class="w-full sm:max-w-[390px] h-screen sm:h-[844px] bg-white sm:rounded-[40px] shadow-2xl flex flex-col justify-between overflow-hidden relative border border-gray-200">
+        
+        <!-- Top Status Bar (Simulated) -->
+        <div class="pt-3 px-6 flex justify-between items-center text-xs text-gray-800 bg-white">
+            <span class="font-bold">9:41</span>
+            <div class="flex items-center space-x-2 space-x-reverse">
+                <i class="fa-solid fa-signal"></i>
+                <i class="fa-solid fa-wifi"></i>
+                <i class="fa-solid fa-battery-full"></i>
+            </div>
+        </div>
+
+        <!-- Header -->
+        <header class="px-6 py-4 flex items-center justify-between border-b border-gray-100 bg-white">
+            <button class="w-10 h-10 rounded-full bg-gray-50 flex items-center justify-center text-gray-700 hover:bg-gray-100 transition">
+                <i class="fa-solid fa-arrow-right text-lg"></i>
+            </button>
+            <h1 class="text-lg font-bold text-gray-900">ملخص الدفع</h1>
+            <div class="w-10"></div> <!-- Spacer for centering -->
+        </header>
+
+        <!-- Main Content Scrollable Area -->
+        <main class="flex-1 overflow-y-auto px-6 py-6 space-y-6">
+            
+            <!-- Amount Card -->
+            <div class="bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl p-6 text-white text-center shadow-lg relative overflow-hidden">
+                <div class="absolute -left-10 -bottom-10 w-32 h-32 bg-brand-500 rounded-full opacity-20 blur-2xl"></div>
+                
+                <span class="text-xs text-gray-400 font-medium uppercase tracking-wider block mb-1">المبلغ المستحق</span>
+                <div class="flex items-baseline justify-center gap-1.5">
+                    <span class="text-3xl font-bold tracking-tight">1,234.50</span>
+                    <span class="text-sm font-semibold text-brand-500">درهم</span>
+                </div>
+                
+                <!-- Due Date Badge inside card -->
+                <div class="mt-4 pt-4 border-t border-gray-700/60 flex items-center justify-center text-xs text-gray-300 gap-2">
+                    <i class="fa-regular fa-calendar text-brand-500"></i>
+                    <span>3 نوفمبر 2026 / 22 جمادى الأولى 1448 هـ</span>
+                </div>
+            </div>
+
+            <!-- Order Details -->
+            <div class="bg-gray-50 rounded-2xl p-4 border border-gray-100 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center font-bold">
+                        <i class="fa-solid fa-receipt"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-bold text-gray-900">تفاصيل الطلب</h3>
+                        <p class="text-xs text-gray-500">لديك 3 عناصر في هذا الطلب</p>
+                    </div>
+                </div>
+                <button class="text-xs font-bold text-brand-600 hover:underline">عرض الكل</button>
+            </div>
+
+            <!-- Receipt SMS Section -->
+            <div class="space-y-2">
+                <label class="block text-xs font-bold text-gray-700">
+                    رقم الهاتف لاستلام الإيصال عبر الرسائل النصية
+                </label>
+                <div class="relative flex items-center">
+                    <div class="absolute right-3 flex items-center gap-1.5 pl-2 border-l border-gray-200 text-gray-600 text-sm font-semibold">
+                        <span>🇦🇪</span>
+                        <span>+971</span>
+                    </div>
+                    <input 
+                        type="tel" 
+                        placeholder="050 123 4567" 
+                        class="w-full bg-gray-50 border border-gray-200 rounded-xl py-3 pr-24 pl-4 text-gray-900 text-sm focus:outline-none focus:border-brand-500 focus:bg-white transition"
+                    >
+                </div>
+                <p class="text-[11px] text-gray-400">سنرسل لك تفاصيل المعاملة ورابط الإيصال على هذا الرقم.</p>
+            </div>
+
+        </main>
+
+        <!-- Footer / Action Button -->
+        <footer class="p-6 bg-white border-t border-gray-100">
+            <button class="w-full bg-brand-500 hover:bg-brand-600 active:scale-[0.99] transition text-white font-bold py-4 rounded-2xl shadow-lg shadow-brand-500/30 flex items-center justify-center gap-2 text-base">
+                <span>ادفع الآن</span>
+                <i class="fa-solid fa-lock text-sm"></i>
+            </button>
+            <div class="mt-4 flex items-center justify-center gap-2 text-[11px] text-gray-400">
+                <i class="fa-solid fa-shield-halved text-brand-500"></i>
+                <span>مدفوعات آمنة ومشفرة بالكامل</span>
+            </div>
+        </footer>
+
+    </div>
+
+</body>
+</html>

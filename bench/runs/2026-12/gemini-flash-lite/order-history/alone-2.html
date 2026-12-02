@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سجل الطلبات - متجر السعودية</title>
+    <!-- Google Fonts: Cairo -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: #eef2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Phone Screen Frame */
+        .phone-container {
+            width: 100%;
+            max-width: 410px;
+            height: 100vh;
+            max-height: 844px;
+            background-color: #f8fafc;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            border-radius: 0;
+        }
+
+        @media (min-width: 450px) {
+            .phone-container {
+                border-radius: 40px;
+                height: 844px;
+                border: 10px solid #1e293b;
+            }
+        }
+
+        /* Status Bar Mockup */
+        .status-bar {
+            background-color: #ffffff;
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        /* App Header */
+        .app-header {
+            background-color: #ffffff;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .app-header h1 {
+            font-size: 18px;
+            color: #0f172a;
+            font-weight: 700;
+        }
+
+        .app-header .back-btn, .app-header .search-btn {
+            background: none;
+            border: none;
+            font-size: 18px;
+            color: #475569;
+            cursor: pointer;
+        }
+
+        /* Tabs Filter */
+        .tabs {
+            display: flex;
+            background-color: #ffffff;
+            padding: 0 20px 10px 20px;
+            gap: 10px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .tab {
+            padding: 6px 16px;
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: 20px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: #64748b;
+            cursor: pointer;
+        }
+
+        .tab.active {
+            background-color: #047857;
+            color: #ffffff;
+            border-color: #047857;
+        }
+
+        /* Orders List Area */
+        .orders-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        /* Order Card */
+        .order-card {
+            background-color: #ffffff;
+            border-radius: 12px;
+            padding: 16px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            border: 1px solid #e2e8f0;
+            transition: all 0.2s ease;
+        }
+
+        .order-card:active {
+            transform: scale(0.99);
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 1px dashed #e2e8f0;
+        }
+
+        .order-number {
+            font-size: 14px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        /* Status Badges */
+        .status-badge {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .status-delivered {
+            background-color: #d1fae5;
+            color: #065f46;
+        }
+
+        .status-shipping {
+            background-color: #dbeafe;
+            color: #1e40af;
+        }
+
+        .status-cancelled {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+
+        /* Order Body Details */
+        .order-details {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+
+        .info-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        .info-row i {
+            width: 14px;
+            color: #94a3b8;
+        }
+
+        .order-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 8px;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        .total-price {
+            font-size: 14px;
+            font-weight: 700;
+            color: #047857;
+        }
+
+        .total-price span {
+            font-size: 11px;
+            font-weight: normal;
+            color: #64748b;
+        }
+
+        .details-btn {
+            background: none;
+            border: none;
+            color: #0284c7;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* Bottom Navigation Bar */
+        .bottom-nav {
+            background-color: #ffffff;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: #94a3b8;
+            font-size: 10px;
+            gap: 4px;
+        }
+
+        .nav-item i {
+            font-size: 18px;
+        }
+
+        .nav-item.active {
+            color: #047857;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="phone-container">
+        <!-- Mock Status Bar -->
+        <div class="status-bar">
+            <span>9:41</span>
+            <div style="display: flex; gap: 5px;">
+                <i class="fa-solid fa-signal"></i>
+                <i class="fa-solid fa-wifi"></i>
+                <i class="fa-solid fa-battery-full"></i>
+            </div>
+        </div>
+
+        <!-- App Header -->
+        <header class="app-header">
+            <button class="back-btn"><i class="fa-solid fa-arrow-right"></i></button>
+            <h1>سجل الطلبات</h1>
+            <button class="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </header>
+
+        <!-- Filter Tabs -->
+        <div class="tabs">
+            <button class="tab active">الكل (٤)</button>
+            <button class="tab">نشطة (١)</button>
+            <button class="tab">السابقة (٣)</button>
+        </div>
+
+        <!-- Orders List -->
+        <div class="orders-list">
+
+            <!-- Order 1: Delivered -->
+            <div class="order-card">
+                <div class="order-header">
+                    <span class="order-number">#SA-84920</span>
+                    <span class="status-badge status-delivered">
+                        <i class="fa-solid fa-check-circle"></i> تم التوصيل
+                    </span>
+                </div>
+                <div class="order-details">
+                    <div class="info-row">
+                        <i class="fa-regular fa-calendar"></i>
+                        <span>15 أكتوبر 2023 | 30 ربيع الآخر 1445</span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fa-solid fa-box-open"></i>
+                        <span>عطور ومستحضرات تجميل (٣ منتجات)</span>
+                    </div>
+                </div>
+                <div class="order-footer">
+                    <div class="total-price">450.00 <span>ر.س</span></div>
+                    <button class="details-btn">التفاصيل <i class="fa-solid fa-angle-left"></i></button>
+                </div>
+            </div>
+
+            <!-- Order 2: On the way -->
+            <div class="order-card">
+                <div class="order-header">
+                    <span class="order-number">#SA-85102</span>
+                    <span class="status-badge status-shipping">
+                        <i class="fa-solid fa-truck-fast"></i> جاري التوصيل
+                    </span>
+                </div>
+                <div class="order-details">
+                    <div class="info-row">
+                        <i class="fa-regular fa-calendar"></i>
+                        <span>22 نوفمبر 2023 | 8 جمادى الأولى 1445</span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fa-solid fa-box-open"></i>
+                        <span>إلكترونيات واكسسوارات (١ منتج)</span>
+                    </div>
+                </div>
+                <div class="order-footer">
+                    <div class="total-price">1,230.50 <span>ر.س</span></div>
+                    <button class="details-btn">تتبع الطلب <i class="fa-solid fa-angle-left"></i></button>
+                </div>
+            </div>
+
+            <!-- Order 3: Delivered -->
+            <div class="order-card">
+                <div class="order-header">
+                    <span class="order-number">#SA-86214</span>
+                    <span class="status-badge status-delivered">
+                        <i class="fa-solid fa-check-circle"></i> تم التوصيل
+                    </span>
+                </div>
+                <div class="order-details">
+                    <div class="info-row">
+                        <i class="fa-regular fa-calendar"></i>
+                        <span>02 ديسمبر 2023 | 18 جمادى الأولى 1445</span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fa-solid fa-box-open"></i>
+                        <span>ملابس وأزياء (٥ منتجات)</span>
+                    </div>
+                </div>
+                <div class="order-footer">
+                    <div class="total-price">89.00 <span>ر.س</span></div>
+                    <button class="details-btn">التفاصيل <i class="fa-solid fa-angle-left"></i></button>
+                </div>
+            </div>
+
+            <!-- Order 4: Cancelled -->
+            <div class="order-card">
+                <div class="order-header">
+                    <span class="order-number">#SA-87409</span>
+                    <span class="status-badge status-cancelled">
+                        <i class="fa-solid fa-xmark-circle"></i> ملغي
+                    </span>
+                </div>
+                <div class="order-details">
+                    <div class="info-row">
+                        <i class="fa-regular fa-calendar"></i>
+                        <span>10 ديسمبر 2023 | 26 جمادى الأولى 1445</span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fa-solid fa-box-open"></i>
+                        <span>أدوات منزلية (٢ منتجات)</span>
+                    </div>
+                </div>
+                <div class="order-footer">
+                    <div class="total-price">310.00 <span>ر.س</span></div>
+                    <button class="details-btn">إعادة الطلب <i class="fa-solid fa-angle-left"></i></button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <a href="#" class="nav-item">
+                <i class="fa-solid fa-house"></i>
+                <span>الرئيسية</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fa-solid fa-border-all"></i>
+                <span>الأقسام</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span>السلة</span>
+            </a>
+            <a href="#" class="nav-item active">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span>طلباتي</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fa-solid fa-user"></i>
+                <span>حسابي</span>
+            </a>
+        </nav>
+    </div>
+
+</body>
+</html>

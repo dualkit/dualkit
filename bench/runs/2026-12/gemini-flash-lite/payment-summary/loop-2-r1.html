@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ملخص الدفع - Payment Summary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --primary: #0284c7;
+      --primary-hover: #0369a1;
+      --border-color: #e2e8f0;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'IBM Plex Sans Arabic', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    :lang(ar) {
+      --type-label-size: 14px;
+      --type-caption-size: 14px;
+      --type-body-size: 16px;
+      letter-spacing: 0;
+      text-transform: none;
+      font-style: normal;
+      line-height: 1.7;
+    }
+
+    .phone-container {
+      width: 100%;
+      max-width: 400px;
+      background-color: var(--card-bg);
+      border-radius: 24px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 700px;
+      border: 1px solid var(--border-color);
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      align-items: center;
+      padding: 20px;
+      border-bottom: 1px solid var(--border-color);
+      gap: 16px;
+    }
+
+    .back-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-main);
+      border-radius: 50%;
+      transition: background-color 0.2s;
+    }
+
+    .back-btn:hover {
+      background-color: var(--bg-color);
+    }
+
+    .back-btn svg {
+      width: 20px;
+      height: 20px;
+      /* Mirror arrow for RTL reading direction */
+      transform: scaleX(-1);
+    }
+
+    h1 {
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    /* Main Content Area */
+    .content {
+      padding: 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Amount Card */
+    .amount-card {
+      background: linear-gradient(135sdeg, #f0f9ff 0%, #e0f2fe 100%);
+      background-color: #f0f9ff;
+      border-radius: var(--radius);
+      padding: 24px;
+      text-align: center;
+      border: 1px solid #bae6fd;
+    }
+
+    .amount-label {
+      font-size: var(--type-label-size);
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .amount-value {
+      font-size: 32px;
+      font-weight: 700;
+      color: #0369a1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .amount-currency {
+      font-size: 18px;
+      font-weight: 600;
+      margin-inline-start: 4px;
+    }
+
+    /* Details List */
+    .details-list {
+      background-color: var(--bg-color);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: var(--type-body-size);
+    }
+
+    .detail-label {
+      color: var(--text-muted);
+    }
+
+    .detail-value {
+      font-weight: 500;
+      text-align: end;
+    }
+
+    .date-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    .date-hijri {
+      font-size: 14px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Form Section */
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    label {
+      font-size: var(--type-label-size);
+      font-weight: 500;
+    }
+
+    .phone-input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .prefix-badge {
+      position: absolute;
+      inset-inline-start: 12px;
+      background-color: #e2e8f0;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="tel"] {
+      width: 100%;
+      padding: 14px 16px;
+      padding-inline-start: 85px; /* space for prefix */
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      font-size: 16px;
+      background-color: #fff;
+      color: var(--text-main);
+      text-align: left;
+      direction: ltr;
+      font-variant-numeric: tabular-nums;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input[type="tel"]:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.1);
+    }
+
+    .hint {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* Footer Action */
+    .footer {
+      padding: 20px;
+      border-top: 1px solid var(--border-color);
+      background-color: #fff;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 16px;
+      background-color: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius);
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      text-align: center;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="phone-container" role="region" aria-label="شاشة ملخص الدفع">
+    <!-- Header -->
+    <header>
+      <button class="back-btn" aria-label="رجوع">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+        </svg>
+      </button>
+      <h1>ملخص الدفع</h1>
+    </header>
+
+    <!-- Content -->
+    <div class="content">
+      <!-- Amount Card -->
+      <div class="amount-card">
+        <div class="amount-label">المبلغ المستحق</div>
+        <div>
+          <span class="amount-value"><bdi dir="ltr">1,234.50</bdi></span>
+          <span class="amount-currency">د.إ</span>
+        </div>
+      </div>
+
+      <!-- Details List -->
+      <div class="details-list">
+        <div class="detail-row">
+          <span class="detail-label">تاريخ الاستحقاق</span>
+          <div class="detail-value date-stack">
+            <span dir="ltr"><bdi>3 November 2026</bdi></span>
+            <span class="date-hijri"><bdi dir="ltr">22</bdi> جمادى الآخرة <bdi dir="ltr">1448</bdi> هـ</span>
+          </div>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">تفاصيل الطلب</span>
+          <span class="detail-value">لديك <bdi dir="ltr">3</bdi> عناصر في هذا الطلب</span>
+        </div>
+      </div>
+
+      <!-- SMS Receipt Form -->
+      <div class="form-group">
+        <label for="phone-input">إرسال الإيصال عبر الرسائل النصية</label>
+        <div class="phone-input-wrapper">
+          <span class="prefix-badge" dir="ltr">+971</span>
+          <input 
+            type="tel" 
+            id="phone-input" 
+            inputmode="tel" 
+            autocomplete="tel"
+            placeholder="50 123 4567" 
+            value="50 123 4567"
+          >
+        </div>
+        <span class="hint">مثال: <bdi dir="ltr">050 123 4567</bdi></span>
+      </div>
+    </div>
+
+    <!-- Footer Action Button -->
+    <div class="footer">
+      <button class="btn-primary">الدفع الآن</button>
+    </div>
+  </div>
+
+</body>
+</html>

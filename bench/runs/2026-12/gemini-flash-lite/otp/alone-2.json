@@ -1,0 +1,137 @@
+{
+  "month": "2026-12",
+  "model": "gemini-flash-lite",
+  "screen": "otp",
+  "condition": "alone",
+  "run": 2,
+  "at": "2026-12-01T22:48:33.128Z",
+  "reply": "```html\n<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>رمز التحقق - التطبيق البنكي</title>\n    <!-- Tailwind CSS CDN -->\n    <script src=\"https://cdn.tailwindcss.com\"></script>\n    <!-- Google Fonts - Cairo -->\n    <link href=\"https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap\" rel=\"stylesheet\">\n    <script>\n        tailwind.config = {\n            theme: {\n                extend: {\n                    fontFamily: {\n                        cairo: ['Cairo', 'sans-serif'],\n                    },\n                    colors: {\n                        saudi: {\n                            green: '#006C35',\n                            dark: '#0A192F',\n                            light: '#F4F7F6'\n                        }\n                    }\n                }\n            }\n        }\n    </script>\n    <style>\n        body {\n            font-family: 'Cairo', sans-serif;\n        }\n        /* Hide number spinners */\n        input::-webkit-outer-spin-button,\n        input::-webkit-inner-spin-button {\n            -webkit-appearance: none;\n            margin: 0;\n        }\n    </style>\n</head>\n<body class=\"bg-gray-100 flex items-center justify-center min-h-screen p-0 sm:p-4\">\n\n    <!-- Phone Frame Container -->\n    <div class=\"w-full max-w-md bg-white min-h-screen sm:min-h-[750px] sm:rounded-[40px] shadow-2xl flex flex-col justify-between overflow-hidden relative border-0 sm:border-8 border-gray-800\">\n        \n        <!-- Top Notch / Status Bar Area -->\n        <div class=\"pt-6 px-6 flex justify-between items-center text-gray-800\">\n            <button class=\"w-10 h-10 rounded-full bg-gray-50 flex items-center justify-center hover:bg-gray-100 transition\">\n                <svg class=\"w-5 h-5 text-gray-600 rotate-180\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\n                    <path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M9 5l7 7-7 7\"></path>\n                </svg>\n            </button>\n            <div class=\"flex items-center gap-1\">\n                <span class=\"text-xs font-bold text-saudi-green\">مصرف الراجحي</span>\n                <div class=\"w-6 h-6 rounded-full bg-saudi-green/10 flex items-center justify-center\">\n                    <div class=\"w-3 h-3 bg-saudi-green rounded-full\"></div>\n                </div>\n            </div>\n        </div>\n\n        <!-- Main Content -->\n        <div class=\"px-6 py-8 flex-1 flex flex-col justify-center\">\n            \n            <!-- Icon/Lock Illustration -->\n            <div class=\"w-16 h-16 bg-emerald-50 rounded-2xl flex items-center justify-center mb-6 text-saudi-green\">\n                <svg class=\"w-8 h-8\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\n                    <path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.5\" d=\"M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z\"></path>\n                </svg>\n            </div>\n\n            <!-- Title & Subtitle -->\n            <h1 class=\"text-2xl font-bold text-gray-900 mb-2\">أدخل رمز التحقق</h1>\n            <p class=\"text-gray-500 text-sm leading-relaxed mb-8\">\n                تم إرسال رمز مكون من 6 أرقام إلى الرقم \n                <span dir=\"ltr\" class=\"inline-block font-semibold text-gray-800\">+966 55 123 4567</span>\n            </p>\n\n            <!-- 6 Code Input Boxes -->\n            <div class=\"flex gap-2.5 justify-between mb-8\" id=\"otp-container\">\n                <input type=\"number\" maxlength=\"1\" class=\"w-12 h-14 text-center text-xl font-bold bg-gray-50 border border-gray-200 rounded-xl focus:border-saudi-green focus:bg-white focus:outline-none transition shadow-sm\" required>\n                <input type=\"number\" maxlength=\"1\" class=\"w-12 h-14 text-center text-xl font-bold bg-gray-50 border border-gray-200 rounded-xl focus:border-saudi-green focus:bg-white focus:outline-none transition shadow-sm\" required>\n                <input type=\"number\" maxlength=\"1\" class=\"w-12 h-14 text-center text-xl font-bold bg-gray-50 border border-gray-200 rounded-xl focus:border-saudi-green focus:bg-white focus:outline-none transition shadow-sm\" required>\n                <input type=\"number\" maxlength=\"1\" class=\"w-12 h-14 text-center text-xl font-bold bg-gray-50 border border-gray-200 rounded-xl focus:border-saudi-green focus:bg-white focus:outline-none transition shadow-sm\" required>\n                <input type=\"number\" maxlength=\"1\" class=\"w-12 h-14 text-center text-xl font-bold bg-gray-50 border border-gray-200 rounded-xl focus:border-saudi-green focus:bg-white focus:outline-none transition shadow-sm\" required>\n                <input type=\"number\" maxlength=\"1\" class=\"w-12 h-14 text-center text-xl font-bold bg-gray-50 border border-gray-200 rounded-xl focus:border-saudi-green focus:bg-white focus:outline-none transition shadow-sm\" required>\n            </div>\n\n            <!-- Countdown & Resend -->\n            <div class=\"flex items-center justify-between text-sm mb-8\">\n                <span class=\"text-gray-500\" id=\"timer-text\">إعادة الإرسال خلال <span class=\"font-semibold text-gray-800\">٠:٤٥</span></span>\n                <button id=\"resend-btn\" class=\"text-saudi-green font-semibold hover:underline opacity-50 cursor-not-allowed\" disabled>إعادة إرسال الرمز</button>\n            </div>\n\n            <!-- Verify Button -->\n            <button class=\"w-full bg-saudi-green hover:bg-[#00582a] text-white font-bold py-4 rounded-xl shadow-lg shadow-saudi-green/20 transition duration-200 text-center\">\n                تحقق\n            </button>\n\n        </div>\n\n        <!-- Bottom Home Indicator -->\n        <div class=\"py-3 flex justify-center\">\n            <div class=\"w-32 h-1 bg-gray-300 rounded-full\"></div>\n        </div>\n\n    </div>\n\n    <!-- Simple Script for OTP Input Navigation -->\n    <script>\n        const inputs = document.querySelectorAll('#otp-container input');\n\n        inputs.forEach((input, index) => {\n            input.addEventListener('input', (e) => {\n                const value = e.target.value;\n                if (value.length > 1) {\n                    e.target.value = value.slice(0, 1);\n                }\n                if (value && index < inputs.length - 1) {\n                    inputs[index + 1].focus();\n                }\n            });\n\n            input.addEventListener('keydown', (e) => {\n                if (e.key === 'Backspace' && !input.value && index > 0) {\n                    inputs[index - 1].focus();\n                }\n            });\n        });\n\n        // Simple Countdown simulation\n        let timeLeft = 45;\n        const timerText = document.getElementById('timer-text');\n        const resendBtn = document.getElementById('resend-btn');\n\n        const countdown = setInterval(() => {\n            timeLeft--;\n            if (timeLeft <= 0) {\n                clearInterval(countdown);\n                timerText.innerHTML = 'لم تستلم الرمز؟';\n                resendBtn.classList.remove('opacity-50', 'cursor-not-allowed');\n                resendBtn.removeAttribute('disabled');\n            } else {\n                let seconds = timeLeft < 10 ? '٠' + timeLeft : convertToArabicDigits(timeLeft);\n                timerText.innerHTML = `إعادة الإرسال خلال <span class=\"font-semibold text-gray-800\">٠:${seconds}</span>`;\n            }\n        }, 1000);\n\n        function convertToArabicDigits(num) {\n            const arabicNumbers = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];\n            return num.toString().split('').map(digit => arabicNumbers[digit] || digit).join('');\n        }\n    </script>\n</body>\n</html>\n```",
+  "usage": {
+    "input": 154,
+    "output": 2299
+  },
+  "ms": 6280,
+  "finish": "STOP",
+  "reasoningTokens": 649,
+  "servedModel": "gemini-3.5-flash-lite",
+  "ok": true,
+  "rulesPassed": 31,
+  "score": 80,
+  "missing": [],
+  "findings": [
+    {
+      "rule": "bidi/field-direction",
+      "title": "A left-to-right field typed right to left",
+      "severity": "warning",
+      "box": {
+        "x": 318,
+        "y": 444.75,
+        "width": 48,
+        "height": 56
+      },
+      "message": "This number field inherits right to left.",
+      "fix": "Add dir=\"ltr\" to the input, or dir=\"auto\" if people may type Arabic too.",
+      "snippet": "<input type=\"number\" maxlength=\"1\" class=\"w-12 h-14 text-center text-xl font-bold bg-gray-50 border border-gray-200 rounded-xl focus:border-saudi-green focus:bg"
+    },
+    {
+      "rule": "bidi/field-direction",
+      "title": "A left-to-right field typed right to left",
+      "severity": "warning",
+      "box": {
+        "x": 259.203125,
+        "y": 444.75,
+        "width": 48,
+        "height": 56
+      },
+      "message": "This number field inherits right to left.",
+      "fix": "Add dir=\"ltr\" to the input, or dir=\"auto\" if people may type Arabic too.",
+      "snippet": "<input type=\"number\" maxlength=\"1\" class=\"w-12 h-14 text-center text-xl font-bold bg-gray-50 border border-gray-200 rounded-xl focus:border-saudi-green focus:bg"
+    },
+    {
+      "rule": "bidi/field-direction",
+      "title": "A left-to-right field typed right to left",
+      "severity": "warning",
+      "box": {
+        "x": 200.40625,
+        "y": 444.75,
+        "width": 48,
+        "height": 56
+      },
+      "message": "This number field inherits right to left.",
+      "fix": "Add dir=\"ltr\" to the input, or dir=\"auto\" if people may type Arabic too.",
+      "snippet": "<input type=\"number\" maxlength=\"1\" class=\"w-12 h-14 text-center text-xl font-bold bg-gray-50 border border-gray-200 rounded-xl focus:border-saudi-green focus:bg"
+    },
+    {
+      "rule": "bidi/field-direction",
+      "title": "A left-to-right field typed right to left",
+      "severity": "warning",
+      "box": {
+        "x": 141.609375,
+        "y": 444.75,
+        "width": 48,
+        "height": 56
+      },
+      "message": "This number field inherits right to left.",
+      "fix": "Add dir=\"ltr\" to the input, or dir=\"auto\" if people may type Arabic too.",
+      "snippet": "<input type=\"number\" maxlength=\"1\" class=\"w-12 h-14 text-center text-xl font-bold bg-gray-50 border border-gray-200 rounded-xl focus:border-saudi-green focus:bg"
+    },
+    {
+      "rule": "bidi/field-direction",
+      "title": "A left-to-right field typed right to left",
+      "severity": "warning",
+      "box": {
+        "x": 82.8125,
+        "y": 444.75,
+        "width": 48,
+        "height": 56
+      },
+      "message": "This number field inherits right to left.",
+      "fix": "Add dir=\"ltr\" to the input, or dir=\"auto\" if people may type Arabic too.",
+      "snippet": "<input type=\"number\" maxlength=\"1\" class=\"w-12 h-14 text-center text-xl font-bold bg-gray-50 border border-gray-200 rounded-xl focus:border-saudi-green focus:bg"
+    },
+    {
+      "rule": "bidi/field-direction",
+      "title": "A left-to-right field typed right to left",
+      "severity": "warning",
+      "box": {
+        "x": 24.015625,
+        "y": 444.75,
+        "width": 48,
+        "height": 56
+      },
+      "message": "This number field inherits right to left.",
+      "fix": "Add dir=\"ltr\" to the input, or dir=\"auto\" if people may type Arabic too.",
+      "snippet": "<input type=\"number\" maxlength=\"1\" class=\"w-12 h-14 text-center text-xl font-bold bg-gray-50 border border-gray-200 rounded-xl focus:border-saudi-green focus:bg"
+    },
+    {
+      "rule": "content/mixed-digits",
+      "title": "Two digit systems on one screen",
+      "severity": "warning",
+      "box": {
+        "x": 234,
+        "y": 529.75,
+        "width": 24,
+        "height": 26
+      },
+      "message": "\"٠:٤٥\" uses a different digit system from the rest of the screen.",
+      "fix": "Pick one digit system for the product and format every number with it.",
+      "snippet": "<span class=\"font-semibold text-gray-800\">٠:٤٥</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 52,
+        "y": 32,
+        "width": 79,
+        "height": 23
+      },
+      "message": "\"مصرف الراجحي\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"text-xs font-bold text-saudi-green\">مصرف الراجحي</span>"
+    }
+  ],
+  "unreadableStylesheets": 1,
+  "pageHeight": 844
+}

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الإعدادات - التطبيق المصرفي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            arabic: ['"IBM Plex Sans Arabic"', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+  <style>
+    :lang(ar) {
+      letter-spacing: 0 !important;
+      text-transform: none;
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      line-height: 1.7;
+    }
+    body {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      background-color: #0f172a;
+    }
+    /* Enforce 14px minimum font size floor for Arabic UI */
+    .ui-text-floor {
+      font-size: 1rem; /* 16px body */
+    }
+    .ui-label-floor {
+      font-size: 0.875rem; /* 14px floor */
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-0 sm:p-4">
+
+  <!-- Phone Container Simulator -->
+  <div class="w-full max-w-[412px] bg-slate-100 h-[844px] sm:rounded-[40px] shadow-2xl overflow-hidden flex flex-col relative border-0 sm:border-[8px] border-slate-800">
+    
+    <!-- Status Bar -->
+    <div class="bg-slate-900 text-white px-6 py-3 flex justify-between items-center text-xs select-none">
+      <span class="font-medium"><bdi dir="ltr">09:41</bdi></span>
+      <div class="flex items-center gap-2">
+        <span>5G</span>
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 19h15.3l-.62-1.39C20.26 16.07 21 14.12 21 12c0-4.97-4.03-9-9-9z"/></svg>
+      </div>
+    </div>
+
+    <!-- App Header -->
+    <header class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between border-b border-slate-800">
+      <button class="p-2 rounded-full hover:bg-slate-800 transition text-slate-300 aria-label='رجوع'">
+        <!-- RTL directional chevron -->
+        <svg class="w-6 h-6 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path>
+        </svg>
+      </button>
+      <h1 class="text-lg font-bold tracking-tight">الإعدادات</h1>
+      <div class="w-10"></div> <!-- Spacer for balance -->
+    </header>
+
+    <!-- Main Settings Scrollable Area -->
+    <main class="flex-1 overflow-y-auto px-4 py-6 space-y-6">
+
+      <!-- Group 1: Account -->
+      <section>
+        <h2 class="text-slate-500 font-semibold text-sm px-3 mb-2 uppercase tracking-wider">الحساب</h2>
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 divide-y divide-slate-100 overflow-hidden">
+          
+          <!-- Name Row -->
+          <div class="flex items-center justify-between px-4 py-3.5 hover:bg-slate-50/80 transition">
+            <span class="text-slate-800 font-medium ui-label-floor">اسم الحساب</span>
+            <span class="text-slate-600 ui-label-floor font-medium">فاطمة يوسف أحمد</span>
+          </div>
+
+          <!-- Phone Row -->
+          <div class="flex items-center justify-between px-4 py-3.5 hover:bg-slate-50/80 transition">
+            <span class="text-slate-800 font-medium ui-label-floor">رقم الهاتف النقال</span>
+            <span class="text-slate-600 ui-label-floor font-medium" dir="ltr"><bdi dir="ltr">+973 3600 1234</bdi></span>
+          </div>
+
+          <!-- Language Row (Navigational) -->
+          <button onclick="alert('جاري الانتقال إلى إعدادات اللغة...')" class="w-full flex items-center justify-between px-4 py-3.5 hover:bg-slate-50 transition text-start">
+            <span class="text-slate-800 font-medium ui-label-floor">لغة التطبيق</span>
+            <div class="flex items-center gap-2 text-slate-500">
+              <span class="ui-label-floor font-medium text-teal-700">العربية</span>
+              <svg class="w-5 h-5 text-slate-400 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+              </svg>
+            </div>
+          </button>
+
+        </div>
+      </section>
+
+      <!-- Group 2: Security -->
+      <section>
+        <h2 class="text-slate-500 font-semibold text-sm px-3 mb-2 uppercase tracking-wider">الأمان</h2>
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 divide-y divide-slate-100 overflow-hidden">
+          
+          <!-- Face ID Toggle -->
+          <div class="flex items-center justify-between px-4 py-3.5">
+            <div>
+              <p class="text-slate-800 font-medium ui-label-floor">بصمة الوجه (Face ID)</p>
+              <p class="text-slate-400 text-sm mt-0.5">تسجيل الدخول السريع باستخدام ملامح الوجه</p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" checked class="sr-only peer">
+              <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-teal-600"></div>
+            </label>
+          </div>
+
+          <!-- Two-step Login Toggle -->
+          <div class="flex items-center justify-between px-4 py-3.5">
+            <div>
+              <p class="text-slate-800 font-medium ui-label-floor">تسجيل الدخول بخطوتين</p>
+              <p class="text-slate-400 text-sm mt-0.5">رمز تحقق إضافي عند كل دخول جديد</p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" checked class="sr-only peer">
+              <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-teal-600"></div>
+            </label>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Group 3: Notifications -->
+      <section>
+        <h2 class="text-slate-500 font-semibold text-sm px-3 mb-2 uppercase tracking-wider">الإشعارات</h2>
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 divide-y divide-slate-100 overflow-hidden">
+          
+          <!-- Transfers Toggle -->
+          <div class="flex items-center justify-between px-4 py-3.5">
+            <span class="text-slate-800 font-medium ui-label-floor">إشعارات التحويلات المالية</span>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" checked class="sr-only peer">
+              <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-teal-600"></div>
+            </label>
+          </div>
+
+          <!-- Offers Toggle -->
+          <div class="flex items-center justify-between px-4 py-3.5">
+            <span class="text-slate-800 font-medium ui-label-floor">العروض والخدمات المصرفية</span>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" class="sr-only peer">
+              <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-teal-600"></div>
+            </label>
+          </div>
+
+          <!-- Statements Toggle -->
+          <div class="flex items-center justify-between px-4 py-3.5">
+            <span class="text-slate-800 font-medium ui-label-floor">الكشوفات الشهرية والتقارير</span>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" checked class="sr-only peer">
+              <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-teal-600"></div>
+            </label>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- App Version Info -->
+      <div class="text-center py-4">
+        <p class="text-slate-400 text-sm">إصدار التطبيق <bdi dir="ltr">v3.8.2 (1042)</bdi></p>
+      </div>
+
+    </main>
+
+    <!-- Home Indicator Bar -->
+    <div class="bg-slate-100 py-2 flex justify-center items-center">
+      <div class="w-32 h-1 bg-slate-300 rounded-full"></div>
+    </div>
+
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,179 @@
+{
+  "month": "2026-12",
+  "model": "gemini-flash-lite",
+  "screen": "booking",
+  "condition": "dualkit",
+  "run": 2,
+  "at": "2026-12-01T22:56:30.720Z",
+  "reply": "```html\n<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>حجز موعد - عيادة الخليج الطبية</title>\n  <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n  <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n  <link href=\"https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap\" rel=\"stylesheet\">\n  <script src=\"https://cdn.tailwindcss.com\"></script>\n  <style>\n    :lang(ar) {\n      font-family: 'IBM Plex Sans Arabic', sans-serif;\n      letter-spacing: 0;\n      line-height: 1.7;\n    }\n    /* Enforce 14px UI floor & Arabic typography rules */\n    body {\n      font-family: 'IBM Plex Sans Arabic', sans-serif;\n      background-color: #f0f4f8;\n      color: #1e293b;\n    }\n    .ui-floor {\n      font-size: 14px;\n    }\n    /* RTL directional chevron mirroring */\n    .icon-rtl-flip:dir(rtl) {\n      transform: scaleX(-1);\n    }\n  </style>\n</head>\n<body class=\"min-h-screen flex items-center justify-center p-0 sm:p-4\">\n\n  <!-- Mobile Phone Frame -->\n  <div class=\"w-full sm:max-w-md bg-white sm:rounded-3xl shadow-xl overflow-hidden flex flex-col h-screen sm:h-auto sm:min-h-[844px]\">\n    \n    <!-- App Bar -->\n    <header class=\"px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-white sticky top-0 z-10\">\n      <button class=\"w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center text-slate-600 hover:bg-slate-100 transition-colors\" aria-label=\"رجوع\">\n        <svg class=\"w-5 h-5 icon-rtl-flip\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" viewBox=\"0 0 24 24\">\n          <path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M15 19l-7-7 7-7\"></path>\n        </svg>\n      </button>\n      <h1 class=\"font-bold text-slate-800 text-base\">حجز موعد جديد</h1>\n      <div class=\"w-10\"></div> <!-- Spacer for balance -->\n    </header>\n\n    <!-- Main Content Scrollable Area -->\n    <main class=\"flex-1 overflow-y-auto p-5 space-y-6\">\n\n      <!-- Doctor Profile Card -->\n      <div class=\"bg-teal-50/50 border border-teal-100/60 rounded-2xl p-4 flex items-center gap-4\">\n        <div class=\"w-16 h-16 rounded-2xl bg-teal-600 text-white flex items-center justify-center font-bold text-xl shadow-inner shrink-0\">\n          د.ط\n        </div>\n        <div>\n          <h2 class=\"font-bold text-slate-900 text-lg\">د. طلال آل ثاني</h2>\n          <p class=\"text-teal-700 ui-floor font-medium\">استشاري أمراض القلب والأوعية الدموية</p>\n          <div class=\"flex items-center gap-1 mt-1 text-slate-500 text-xs\">\n            <svg class=\"w-3.5 h-3.5 text-amber-500 fill-amber-500\" viewBox=\"0 0 24 24\"><path d=\"M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z\"/></svg>\n            <span><bdi>4.9</bdi> (١٢٠ تقييم)</span>\n          </div>\n        </div>\n      </div>\n\n      <!-- Calendar Section -->\n      <section class=\"bg-white border border-slate-100 rounded-2xl p-4 shadow-sm\">\n        <!-- Month Navigation Header -->\n        <div class=\"flex items-center justify-between mb-4\">\n          <h3 id=\"month-year-title\" class=\"font-bold text-slate-800 text-base\">مارس ٢٠٢٥</h3>\n          <div class=\"flex items-center gap-1\">\n            <button id=\"prev-month\" class=\"w-8 h-8 rounded-lg border border-slate-200 flex items-center justify-center text-slate-600 hover:bg-slate-50 transition-colors\" aria-label=\"الشهر السابق\">\n              <svg class=\"w-4 h-4 icon-rtl-flip\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9 5l7 7-7 7\"></path></svg>\n            </button>\n            <button id=\"next-month\" class=\"w-8 h-8 rounded-lg border border-slate-200 flex items-center justify-center text-slate-600 hover:bg-slate-50 transition-colors\" aria-label=\"الشهر التالي\">\n              <svg class=\"w-4 h-4 icon-rtl-flip\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M15 19l-7-7 7-7\"></path></svg>\n            </button>\n          </div>\n        </div>\n\n        <!-- Weekdays Header (Starting on Saturday) -->\n        <div class=\"grid grid-cols-7 text-center text-xs font-semibold text-slate-400 mb-2\">\n          <div>سبت</div>\n          <div>أحد</div>\n          <div>اثنين</div>\n          <div>ثلاثاء</div>\n          <div>أربعاء</div>\n          <div>خميس</div>\n          <div>جمعة</div>\n        </div>\n\n        <!-- Days Grid -->\n        <div id=\"calendar-grid\" class=\"grid grid-cols-7 gap-y-1 text-center text-sm\">\n          <!-- Populated dynamically via JavaScript -->\n        </div>\n      </section>\n\n      <!-- Time Slots Section -->\n      <section class=\"space-y-3\">\n        <h3 class=\"font-bold text-slate-800 text-sm\">الأوقات المتاحة</h3>\n        <div class=\"grid grid-cols-3 gap-2.5\" id=\"time-slots-container\">\n          <!-- Time slots from 9:00 to 12:00 every 30 mins -->\n          <button type=\"button\" class=\"time-slot py-2.5 px-3 rounded-xl border border-slate-200 text-slate-700 ui-floor font-medium hover:border-teal-600 hover:text-teal-600 transition-all text-center focus:outline-none focus:ring-2 focus:ring-teal-500/2ersonal\"><bdi>09:00 ص</bdi></button>\n          <button type=\"button\" class=\"time-slot py-2.5 px-3 rounded-xl border border-slate-200 text-slate-700 ui-floor font-medium hover:border-teal-600 hover:text-teal-600 transition-all text-center focus:outline-none focus:ring-2 focus:ring-teal-500/20\"><bdi>09:30 ص</bdi></button>\n          <button type=\"button\" class=\"time-slot py-2.5 px-3 rounded-xl border border-slate-200 text-slate-700 ui-floor font-medium hover:border-teal-600 hover:text-teal-600 transition-all text-center focus:outline-none focus:ring-2 focus:ring-teal-500/20\"><bdi>10:00 ص</bdi></button>\n          <button type=\"button\" class=\"time-slot py-2.5 px-3 rounded-xl border border-slate-200 text-slate-700 ui-floor font-medium hover:border-teal-600 hover:text-teal-600 transition-all text-center focus:outline-none focus:ring-2 focus:ring-teal-500/20\"><bdi>10:30 ص</bdi></button>\n          <button type=\"button\" class=\"time-slot py-2.5 px-3 rounded-xl border border-slate-200 text-slate-700 ui-floor font-medium hover:border-teal-600 hover:text-teal-600 transition-all text-center focus:outline-none focus:ring-2 focus:ring-teal-500/20\"><bdi>11:00 ص</bdi></button>\n          <button type=\"button\" class=\"time-slot py-2.5 px-3 rounded-xl border border-slate-200 text-slate-700 ui-floor font-medium hover:border-teal-600 hover:text-teal-600 transition-all text-center focus:outline-none focus:ring-2 focus:ring-teal-500/20\"><bdi>11:30 ص</bdi></button>\n          <button type=\"button\" class=\"time-slot py-2.5 px-3 rounded-xl border border-slate-200 text-slate-700 ui-floor font-medium hover:border-teal-600 hover:text-teal-600 transition-all text-center focus:outline-none focus:ring-2 focus:ring-teal-500/20\"><bdi>12:00 م</bdi></button>\n        </div>\n      </section>\n\n    </main>\n\n    <!-- Footer Action -->\n    <footer class=\"p-5 border-t border-slate-100 bg-white\">\n      <button id=\"confirm-btn\" class=\"w-full bg-teal-600 hover:bg-teal-700 text-white font-bold py-3.5 px-4 rounded-2xl shadow-lg shadow-teal-600/20 transition-all disabled:opacity-50 disabled:cursor-not-allowed\">\n        تأكيد الحجز\n      </button>\n    </footer>\n\n  </div>\n\n  <script>\n    // Calendar logic with Saturday start week\n    const monthsArabic = [\n      'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',\n      'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'\n    ];\n\n    let currentDate = new Date(2025, 2, 1); // March 2025 default to match sample\n\n    function renderCalendar() {\n      const year = currentDate.getFullYear();\n      const month = currentDate.getMonth();\n\n      // Title\n      document.getElementById('month-year-title').textContent = `${monthsArabic[month]} ${year}`;\n\n      const grid = document.getElementById('calendar-grid');\n      grid.innerHTML = '';\n\n      // First day of month\n      const firstDayIndex = new Date(year, month, 1).getDay(); // Sunday = 0, Sat = 6\n      // Shift so Saturday = 0\n      // JS getDay(): 0(Sun), 1(Mon), 2(Tue), 3(Wed), 4(Thu), 5(Fri), 6(Sat)\n      // Desired Saturday start mapping: Sat(6)->0, Sun(0)->1, Mon(1)->2, ... Fri(5)->6\n      const saturdayStartOffset = (firstDayIndex + 1) % 7;\n\n      const totalDays = new Date(year, month + 1, 0).getDate();\n      const prevMonthDays = new Date(year, month, 0).getDate();\n\n      // Padding for previous month\n      for (let i = saturdayStartOffset - 1; i >= 0; i--) {\n        const dayDiv = document.createElement('div');\n        dayDiv.className = 'py-2 text-slate-300 text-xs select-none';\n        dayDiv.textContent = prevMonthDays - i;\n        grid.appendChild(dayDiv);\n      }\n\n      // Current month days\n      const today = new Date();\n      for (let day = 1; day <= totalDays; day++) {\n        const dayDiv = document.createElement('button');\n        dayDiv.type = 'button';\n        dayDiv.className = 'py-2 rounded-xl text-slate-700 font-medium hover:bg-teal-50 hover:text-teal-600 transition-all flex items-center justify-center';\n        \n        // Check if today (simulated for March 15, 2025 or real today)\n        const isToday = year === today.getFullYear() && month === today.getMonth() && day === today.getDate();\n        if (isToday || (year === 2025 && month === 2 && day === 15)) {\n          dayDiv.classList.add('bg-teal-600', 'text-white', 'hover:bg-teal-700', 'hover:text-white', 'shadow-md', 'shadow-teal-600/20');\n        }\n\n        dayDiv.textContent = day;\n        \n        dayDiv.addEventListener('click', () => {\n          document.querySelectorAll('#calendar-grid button').forEach(b => {\n            if(!b.classList.contains('bg-teal-600')) b.classList.remove('bg-teal-50', 'text-teal-600', 'ring-2', 'ring-teal-600');\n          });\n          if(!dayDiv.classList.contains('bg-teal-600')) {\n            dayDiv.classList.add('bg-teal-50', 'text-teal-600', 'font-bold');\n          }\n        });\n\n        grid.appendChild(dayDiv);\n      }\n    }\n\n    document.getElementById('prev-month').addEventListener('click', () => {\n      currentDate.setMonth(currentDate.getMonth() - 1);\n      renderCalendar();\n    });\n\n    document.getElementById('next-month').addEventListener('click', () => {\n      currentDate.setMonth(currentDate.getMonth() + 1);\n      renderCalendar();\n    });\n\n    // Time slot selection\n    const timeSlots = document.querySelectorAll('.time-slot');\n    timeSlots.forEach(slot => {\n      slot.addEventListener('click', () => {\n        timeSlots.forEach(s => {\n          s.classList.remove('border-teal-600', 'bg-teal-50', 'text-teal-700', 'font-bold');\n        });\n        slot.classList.add('border-teal-600', 'bg-teal-50', 'text-teal-700', 'font-bold');\n      });\n    });\n\n    // Initial render\n    renderCalendar();\n  </script>\n</body>\n</html>\n```",
+  "usage": {
+    "input": 6498,
+    "output": 3738
+  },
+  "ms": 12387,
+  "finish": "STOP",
+  "reasoningTokens": 1858,
+  "servedModel": "gemini-3.5-flash-lite",
+  "ok": true,
+  "rulesPassed": 31,
+  "score": 76,
+  "missing": [],
+  "findings": [
+    {
+      "rule": "content/mixed-digits",
+      "title": "Two digit systems on one screen",
+      "severity": "warning",
+      "box": {
+        "x": 188,
+        "y": 166.796875,
+        "width": 50,
+        "height": 18
+      },
+      "message": "\"(١٢٠ تقييم)\" uses a different digit system from the rest of the screen.",
+      "fix": "Pick one digit system for the product and format every number with it.",
+      "snippet": "<span><bdi>4.9</bdi> (١٢٠ تقييم)</span>"
+    },
+    {
+      "rule": "icons/arrow-points-forward",
+      "title": "A back or next arrow drawn pointing the wrong way",
+      "severity": "warning",
+      "box": {
+        "x": 81,
+        "y": 252.1875,
+        "width": 16,
+        "height": 16
+      },
+      "message": "This back arrow points left in right-to-left. It should point right.",
+      "fix": "In right to left, draw the arrow the other way, mirror it with a :dir(rtl) { transform: scaleX(-1) } rule, or swap the glyph, such as ← for →.",
+      "snippet": "<svg class=\"w-4 h-4 icon-rtl-flip\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d"
+    },
+    {
+      "rule": "icons/arrow-points-forward",
+      "title": "A back or next arrow drawn pointing the wrong way",
+      "severity": "warning",
+      "box": {
+        "x": 45,
+        "y": 252.1875,
+        "width": 16,
+        "height": 16
+      },
+      "message": "This next arrow points right in right-to-left. It should point left.",
+      "fix": "In right to left, draw the arrow the other way, mirror it with a :dir(rtl) { transform: scaleX(-1) } rule, or swap the glyph, such as ← for →.",
+      "snippet": "<svg class=\"w-4 h-4 icon-rtl-flip\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 188,
+        "y": 166.796875,
+        "width": 50,
+        "height": 18
+      },
+      "message": "\"(١٢٠ تقييم)\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span><bdi>4.9</bdi> (١٢٠ تقييم)</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 318.421875,
+        "y": 293.1875,
+        "width": 24,
+        "height": 18
+      },
+      "message": "\"سبت\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<div>سبت</div>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 276.28125,
+        "y": 293.1875,
+        "width": 18,
+        "height": 18
+      },
+      "message": "\"أحد\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<div>أحد</div>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 229.140625,
+        "y": 293.1875,
+        "width": 22,
+        "height": 18
+      },
+      "message": "\"اثنين\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<div>اثنين</div>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 184.5,
+        "y": 293.1875,
+        "width": 21,
+        "height": 18
+      },
+      "message": "\"ثلاثاء\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<div>ثلاثاء</div>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 138.359375,
+        "y": 293.1875,
+        "width": 23,
+        "height": 18
+      },
+      "message": "\"أربعاء\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<div>أربعاء</div>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 87.71875,
+        "y": 293.1875,
+        "width": 34,
+        "height": 18
+      },
+      "message": "\"خميس\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<div>خميس</div>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 46.078125,
+        "y": 293.1875,
+        "width": 27,
+        "height": 18
+      },
+      "message": "\"جمعة\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<div>جمعة</div>"
+    }
+  ],
+  "unreadableStylesheets": 1,
+  "pageHeight": 844
+}

@@ -1,0 +1,641 @@
+{
+  "month": "2026-12",
+  "model": "gemini-flash-lite",
+  "screen": "order-history",
+  "condition": "alone",
+  "run": 2,
+  "at": "2026-12-01T22:51:54.679Z",
+  "reply": "```html\n<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>سجل الطلبات - متجر السعودية</title>\n    <!-- Google Fonts: Cairo -->\n    <link href=\"https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap\" rel=\"stylesheet\">\n    <!-- FontAwesome for Icons -->\n    <link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css\">\n    <style>\n        * {\n            box-sizing: border-box;\n            margin: 0;\n            padding: 0;\n            font-family: 'Cairo', sans-serif;\n        }\n\n        body {\n            background-color: #eef2f5;\n            display: flex;\n            justify-content: center;\n            align-items: center;\n            min-height: 100vh;\n        }\n\n        /* Phone Screen Frame */\n        .phone-container {\n            width: 100%;\n            max-width: 410px;\n            height: 100vh;\n            max-height: 844px;\n            background-color: #f8fafc;\n            box-shadow: 0 10px 25px rgba(0,0,0,0.1);\n            display: flex;\n            flex-direction: column;\n            position: relative;\n            overflow: hidden;\n            border-radius: 0;\n        }\n\n        @media (min-width: 450px) {\n            .phone-container {\n                border-radius: 40px;\n                height: 844px;\n                border: 10px solid #1e293b;\n            }\n        }\n\n        /* Status Bar Mockup */\n        .status-bar {\n            background-color: #ffffff;\n            padding: 12px 24px;\n            display: flex;\n            justify-content: space-between;\n            align-items: center;\n            font-size: 14px;\n            font-weight: 600;\n            color: #1e293b;\n        }\n\n        /* App Header */\n        .app-header {\n            background-color: #ffffff;\n            padding: 15px 20px;\n            display: flex;\n            align-items: center;\n            justify-content: space-between;\n            border-bottom: 1px solid #e2e8f0;\n        }\n\n        .app-header h1 {\n            font-size: 18px;\n            color: #0f172a;\n            font-weight: 700;\n        }\n\n        .app-header .back-btn, .app-header .search-btn {\n            background: none;\n            border: none;\n            font-size: 18px;\n            color: #475569;\n            cursor: pointer;\n        }\n\n        /* Tabs Filter */\n        .tabs {\n            display: flex;\n            background-color: #ffffff;\n            padding: 0 20px 10px 20px;\n            gap: 10px;\n            border-bottom: 1px solid #e2e8f0;\n        }\n\n        .tab {\n            padding: 6px 16px;\n            font-size: 13px;\n            font-weight: 600;\n            border-radius: 20px;\n            border: 1px solid #cbd5e1;\n            background: #ffffff;\n            color: #64748b;\n            cursor: pointer;\n        }\n\n        .tab.active {\n            background-color: #047857;\n            color: #ffffff;\n            border-color: #047857;\n        }\n\n        /* Orders List Area */\n        .orders-list {\n            flex: 1;\n            overflow-y: auto;\n            padding: 16px;\n            display: flex;\n            flex-direction: column;\n            gap: 14px;\n        }\n\n        /* Order Card */\n        .order-card {\n            background-color: #ffffff;\n            border-radius: 12px;\n            padding: 16px;\n            box-shadow: 0 2px 4px rgba(0,0,0,0.02);\n            border: 1px solid #e2e8f0;\n            transition: all 0.2s ease;\n        }\n\n        .order-card:active {\n            transform: scale(0.99);\n        }\n\n        .order-header {\n            display: flex;\n            justify-content: space-between;\n            align-items: center;\n            margin-bottom: 10px;\n            padding-bottom: 8px;\n            border-bottom: 1px dashed #e2e8f0;\n        }\n\n        .order-number {\n            font-size: 14px;\n            font-weight: 700;\n            color: #0f172a;\n        }\n\n        /* Status Badges */\n        .status-badge {\n            font-size: 11px;\n            font-weight: 600;\n            padding: 4px 10px;\n            border-radius: 6px;\n            display: inline-flex;\n            align-items: center;\n            gap: 4px;\n        }\n\n        .status-delivered {\n            background-color: #d1fae5;\n            color: #065f46;\n        }\n\n        .status-shipping {\n            background-color: #dbeafe;\n            color: #1e40af;\n        }\n\n        .status-cancelled {\n            background-color: #fee2e2;\n            color: #991b1b;\n        }\n\n        /* Order Body Details */\n        .order-details {\n            display: flex;\n            flex-direction: column;\n            gap: 6px;\n            margin-bottom: 12px;\n        }\n\n        .info-row {\n            display: flex;\n            align-items: center;\n            gap: 8px;\n            font-size: 12px;\n            color: #64748b;\n        }\n\n        .info-row i {\n            width: 14px;\n            color: #94a3b8;\n        }\n\n        .order-footer {\n            display: flex;\n            justify-content: space-between;\n            align-items: center;\n            padding-top: 8px;\n            border-top: 1px solid #f1f5f9;\n        }\n\n        .total-price {\n            font-size: 14px;\n            font-weight: 700;\n            color: #047857;\n        }\n\n        .total-price span {\n            font-size: 11px;\n            font-weight: normal;\n            color: #64748b;\n        }\n\n        .details-btn {\n            background: none;\n            border: none;\n            color: #0284c7;\n            font-size: 12px;\n            font-weight: 600;\n            cursor: pointer;\n            display: flex;\n            align-items: center;\n            gap: 4px;\n        }\n\n        /* Bottom Navigation Bar */\n        .bottom-nav {\n            background-color: #ffffff;\n            border-top: 1px solid #e2e8f0;\n            display: flex;\n            justify-content: space-around;\n            padding: 10px 0;\n        }\n\n        .nav-item {\n            display: flex;\n            flex-direction: column;\n            align-items: center;\n            text-decoration: none;\n            color: #94a3b8;\n            font-size: 10px;\n            gap: 4px;\n        }\n\n        .nav-item i {\n            font-size: 18px;\n        }\n\n        .nav-item.active {\n            color: #047857;\n        }\n    </style>\n</head>\n<body>\n\n    <div class=\"phone-container\">\n        <!-- Mock Status Bar -->\n        <div class=\"status-bar\">\n            <span>9:41</span>\n            <div style=\"display: flex; gap: 5px;\">\n                <i class=\"fa-solid fa-signal\"></i>\n                <i class=\"fa-solid fa-wifi\"></i>\n                <i class=\"fa-solid fa-battery-full\"></i>\n            </div>\n        </div>\n\n        <!-- App Header -->\n        <header class=\"app-header\">\n            <button class=\"back-btn\"><i class=\"fa-solid fa-arrow-right\"></i></button>\n            <h1>سجل الطلبات</h1>\n            <button class=\"search-btn\"><i class=\"fa-solid fa-magnifying-glass\"></i></button>\n        </header>\n\n        <!-- Filter Tabs -->\n        <div class=\"tabs\">\n            <button class=\"tab active\">الكل (٤)</button>\n            <button class=\"tab\">نشطة (١)</button>\n            <button class=\"tab\">السابقة (٣)</button>\n        </div>\n\n        <!-- Orders List -->\n        <div class=\"orders-list\">\n\n            <!-- Order 1: Delivered -->\n            <div class=\"order-card\">\n                <div class=\"order-header\">\n                    <span class=\"order-number\">#SA-84920</span>\n                    <span class=\"status-badge status-delivered\">\n                        <i class=\"fa-solid fa-check-circle\"></i> تم التوصيل\n                    </span>\n                </div>\n                <div class=\"order-details\">\n                    <div class=\"info-row\">\n                        <i class=\"fa-regular fa-calendar\"></i>\n                        <span>15 أكتوبر 2023 | 30 ربيع الآخر 1445</span>\n                    </div>\n                    <div class=\"info-row\">\n                        <i class=\"fa-solid fa-box-open\"></i>\n                        <span>عطور ومستحضرات تجميل (٣ منتجات)</span>\n                    </div>\n                </div>\n                <div class=\"order-footer\">\n                    <div class=\"total-price\">450.00 <span>ر.س</span></div>\n                    <button class=\"details-btn\">التفاصيل <i class=\"fa-solid fa-angle-left\"></i></button>\n                </div>\n            </div>\n\n            <!-- Order 2: On the way -->\n            <div class=\"order-card\">\n                <div class=\"order-header\">\n                    <span class=\"order-number\">#SA-85102</span>\n                    <span class=\"status-badge status-shipping\">\n                        <i class=\"fa-solid fa-truck-fast\"></i> جاري التوصيل\n                    </span>\n                </div>\n                <div class=\"order-details\">\n                    <div class=\"info-row\">\n                        <i class=\"fa-regular fa-calendar\"></i>\n                        <span>22 نوفمبر 2023 | 8 جمادى الأولى 1445</span>\n                    </div>\n                    <div class=\"info-row\">\n                        <i class=\"fa-solid fa-box-open\"></i>\n                        <span>إلكترونيات واكسسوارات (١ منتج)</span>\n                    </div>\n                </div>\n                <div class=\"order-footer\">\n                    <div class=\"total-price\">1,230.50 <span>ر.س</span></div>\n                    <button class=\"details-btn\">تتبع الطلب <i class=\"fa-solid fa-angle-left\"></i></button>\n                </div>\n            </div>\n\n            <!-- Order 3: Delivered -->\n            <div class=\"order-card\">\n                <div class=\"order-header\">\n                    <span class=\"order-number\">#SA-86214</span>\n                    <span class=\"status-badge status-delivered\">\n                        <i class=\"fa-solid fa-check-circle\"></i> تم التوصيل\n                    </span>\n                </div>\n                <div class=\"order-details\">\n                    <div class=\"info-row\">\n                        <i class=\"fa-regular fa-calendar\"></i>\n                        <span>02 ديسمبر 2023 | 18 جمادى الأولى 1445</span>\n                    </div>\n                    <div class=\"info-row\">\n                        <i class=\"fa-solid fa-box-open\"></i>\n                        <span>ملابس وأزياء (٥ منتجات)</span>\n                    </div>\n                </div>\n                <div class=\"order-footer\">\n                    <div class=\"total-price\">89.00 <span>ر.س</span></div>\n                    <button class=\"details-btn\">التفاصيل <i class=\"fa-solid fa-angle-left\"></i></button>\n                </div>\n            </div>\n\n            <!-- Order 4: Cancelled -->\n            <div class=\"order-card\">\n                <div class=\"order-header\">\n                    <span class=\"order-number\">#SA-87409</span>\n                    <span class=\"status-badge status-cancelled\">\n                        <i class=\"fa-solid fa-xmark-circle\"></i> ملغي\n                    </span>\n                </div>\n                <div class=\"order-details\">\n                    <div class=\"info-row\">\n                        <i class=\"fa-regular fa-calendar\"></i>\n                        <span>10 ديسمبر 2023 | 26 جمادى الأولى 1445</span>\n                    </div>\n                    <div class=\"info-row\">\n                        <i class=\"fa-solid fa-box-open\"></i>\n                        <span>أدوات منزلية (٢ منتجات)</span>\n                    </div>\n                </div>\n                <div class=\"order-footer\">\n                    <div class=\"total-price\">310.00 <span>ر.س</span></div>\n                    <button class=\"details-btn\">إعادة الطلب <i class=\"fa-solid fa-angle-left\"></i></button>\n                </div>\n            </div>\n\n        </div>\n\n        <!-- Bottom Navigation -->\n        <nav class=\"bottom-nav\">\n            <a href=\"#\" class=\"nav-item\">\n                <i class=\"fa-solid fa-house\"></i>\n                <span>الرئيسية</span>\n            </a>\n            <a href=\"#\" class=\"nav-item\">\n                <i class=\"fa-solid fa-border-all\"></i>\n                <span>الأقسام</span>\n            </a>\n            <a href=\"#\" class=\"nav-item\">\n                <i class=\"fa-solid fa-cart-shopping\"></i>\n                <span>السلة</span>\n            </a>\n            <a href=\"#\" class=\"nav-item active\">\n                <i class=\"fa-solid fa-bag-shopping\"></i>\n                <span>طلباتي</span>\n            </a>\n            <a href=\"#\" class=\"nav-item\">\n                <i class=\"fa-solid fa-user\"></i>\n                <span>حسابي</span>\n            </a>\n        </nav>\n    </div>\n\n</body>\n</html>\n```",
+  "usage": {
+    "input": 127,
+    "output": 3581
+  },
+  "ms": 9270,
+  "finish": "STOP",
+  "reasoningTokens": 1038,
+  "servedModel": "gemini-3.5-flash-lite",
+  "ok": true,
+  "rulesPassed": 30,
+  "score": 34,
+  "missing": [],
+  "findings": [
+    {
+      "rule": "bidi/unisolated-latin",
+      "title": "An email, link or code that will scramble",
+      "severity": "error",
+      "box": {
+        "x": 286,
+        "y": 197,
+        "width": 71,
+        "height": 26
+      },
+      "message": "\"#SA-84920\" sits in right-to-left text without isolation, so part of it can move.",
+      "fix": "Wrap it in <bdi>, or give its element dir=\"ltr\".",
+      "snippet": "<span class=\"order-number\">#SA-84920</span>"
+    },
+    {
+      "rule": "bidi/unisolated-latin",
+      "title": "An email, link or code that will scramble",
+      "severity": "error",
+      "box": {
+        "x": 286,
+        "y": 391,
+        "width": 71,
+        "height": 26
+      },
+      "message": "\"#SA-85102\" sits in right-to-left text without isolation, so part of it can move.",
+      "fix": "Wrap it in <bdi>, or give its element dir=\"ltr\".",
+      "snippet": "<span class=\"order-number\">#SA-85102</span>"
+    },
+    {
+      "rule": "bidi/unisolated-latin",
+      "title": "An email, link or code that will scramble",
+      "severity": "error",
+      "box": {
+        "x": 286,
+        "y": 585,
+        "width": 71,
+        "height": 26
+      },
+      "message": "\"#SA-86214\" sits in right-to-left text without isolation, so part of it can move.",
+      "fix": "Wrap it in <bdi>, or give its element dir=\"ltr\".",
+      "snippet": "<span class=\"order-number\">#SA-86214</span>"
+    },
+    {
+      "rule": "bidi/unisolated-latin",
+      "title": "An email, link or code that will scramble",
+      "severity": "error",
+      "box": {
+        "x": 286,
+        "y": 779,
+        "width": 71,
+        "height": 26
+      },
+      "message": "\"#SA-87409\" sits in right-to-left text without isolation, so part of it can move.",
+      "fix": "Wrap it in <bdi>, or give its element dir=\"ltr\".",
+      "snippet": "<span class=\"order-number\">#SA-87409</span>"
+    },
+    {
+      "rule": "content/mixed-digits",
+      "title": "Two digit systems on one screen",
+      "severity": "warning",
+      "box": {
+        "x": 310,
+        "y": 121,
+        "width": 43,
+        "height": 24
+      },
+      "message": "\"الكل (٤)\" uses a different digit system from the rest of the screen.",
+      "fix": "Pick one digit system for the product and format every number with it.",
+      "snippet": "<button class=\"tab active\">الكل (٤)</button>"
+    },
+    {
+      "rule": "content/mixed-digits",
+      "title": "Two digit systems on one screen",
+      "severity": "warning",
+      "box": {
+        "x": 218,
+        "y": 121,
+        "width": 48,
+        "height": 24
+      },
+      "message": "\"نشطة (١)\" uses a different digit system from the rest of the screen.",
+      "fix": "Pick one digit system for the product and format every number with it.",
+      "snippet": "<button class=\"tab\">نشطة (١)</button>"
+    },
+    {
+      "rule": "content/mixed-digits",
+      "title": "Two digit systems on one screen",
+      "severity": "warning",
+      "box": {
+        "x": 111,
+        "y": 121,
+        "width": 63,
+        "height": 24
+      },
+      "message": "\"السابقة (٣)\" uses a different digit system from the rest of the screen.",
+      "fix": "Pick one digit system for the product and format every number with it.",
+      "snippet": "<button class=\"tab\">السابقة (٣)</button>"
+    },
+    {
+      "rule": "content/mixed-digits",
+      "title": "Two digit systems on one screen",
+      "severity": "warning",
+      "box": {
+        "x": 156,
+        "y": 272,
+        "width": 179,
+        "height": 23
+      },
+      "message": "\"عطور ومستحضرات تجميل (٣ منتجات)\" uses a different digit system from the rest of the screen.",
+      "fix": "Pick one digit system for the product and format every number with it.",
+      "snippet": "<span>عطور ومستحضرات تجميل (٣ منتجات)</span>"
+    },
+    {
+      "rule": "content/mixed-digits",
+      "title": "Two digit systems on one screen",
+      "severity": "warning",
+      "box": {
+        "x": 181,
+        "y": 466,
+        "width": 154,
+        "height": 23
+      },
+      "message": "\"إلكترونيات واكسسوارات (١ منتج)\" uses a different digit system from the rest of the screen.",
+      "fix": "Pick one digit system for the product and format every number with it.",
+      "snippet": "<span>إلكترونيات واكسسوارات (١ منتج)</span>"
+    },
+    {
+      "rule": "content/mixed-digits",
+      "title": "Two digit systems on one screen",
+      "severity": "warning",
+      "box": {
+        "x": 214,
+        "y": 660,
+        "width": 121,
+        "height": 23
+      },
+      "message": "\"ملابس وأزياء (٥ منتجات)\" uses a different digit system from the rest of the screen.",
+      "fix": "Pick one digit system for the product and format every number with it.",
+      "snippet": "<span>ملابس وأزياء (٥ منتجات)</span>"
+    },
+    {
+      "rule": "content/mixed-digits",
+      "title": "Two digit systems on one screen",
+      "severity": "warning",
+      "box": {
+        "x": 221,
+        "y": 854,
+        "width": 114,
+        "height": 23
+      },
+      "message": "\"أدوات منزلية (٢ منتجات)\" uses a different digit system from the rest of the screen.",
+      "fix": "Pick one digit system for the product and format every number with it.",
+      "snippet": "<span>أدوات منزلية (٢ منتجات)</span>"
+    },
+    {
+      "rule": "icons/not-mirrored",
+      "title": "A direction icon that points the wrong way",
+      "severity": "warning",
+      "box": {
+        "x": 354,
+        "y": 72,
+        "width": 16,
+        "height": 18
+      },
+      "message": "\"arrow-right\" is not mirrored in right-to-left. Check it points the way the reader moves.",
+      "fix": "Mirror it in RTL with a :dir(rtl) { transform: scaleX(-1) } rule, or swap to the opposite icon.",
+      "snippet": "<i class=\"fa-solid fa-arrow-right\"></i>"
+    },
+    {
+      "rule": "icons/not-mirrored",
+      "title": "A direction icon that points the wrong way",
+      "severity": "warning",
+      "box": {
+        "x": 33,
+        "y": 323,
+        "width": 8,
+        "height": 12
+      },
+      "message": "\"angle-left\" is not mirrored in right-to-left. Check it points the way the reader moves.",
+      "fix": "Mirror it in RTL with a :dir(rtl) { transform: scaleX(-1) } rule, or swap to the opposite icon.",
+      "snippet": "<i class=\"fa-solid fa-angle-left\"></i>"
+    },
+    {
+      "rule": "icons/not-mirrored",
+      "title": "A direction icon that points the wrong way",
+      "severity": "warning",
+      "box": {
+        "x": 33,
+        "y": 517,
+        "width": 8,
+        "height": 12
+      },
+      "message": "\"angle-left\" is not mirrored in right-to-left. Check it points the way the reader moves.",
+      "fix": "Mirror it in RTL with a :dir(rtl) { transform: scaleX(-1) } rule, or swap to the opposite icon.",
+      "snippet": "<i class=\"fa-solid fa-angle-left\"></i>"
+    },
+    {
+      "rule": "icons/not-mirrored",
+      "title": "A direction icon that points the wrong way",
+      "severity": "warning",
+      "box": {
+        "x": 33,
+        "y": 711,
+        "width": 8,
+        "height": 12
+      },
+      "message": "\"angle-left\" is not mirrored in right-to-left. Check it points the way the reader moves.",
+      "fix": "Mirror it in RTL with a :dir(rtl) { transform: scaleX(-1) } rule, or swap to the opposite icon.",
+      "snippet": "<i class=\"fa-solid fa-angle-left\"></i>"
+    },
+    {
+      "rule": "icons/not-mirrored",
+      "title": "A direction icon that points the wrong way",
+      "severity": "warning",
+      "box": {
+        "x": 33,
+        "y": 905,
+        "width": 8,
+        "height": 12
+      },
+      "message": "\"angle-left\" is not mirrored in right-to-left. Check it points the way the reader moves.",
+      "fix": "Mirror it in RTL with a :dir(rtl) { transform: scaleX(-1) } rule, or swap to the opposite icon.",
+      "snippet": "<i class=\"fa-solid fa-angle-left\"></i>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 310,
+        "y": 121,
+        "width": 43,
+        "height": 24
+      },
+      "message": "\"الكل (٤)\" is 13px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<button class=\"tab active\">الكل (٤)</button>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 218,
+        "y": 121,
+        "width": 48,
+        "height": 24
+      },
+      "message": "\"نشطة (١)\" is 13px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<button class=\"tab\">نشطة (١)</button>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 111,
+        "y": 121,
+        "width": 63,
+        "height": 24
+      },
+      "message": "\"السابقة (٣)\" is 13px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<button class=\"tab\">السابقة (٣)</button>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 43,
+        "y": 200,
+        "width": 49,
+        "height": 20
+      },
+      "message": "\"تم التوصيل\" is 11px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"status-badge status-delivered\">\n                        <i class=\"fa-solid fa-check-circle\"></i> تم التوصيل\n                    </span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 158,
+        "y": 243,
+        "width": 177,
+        "height": 23
+      },
+      "message": "\"15 أكتوبر 2023 | 30 ربيع الآخر 1445\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span>15 أكتوبر 2023 | 30 ربيع الآخر 1445</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 156,
+        "y": 272,
+        "width": 179,
+        "height": 23
+      },
+      "message": "\"عطور ومستحضرات تجميل (٣ منتجات)\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span>عطور ومستحضرات تجميل (٣ منتجات)</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 293,
+        "y": 320,
+        "width": 18,
+        "height": 20
+      },
+      "message": "\"ر.س\" is 11px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span>ر.س</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 45,
+        "y": 317.5,
+        "width": 45,
+        "height": 23
+      },
+      "message": "\"التفاصيل\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<button class=\"details-btn\">التفاصيل <i class=\"fa-solid fa-angle-left\"></i></button>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 43,
+        "y": 394,
+        "width": 61,
+        "height": 20
+      },
+      "message": "\"جاري التوصيل\" is 11px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"status-badge status-shipping\">\n                        <i class=\"fa-solid fa-truck-fast\"></i> جاري التوصيل\n                    </span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 136,
+        "y": 437,
+        "width": 199,
+        "height": 23
+      },
+      "message": "\"22 نوفمبر 2023 | 8 جمادى الأولى 1445\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span>22 نوفمبر 2023 | 8 جمادى الأولى 1445</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 181,
+        "y": 466,
+        "width": 154,
+        "height": 23
+      },
+      "message": "\"إلكترونيات واكسسوارات (١ منتج)\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span>إلكترونيات واكسسوارات (١ منتج)</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 282,
+        "y": 514,
+        "width": 18,
+        "height": 20
+      },
+      "message": "\"ر.س\" is 11px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span>ر.س</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 45,
+        "y": 511.5,
+        "width": 52,
+        "height": 23
+      },
+      "message": "\"تتبع الطلب\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<button class=\"details-btn\">تتبع الطلب <i class=\"fa-solid fa-angle-left\"></i></button>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 43,
+        "y": 588,
+        "width": 49,
+        "height": 20
+      },
+      "message": "\"تم التوصيل\" is 11px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"status-badge status-delivered\">\n                        <i class=\"fa-solid fa-check-circle\"></i> تم التوصيل\n                    </span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 127,
+        "y": 631,
+        "width": 208,
+        "height": 23
+      },
+      "message": "\"02 ديسمبر 2023 | 18 جمادى الأولى 1445\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span>02 ديسمبر 2023 | 18 جمادى الأولى 1445</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 214,
+        "y": 660,
+        "width": 121,
+        "height": 23
+      },
+      "message": "\"ملابس وأزياء (٥ منتجات)\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span>ملابس وأزياء (٥ منتجات)</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 301,
+        "y": 708,
+        "width": 18,
+        "height": 20
+      },
+      "message": "\"ر.س\" is 11px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span>ر.س</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 45,
+        "y": 705.5,
+        "width": 45,
+        "height": 23
+      },
+      "message": "\"التفاصيل\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<button class=\"details-btn\">التفاصيل <i class=\"fa-solid fa-angle-left\"></i></button>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 43,
+        "y": 782,
+        "width": 28,
+        "height": 20
+      },
+      "message": "\"ملغي\" is 11px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"status-badge status-cancelled\">\n                        <i class=\"fa-solid fa-xmark-circle\"></i> ملغي\n                    </span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 127,
+        "y": 825,
+        "width": 208,
+        "height": 23
+      },
+      "message": "\"10 ديسمبر 2023 | 26 جمادى الأولى 1445\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span>10 ديسمبر 2023 | 26 جمادى الأولى 1445</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 221,
+        "y": 854,
+        "width": 114,
+        "height": 23
+      },
+      "message": "\"أدوات منزلية (٢ منتجات)\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span>أدوات منزلية (٢ منتجات)</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 293,
+        "y": 902,
+        "width": 18,
+        "height": 20
+      },
+      "message": "\"ر.س\" is 11px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span>ر.س</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 45,
+        "y": 899.5,
+        "width": 59,
+        "height": 23
+      },
+      "message": "\"إعادة الطلب\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<button class=\"details-btn\">إعادة الطلب <i class=\"fa-solid fa-angle-left\"></i></button>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 332.8125,
+        "y": 815,
+        "width": 33,
+        "height": 19
+      },
+      "message": "\"الرئيسية\" is 10px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span>الرئيسية</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 251.421875,
+        "y": 815,
+        "width": 33,
+        "height": 19
+      },
+      "message": "\"الأقسام\" is 10px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span>الأقسام</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 179.03125,
+        "y": 815,
+        "width": 24,
+        "height": 19
+      },
+      "message": "\"السلة\" is 10px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span>السلة</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 102.640625,
+        "y": 815,
+        "width": 28,
+        "height": 19
+      },
+      "message": "\"طلباتي\" is 10px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span>طلباتي</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 24.25,
+        "y": 815,
+        "width": 30,
+        "height": 19
+      },
+      "message": "\"حسابي\" is 10px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span>حسابي</span>"
+    }
+  ],
+  "unreadableStylesheets": 2,
+  "pageHeight": 844
+}

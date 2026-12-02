@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الدعم الفني - مراسلة سارة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :lang(ar) {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      letter-spacing: 0;
+      text-transform: none;
+      line-height: 1.7;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background-color: #0f172a;
+      color: #1e293b;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+    }
+    .phone-frame {
+      width: 100%;
+      max-width: 390px;
+      height: 844px;
+      background-color: #f8fafc;
+      border-radius: 40px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+      border: 8px solid #334155;
+    }
+    
+    /* Header */
+    .chat-header {
+      background-color: #ffffff;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid #e2e8f0;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+      z-index: 10;
+    }
+    .back-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #475569;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .icon-directional:dir(rtl) {
+      transform: scaleX(-1);
+    }
+    .agent-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #6366f1, #a855f7);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 18px;
+      position: relative;
+    }
+    .status-dot {
+      width: 12px;
+      height: 12px;
+      background-color: #22c55e;
+      border: 2px solid #ffffff;
+      border-radius: 50%;
+      position: absolute;
+      bottom: 0;
+      inset-inline-end: 0;
+    }
+    .agent-info h1 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #0f172a;
+    }
+    .agent-info p {
+      font-size: 14px;
+      color: #64748b;
+    }
+
+    /* Messages container */
+    .chat-body {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      background-color: #f8fafc;
+    }
+    .date-divider {
+      text-align: center;
+      font-size: 14px;
+      color: #94a3b8;
+      margin: 8px 0;
+    }
+    .message {
+      max-width: 82%;
+      padding: 12px 16px;
+      border-radius: 16px;
+      position: relative;
+      font-size: 15px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
+    .message.customer {
+      background-color: #6366f1;
+      color: white;
+      align-self: flex-start;
+      border-start-end-radius: 4px;
+    }
+    .message.agent {
+      background-color: #ffffff;
+      color: #1e293b;
+      align-self: flex-end;
+      border-start-start-radius: 4px;
+      border: 1px solid #e2e8f0;
+    }
+    .message-time {
+      font-size: 12px;
+      margin-top: 6px;
+      text-align: left;
+      opacity: 0.8;
+    }
+    .message.customer .message-time {
+      color: #e0e7ff;
+    }
+    .message.agent .message-time {
+      color: #94a3b8;
+    }
+
+    /* Input footer */
+    .chat-footer {
+      background-color: #ffffff;
+      padding: 16px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .input-wrapper {
+      flex: 1;
+      background-color: #f1f5f9;
+      border-radius: 24px;
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      border: 1px solid #cbd5e1;
+    }
+    .input-wrapper input {
+      width: 100%;
+      background: none;
+      border: none;
+      outline: none;
+      font-family: inherit;
+      font-size: 15px;
+      color: #1e293b;
+    }
+    .send-btn {
+      background-color: #6366f1;
+      color: white;
+      border: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.2s;
+      flex-shrink: 0;
+    }
+    .send-btn:hover {
+      background-color: #4f46e5;
+    }
+    .attach-btn {
+      background: none;
+      border: none;
+      color: #64748b;
+      cursor: pointer;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <!-- Header -->
+    <header class="chat-header">
+      <button class="back-btn" aria-label="الرجوع">
+        <svg class="icon-directional" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <div class="agent-avatar">
+        س
+        <div class="status-dot"></div>
+      </div>
+      <div class="agent-info">
+        <h1>سارة</h1>
+        <p>خدمة العملاء - الكويت</p>
+      </div>
+    </header>
+
+    <!-- Chat Body -->
+    <div class="chat-body">
+      <div class="date-divider">اليوم</div>
+
+      <!-- Message 1: Customer -->
+      <div class="message customer">
+        مرحبًا، عندي مشكلة في تفعيل خط الـ <bdi dir="ltr">eSIM</bdi> الجديد.
+        <div class="message-time">10:30 ص</div>
+      </div>
+
+      <!-- Message 2: Agent -->
+      <div class="message agent">
+        أهلاً بك! أنا سارة من خدمة العملاء. يسعدني مساعدتك. هل يمكنك تزويدي برقم الطلب؟
+        <div class="message-time">10:31 ص</div>
+      </div>
+
+      <!-- Message 3: Customer -->
+      <div class="message customer">
+        تفضل، رقم الطلب هو <bdi dir="ltr">TX-48213</bdi>
+        <div class="message-time">10:32 ص</div>
+      </div>
+
+      <!-- Message 4: Agent -->
+      <div class="message agent">
+        شكراً لك. لقد راجعت الطلب، والسبب هو عدم اكتمال توثيق الهوية للسرعات العالية مثل <bdi dir="ltr">5G</bdi>.
+        <div class="message-time">10:33 ص</div>
+      </div>
+
+      <!-- Message 5: Customer -->
+      <div class="message customer">
+        أها، فهمت. هل يمكنني إتمام ذلك عبر التطبيق؟
+        <div class="message-time">10:34 ص</div>
+      </div>
+
+      <!-- Message 6: Agent -->
+      <div class="message agent">
+        نعم، بكل تأكيد! يمكنك رفع المستندات مباشرة هنا وسأقوم بتفعيل خطك فوراً.
+        <div class="message-time">10:35 ص</div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="chat-footer">
+      <button class="attach-btn" aria-label="إرفاق ملف">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+      </button>
+      <div class="input-wrapper">
+        <input type="text" placeholder="اكتب رسالتك هنا..." dir="auto" aria-label="حقل كتابة الرسالة">
+      </div>
+      <button class="send-btn" aria-label="إرسال الرسالة">
+        <svg class="icon-directional" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+      </button>
+    </footer>
+  </div>
+</body>
+</html>

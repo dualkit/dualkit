@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إتمام الطلب - تطبيق البقالة</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Tajawal -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        tajawal: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            DEFAULT: '#059669',
+                            dark: '#047857',
+                            light: '#ECFDF5',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-100 font-tajawal flex justify-center items-center min-h-screen p-0 m-0 sm:py-8">
+
+    <!-- Phone Screen Container -->
+    <div class="w-full max-w-md bg-white sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col h-screen sm:h-[844px] relative">
+        
+        <!-- Top Header -->
+        <div class="bg-white px-4 py-4 flex items-center justify-between border-b border-gray-100 sticky top-0 z-10">
+            <button class="w-10 h-10 rounded-full bg-gray-50 flex items-center justify-center text-gray-700 hover:bg-gray-100 transition">
+                <i class="fa-solid fa-arrow-right text-lg"></i>
+            </button>
+            <h1 class="text-lg font-bold text-gray-800">إتمام الطلب</h1>
+            <div class="w-10"></div> <!-- Spacer for symmetry -->
+        </div>
+
+        <!-- Scrollable Content Area -->
+        <div class="flex-1 overflow-y-auto p-4 space-y-6 pb-28">
+            
+            <!-- Delivery Address Snippet -->
+            <div class="bg-emerald-50 rounded-2xl p-3.5 border border-emerald-100 flex items-center justify-between">
+                <div class="flex items-center space-x-3 space-x-reverse">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center shadow-sm">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-emerald-700 font-medium">التوصيل إلى</p>
+                        <p class="text-sm font-bold text-gray-800">شارع الشيخ زايد، دبي</p>
+                    </div>
+                </div>
+                <button class="text-xs text-brand font-bold bg-white px-3 py-1.5 rounded-lg shadow-sm border border-emerald-200">تغيير</button>
+            </div>
+
+            <!-- Cart Items Section -->
+            <div>
+                <h2 class="text-sm font-bold text-gray-500 mb-3">منتجات السلة (3)</h2>
+                <div class="space-y-3">
+                    
+                    <!-- Item 1 -->
+                    <div class="bg-white p-3 rounded-2xl border border-gray-100 shadow-sm flex items-center justify-between gap-3">
+                        <div class="w-16 h-16 bg-gray-100 rounded-xl flex-shrink-0 flex items-center justify-center text-gray-400 overflow-hidden relative">
+                            <i class="fa-solid fa-bottle-droplet text-2xl text-emerald-600"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-sm font-bold text-gray-800">حليب المراعي طازج</h3>
+                            <p class="text-xs text-gray-400 mb-2">2 لتر</p>
+                            <span class="text-sm font-extrabold text-brand">12.50 <span class="text-xs font-normal">د.إ</span></span>
+                        </div>
+                        <!-- Stepper -->
+                        <div class="flex items-center space-x-2 space-x-reverse bg-gray-50 p-1 rounded-xl border border-gray-200">
+                            <button class="w-7 h-7 bg-white rounded-lg flex items-center justify-center text-gray-600 shadow-xs hover:bg-gray-100">-</button>
+                            <span class="text-sm font-bold w-5 text-center">1</span>
+                            <button class="w-7 h-7 bg-emerald-600 text-white rounded-lg flex items-center justify-center shadow-xs hover:bg-emerald-700">+</button>
+                        </div>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="bg-white p-3 rounded-2xl border border-gray-100 shadow-sm flex items-center justify-between gap-3">
+                        <div class="w-16 h-16 bg-gray-100 rounded-xl flex-shrink-0 flex items-center justify-center text-gray-400 overflow-hidden relative">
+                            <i class="fa-solid fa-bread-slice text-2xl text-amber-600"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-sm font-bold text-gray-800">خبز عربي أبيض</h3>
+                            <p class="text-xs text-gray-400 mb-2">كبير، كيس</p>
+                            <span class="text-sm font-extrabold text-brand">4.00 <span class="text-xs font-normal">د.إ</span></span>
+                        </div>
+                        <!-- Stepper -->
+                        <div class="flex items-center space-x-2 space-x-reverse bg-gray-50 p-1 rounded-xl border border-gray-200">
+                            <button class="w-7 h-7 bg-white rounded-lg flex items-center justify-center text-gray-600 shadow-xs hover:bg-gray-100">-</button>
+                            <span class="text-sm font-bold w-5 text-center">2</span>
+                            <button class="w-7 h-7 bg-emerald-600 text-white rounded-lg flex items-center justify-center shadow-xs hover:bg-emerald-700">+</button>
+                        </div>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="bg-white p-3 rounded-2xl border border-gray-100 shadow-sm flex items-center justify-between gap-3">
+                        <div class="w-16 h-16 bg-gray-100 rounded-xl flex-shrink-0 flex items-center justify-center text-gray-400 overflow-hidden relative">
+                            <i class="fa-solid fa-box-open text-2xl text-yellow-700"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-sm font-bold text-gray-800">تمر خضري فاخر</h3>
+                            <p class="text-xs text-gray-400 mb-2">1 كيلو</p>
+                            <span class="text-sm font-extrabold text-brand">25.00 <span class="text-xs font-normal">د.إ</span></span>
+                        </div>
+                        <!-- Stepper -->
+                        <div class="flex items-center space-x-2 space-x-reverse bg-gray-50 p-1 rounded-xl border border-gray-200">
+                            <button class="w-7 h-7 bg-white rounded-lg flex items-center justify-center text-gray-600 shadow-xs hover:bg-gray-100">-</button>
+                            <span class="text-sm font-bold w-5 text-center">1</span>
+                            <button class="w-7 h-7 bg-emerald-600 text-white rounded-lg flex items-center justify-center shadow-xs hover:bg-emerald-700">+</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Promo Code Section -->
+            <div class="bg-white p-3.5 rounded-2xl border border-gray-100 shadow-sm">
+                <div class="flex space-x-2 space-x-reverse">
+                    <div class="relative flex-1">
+                        <span class="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400">
+                            <i class="fa-solid fa-tag"></i>
+                        </span>
+                        <input type="text" placeholder="أدخل رمز القسيمة (مثال: UAE50)" class="w-full pr-9 pl-3 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-emerald-500">
+                    </div>
+                    <button class="bg-gray-900 text-white px-4 py-2.5 rounded-xl text-sm font-bold hover:bg-gray-800 transition">تطبيق</button>
+                </div>
+            </div>
+
+            <!-- Cost Summary -->
+            <div class="bg-white p-4 rounded-2xl border border-gray-100 shadow-sm space-y-3">
+                <h2 class="text-sm font-bold text-gray-800 pb-2 border-b border-gray-100">ملخص الطلب</h2>
+                
+                <div class="flex justify-between text-sm text-gray-600">
+                    <span>المجموع الفرعي</span>
+                    <span class="font-semibold text-gray-800">45.50 <span class="text-xs">د.إ</span></span>
+                </div>
+                
+                <div class="flex justify-between text-sm text-gray-600">
+                    <span>رسوم التوصيل</span>
+                    <span class="font-semibold text-gray-800">10.00 <span class="text-xs">د.إ</span></span>
+                </div>
+
+                <div class="flex justify-between text-sm text-gray-600">
+                    <span>ضريبة القيمة المضافة (5%)</span>
+                    <span class="font-semibold text-gray-800">2.28 <span class="text-xs">د.إ</span></span>
+                </div>
+
+                <div class="pt-3 border-t border-dashed border-gray-200 flex justify-between items-center">
+                    <span class="text-base font-bold text-gray-800">المجموع الإجمالي</span>
+                    <span class="text-lg font-extrabold text-brand">57.78 <span class="text-xs font-normal">د.إ</span></span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Sticky Bottom CTA -->
+        <div class="absolute bottom-0 left-0 right-0 bg-white border-t border-gray-100 p-4 shadow-lg z-20">
+            <button class="w-full bg-emerald-600 text-white py-3.5 rounded-2xl font-bold text-base shadow-lg shadow-emerald-600/30 hover:bg-emerald-700 transition flex items-center justify-center space-x-2 space-x-reverse">
+                <span>تأكيد الطلب</span>
+                <i class="fa-solid fa-check text-sm"></i>
+            </button>
+        </div>
+
+    </div>
+
+</body>
+</html>

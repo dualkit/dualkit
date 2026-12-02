@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خدمة العملاء - الدعم الفني</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts (Tajawal for Arabic) -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            primary: '#002D62', // Telecom deep blue
+                            accent: '#00A3E0',  // Vibrant cyan
+                            light: '#F4F7FB'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-900 flex items-center justify-center min-h-screen p-4">
+
+    <!-- Phone Frame -->
+    <div class="w-full max-w-[380px] h-[780px] bg-white rounded-[40px] shadow-2xl overflow-hidden flex flex-col relative border-[8px] border-slate-800">
+        
+        <!-- Phone Notch / Status Bar -->
+        <div class="bg-brand-primary text-white px-6 pt-3 pb-2 flex justify-between items-center text-xs">
+            <span>10:36</span>
+            <div class="w-20 h-4 bg-slate-800 rounded-full absolute left-1/2 -translate-x-1/2 top-2"></div>
+            <div class="flex items-center space-x-2 space-x-reverse">
+                <i class="fa-solid fa-signal"></i>
+                <i class="fa-solid fa-wifi"></i>
+                <i class="fa-solid fa-battery-full"></i>
+            </div>
+        </div>
+
+        <!-- Chat Header -->
+        <div class="bg-brand-primary text-white px-4 py-3 flex items-center justify-between shadow-md">
+            <div class="flex items-center space-x-3 space-x-reverse">
+                <button class="text-white hover:text-brand-accent transition">
+                    <i class="fa-solid fa-arrow-right text-lg"></i>
+                </button>
+                <div class="relative">
+                    <div class="w-10 h-10 rounded-full bg-brand-accent flex items-center justify-center text-white font-bold text-lg shadow">
+                        س
+                    </div>
+                    <span class="absolute bottom-0 left-0 w-3 h-3 bg-emerald-500 border-2 border-brand-primary rounded-full"></span>
+                </div>
+                <div>
+                    <h1 class="font-bold text-sm">سارة</h1>
+                    <p class="text-[11px] text-sky-200">ممثل خدمة العملاء (Online)</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-3 space-x-reverse text-sky-200">
+                <button class="hover:text-white"><i class="fa-solid fa-phone text-sm"></i></button>
+                <button class="hover:text-white"><i class="fa-solid fa-ellipsis-vertical text-sm"></i></button>
+            </div>
+        </div>
+
+        <!-- Chat Messages Area -->
+        <div class="flex-1 bg-brand-light p-4 overflow-y-auto space-y-4 flex flex-col">
+            
+            <!-- Date Divider -->
+            <div class="text-center my-1">
+                <span class="bg-slate-200 text-slate-600 text-[10px] px-3 py-1 rounded-full font-medium">اليوم</span>
+            </div>
+
+            <!-- Message 1 (Customer) -->
+            <div class="flex flex-col items-start max-w-[80%] self-end">
+                <div class="bg-brand-primary text-white px-4 py-2.5 rounded-2xl rounded-tr-none text-xs leading-relaxed shadow-sm">
+                    السلام عليكم، عندي مشكلة في تفعيل الـ eSIM الجديدة مو راضية تشتغل.
+                </div>
+                <span class="text-[10px] text-slate-400 mt-1 mr-1">10:30 ص</span>
+            </div>
+
+            <!-- Message 2 (Sara - Agent) -->
+            <div class="flex flex-col items-start max-w-[80%] self-start">
+                <div class="bg-white text-slate-800 px-4 py-2.5 rounded-2xl rounded-tl-none text-xs leading-relaxed shadow-sm border border-slate-100">
+                    وعليكم السلام أهلاً بك! أنا سارة من خدمة العملاء. يسعدني مساعدتك اليوم بخصوص الـ eSIM. هل تأكدت من عمل Scan للـ QR code بشكل صحيح؟
+                </div>
+                <span class="text-[10px] text-slate-400 mt-1 ml-1">10:31 ص</span>
+            </div>
+
+            <!-- Message 3 (Customer) -->
+            <div class="flex flex-col items-start max-w-[80%] self-end">
+                <div class="bg-brand-primary text-white px-4 py-2.5 rounded-2xl rounded-tr-none text-xs leading-relaxed shadow-sm">
+                    اي نعم، سويت له سكان، بس يطلع لي خطأ في الـ network connection.
+                </div>
+                <span class="text-[10px] text-slate-400 mt-1 mr-1">10:32 ص</span>
+            </div>
+
+            <!-- Message 4 (Sara - Agent) -->
+            <div class="flex flex-col items-start max-w-[80%] self-start">
+                <div class="bg-white text-slate-800 px-4 py-2.5 rounded-2xl rounded-tl-none text-xs leading-relaxed shadow-sm border border-slate-100">
+                    فهمت عليك. ممكن تفعل وضع الطيران وتطفيه؟ وشنو نوع جهازك عشان أتاكد من دعم الـ 5G؟
+                </div>
+                <span class="text-[10px] text-slate-400 mt-1 ml-1">10:33 ص</span>
+            </div>
+
+            <!-- Message 5 (Customer) -->
+            <div class="flex flex-col items-start max-w-[80%] self-end">
+                <div class="bg-brand-primary text-white px-4 py-2.5 rounded-2xl rounded-tr-none text-xs leading-relaxed shadow-sm">
+                    جربت وما ضبط، جهازي آيفون. وهذي رقم الطلب TX-48213 ضروري تشوفونه لي.
+                </div>
+                <span class="text-[10px] text-slate-400 mt-1 mr-1">10:34 ص</span>
+            </div>
+
+            <!-- Message 6 (Sara - Agent) -->
+            <div class="flex flex-col items-start max-w-[80%] self-start">
+                <div class="bg-white text-slate-800 px-4 py-2.5 rounded-2xl rounded-tl-none text-xs leading-relaxed shadow-sm border border-slate-100">
+                    شكراً لتزويدي بالمعلومات. تم توثيق الطلب برقم TX-48213 وتحويله للقسم الفني لحل مشكلة الـ eSIM خلال ساعتين كحد أقصى. هل يمكنني مساعدتك بشيء آخر؟
+                </div>
+                <span class="text-[10px] text-slate-400 mt-1 ml-1">10:35 ص</span>
+            </div>
+
+        </div>
+
+        <!-- Chat Input Area -->
+        <div class="bg-white px-3 py-3 border-t border-slate-100 flex items-center space-x-2 space-x-reverse">
+            <button class="text-slate-400 hover:text-brand-primary p-2 transition">
+                <i class="fa-solid fa-paperclip text-lg"></i>
+            </button>
+            <div class="flex-1 relative">
+                <input type="text" placeholder="اكتب رسالتك هنا..." class="w-full bg-slate-100 text-xs rounded-full py-2.5 px-4 focus:outline-none focus:ring-2 focus:ring-brand-accent text-slate-700 placeholder-slate-400">
+            </div>
+            <button class="bg-brand-primary text-white w-9 h-9 rounded-full flex items-center justify-center hover:bg-brand-accent transition shadow-md">
+                <i class="fa-solid fa-paper-plane text-xs"></i>
+            </button>
+        </div>
+
+        <!-- Phone Home Indicator Bar -->
+        <div class="bg-white pb-2 pt-1 flex justify-center">
+            <div class="w-32 h-1 bg-slate-300 rounded-full"></div>
+        </div>
+
+    </div>
+
+</body>
+</html>

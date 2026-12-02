@@ -1,0 +1,207 @@
+{
+  "month": "2026-12",
+  "model": "gemini-flash-lite",
+  "screen": "order-history",
+  "condition": "dualkit",
+  "run": 1,
+  "at": "2026-12-01T22:52:19.045Z",
+  "reply": "```html\n<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>سجل الطلبات - المتجر السعودي</title>\n    <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n    <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n    <link href=\"https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap\" rel=\"stylesheet\">\n    <style>\n        :lang(ar) {\n            --type-label-size: 14px;\n            --type-caption-size: 14px;\n            --type-body-size: 16px;\n            letter-spacing: 0;\n            text-transform: none;\n            font-style: normal;\n            line-height: 1.7;\n            font-family: 'IBM Plex Sans Arabic', sans-serif;\n        }\n\n        * {\n            box-sizing: border-box;\n            margin: 0;\n            padding: 0;\n        }\n\n        body {\n            background-color: #0f172a;\n            display: flex;\n            justify-content: center;\n            align-items: center;\n            min-height: 100vh;\n            color: #1e293b;\n        }\n\n        .phone-frame {\n            width: 100%;\n            max-width: 412px;\n            height: 100vh;\n            max-height: 844px;\n            background: #f8fafc;\n            display: flex;\n            flex-direction: column;\n            overflow: hidden;\n            position: relative;\n        }\n\n        @media (min-width: 413px) {\n            .phone-frame {\n                border-radius: 40px;\n                border: 12px solid #334155;\n                box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);\n            }\n        }\n\n        /* App Header */\n        .app-header {\n            background: #ffffff;\n            padding: 20px 20px 16px;\n            border-bottom: 1px solid #e2e8f0;\n            display: flex;\n            align-items: center;\n            justify-content: space-between;\n        }\n\n        .app-title {\n            font-size: 18px;\n            font-weight: 700;\n            color: #0f172a;\n        }\n\n        .back-btn {\n            background: #f1f5f9;\n            border: none;\n            width: 36px;\n            height: 36px;\n            border-radius: 50%;\n            display: flex;\n            align-items: center;\n            justify-content: center;\n            cursor: pointer;\n            color: #475569;\n        }\n\n        /* Filter Tabs */\n        .filter-tabs {\n            background: #ffffff;\n            padding: 0 20px 12px;\n            display: flex;\n            gap: 8px;\n            border-bottom: 1px solid #e2e8f0;\n            overflow-x: auto;\n        }\n\n        .tab {\n            background: #f1f5f9;\n            border: none;\n            padding: 8px 16px;\n            border-radius: 20px;\n            font-size: 14px;\n            font-weight: 500;\n            color: #64748b;\n            cursor: pointer;\n            white-space: nowrap;\n            transition: all 0.2s;\n        }\n\n        .tab.active {\n            background: #0f172a;\n            color: #ffffff;\n        }\n\n        /* Orders Container */\n        .orders-list {\n            flex: 1;\n            overflow-y: auto;\n            padding: 16px;\n            display: flex;\n            flex-direction: column;\n            gap: 12px;\n        }\n\n        /* Order Card */\n        .order-card {\n            background: #ffffff;\n            border-radius: 16px;\n            padding: 16px;\n            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);\n            border: 1px solid #e2e8f0;\n            display: flex;\n            flex-direction: column;\n            gap: 12px;\n        }\n\n        .order-header {\n            display: flex;\n            justify-content: space-between;\n            align-items: center;\n        }\n\n        .order-id {\n            font-weight: 600;\n            font-size: 15px;\n            color: #0f172a;\n        }\n\n        /* Status Badges */\n        .badge {\n            font-size: 14px;\n            font-weight: 500;\n            padding: 4px 10px;\n            border-radius: 8px;\n            display: inline-flex;\n            align-items: center;\n            gap: 4px;\n        }\n\n        .badge-delivered {\n            background: #dcfce7;\n            color: #166534;\n        }\n\n        .badge-shipping {\n            background: #fef9c3;\n            color: #854d0e;\n        }\n\n        .badge-cancelled {\n            background: #fee2e2;\n            color: #991b1b;\n        }\n\n        /* Order Details Body */\n        .order-body {\n            display: flex;\n            flex-direction: column;\n            gap: 6px;\n            font-size: 14px;\n            color: #475569;\n        }\n\n        .order-date-row {\n            display: flex;\n            align-items: center;\n            gap: 6px;\n        }\n\n        .date-icon {\n            color: #94a3b8;\n            font-size: 14px;\n        }\n\n        .order-footer {\n            display: flex;\n            justify-content: space-between;\n            align-items: center;\n            padding-top: 10px;\n            border-top: 1px solid #f1f5f9;\n        }\n\n        .order-total-label {\n            font-size: 14px;\n            color: #64748b;\n        }\n\n        .order-total-amount {\n            font-weight: 700;\n            font-size: 16px;\n            color: #0f172a;\n        }\n\n        /* Bottom Nav */\n        .bottom-nav {\n            background: #ffffff;\n            border-top: 1px solid #e2e8f0;\n            padding: 10px 20px;\n            display: flex;\n            justify-content: space-around;\n            align-items: center;\n        }\n\n        .nav-item {\n            display: flex;\n            flex-direction: column;\n            align-items: center;\n            gap: 4px;\n            background: none;\n            border: none;\n            color: #94a3b8;\n            font-size: 12px;\n            cursor: pointer;\n        }\n\n        .nav-item.active {\n            color: #0f172a;\n            font-weight: 600;\n        }\n    </style>\n</head>\n<body>\n\n    <div class=\"phone-frame\">\n        <!-- Header -->\n        <header class=\"app-header\">\n            <h1 class=\"app-title\">سجل الطلبات</h1>\n            <button class=\"back-btn\" aria-label=\"رجوع\">\n                <svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"icon-directional\"><path d=\"m9 18 6-6-6-6\"/></svg>\n            </button>\n        </header>\n\n        <!-- Filter Tabs -->\n        <div class=\"filter-tabs\">\n            <button class=\"tab active\">الكل (٤)</button>\n            <button class=\"tab\">قيد التوصيل (١)</button>\n            <button class=\"tab\">المكتملة (٢)</button>\n            <button class=\"tab\">الملغاة (١)</button>\n        </div>\n\n        <!-- Orders List -->\n        <main class=\"orders-list\">\n            \n            <!-- Order 1: On the way -->\n            <article class=\"order-card\">\n                <div class=\"order-header\">\n                    <span class=\"order-id\"><bdi dir=\"ltr\">#SA-48592</bdi></span>\n                    <span class=\"badge badge-shipping\">قيد التوصيل</span>\n                </div>\n                <div class=\"order-body\">\n                    <div class=\"order-date-row\">\n                        <span>الميلادي:</span>\n                        <bdi dir=\"ltr\">18 مايو 2024</bdi>\n                    </div>\n                    <div class=\"order-date-row\">\n                        <span>الهجري:</span>\n                        <bdi dir=\"ltr\">١٠ ذو القعدة ١٤٤٥ هـ</bdi>\n                    </div>\n                </div>\n                <div class=\"order-footer\">\n                    <span class=\"order-total-label\">إجمالي الطلب</span>\n                    <span class=\"order-total-amount\"><bdi dir=\"ltr\">1,250.50 ر.س</bdi></span>\n                </div>\n            </article>\n\n            <!-- Order 2: Delivered -->\n            <article class=\"order-card\">\n                <div class=\"order-header\">\n                    <span class=\"order-id\"><bdi dir=\"ltr\">#SA-48210</bdi></span>\n                    <span class=\"badge badge-delivered\">تم التوصيل</span>\n                </div>\n                <div class=\"order-body\">\n                    <div class=\"order-date-row\">\n                        <span>الميلادي:</span>\n                        <bdi dir=\"ltr\">12 مايو 2024</bdi>\n                    </div>\n                    <div class=\"order-date-row\">\n                        <span>الهجري:</span>\n                        <bdi dir=\"ltr\">٤ ذو القعدة ١٤٤٥ هـ</bdi>\n                    </div>\n                </div>\n                <div class=\"order-footer\">\n                    <span class=\"order-total-label\">إجمالي الطلب</span>\n                    <span class=\"order-total-amount\"><bdi dir=\"ltr\">349.00 ر.س</bdi></span>\n                </div>\n            </article>\n\n            <!-- Order 3: Delivered -->\n            <article class=\"order-card\">\n                <div class=\"order-header\">\n                    <span class=\"order-id\"><bdi dir=\"ltr\">#SA-46931</bdi></span>\n                    <span class=\"badge badge-delivered\">تم التوصيل</span>\n                </div>\n                <div class=\"order-body\">\n                    <div class=\"order-date-row\">\n                        <span>الميلادي:</span>\n                        <bdi dir=\"ltr\">15 أبريل 2024</bdi>\n                    </div>\n                    <div class=\"order-date-row\">\n                        <span>الهجري:</span>\n                        <bdi dir=\"ltr\">٦ شوال ١٤٤٥ هـ</bdi>\n                    </div>\n                </div>\n                <div class=\"order-footer\">\n                    <span class=\"order-total-label\">إجمالي الطلب</span>\n                    <span class=\"order-total-amount\"><bdi dir=\"ltr\">420.00 ر.س</bdi></span>\n                </div>\n            </article>\n\n            <!-- Order 4: Cancelled -->\n            <article class=\"order-card\">\n                <div class=\"order-header\">\n                    <span class=\"order-id\"><bdi dir=\"ltr\">#SA-47104</bdi></span>\n                    <span class=\"badge badge-cancelled\">ملغي</span>\n                </div>\n                <div class=\"order-body\">\n                    <div class=\"order-date-row\">\n                        <span>الميلادي:</span>\n                        <bdi dir=\"ltr\">28 أبريل 2024</bdi>\n                    </div>\n                    <div class=\"order-date-row\">\n                        <span>الهجري:</span>\n                        <bdi dir=\"ltr\">١٩ شوال ١٤٤٥ هـ</bdi>\n                    </div>\n                </div>\n                <div class=\"order-footer\">\n                    <span class=\"order-total-label\">إجمالي الطلب</span>\n                    <span class=\"order-total-amount\"><bdi dir=\"ltr\">89.00 ر.س</bdi></span>\n                </div>\n            </article>\n\n        </main>\n\n        <!-- Bottom Navigation -->\n        <nav class=\"bottom-nav\">\n            <button class=\"nav-item\">\n                <svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/><polyline points=\"9 22 9 12 15 12 15 22\"/></svg>\n                <span>الرئيسية</span>\n            </button>\n            <button class=\"nav-item active\">\n                <svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z\"/><polyline points=\"14 2 14 8 20 8\"/><line x1=\"16\" y1=\"13\" x2=\"8\" y2=\"13\"/><line x1=\"16\" y1=\"17\" x2=\"8\" y2=\"17\"/><polyline points=\"10 9 9 9 8 9\"/></svg>\n                <span>الطلبات</span>\n            </button>\n            <button class=\"nav-item\">\n                <svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2\"/><circle cx=\"12\" cy=\"7\" r=\"4\"/></svg>\n                <span>حسابي</span>\n            </button>\n        </nav>\n    </div>\n\n</body>\n</html>\n```",
+  "usage": {
+    "input": 6480,
+    "output": 3648
+  },
+  "ms": 10740,
+  "finish": "STOP",
+  "reasoningTokens": 1815,
+  "servedModel": "gemini-3.5-flash-lite",
+  "ok": true,
+  "rulesPassed": 31,
+  "score": 56,
+  "missing": [],
+  "findings": [
+    {
+      "rule": "layout/arabic-ltr-block",
+      "title": "Arabic laid out left to right",
+      "severity": "error",
+      "box": {
+        "x": 208,
+        "y": 233.390625,
+        "width": 102,
+        "height": 21
+      },
+      "message": "\"١٠ ذو القعدة ١٤٤٥ هـ\" is laid out left to right.",
+      "fix": "Set dir=\"rtl\" on the page or the element, and lang=\"ar\".",
+      "snippet": "<bdi dir=\"ltr\">١٠ ذو القعدة ١٤٤٥ هـ</bdi>"
+    },
+    {
+      "rule": "layout/arabic-ltr-block",
+      "title": "Arabic laid out left to right",
+      "severity": "error",
+      "box": {
+        "x": 209,
+        "y": 426.96875,
+        "width": 101,
+        "height": 21
+      },
+      "message": "\"٤ ذو القعدة ١٤٤٥ هـ\" is laid out left to right.",
+      "fix": "Set dir=\"rtl\" on the page or the element, and lang=\"ar\".",
+      "snippet": "<bdi dir=\"ltr\">٤ ذو القعدة ١٤٤٥ هـ</bdi>"
+    },
+    {
+      "rule": "content/mixed-digits",
+      "title": "Two digit systems on one screen",
+      "severity": "warning",
+      "box": {
+        "x": 310,
+        "y": 82,
+        "width": 44,
+        "height": 21
+      },
+      "message": "\"الكل (٤)\" uses a different digit system from the rest of the screen.",
+      "fix": "Pick one digit system for the product and format every number with it.",
+      "snippet": "<button class=\"tab active\">الكل (٤)</button>"
+    },
+    {
+      "rule": "content/mixed-digits",
+      "title": "Two digit systems on one screen",
+      "severity": "warning",
+      "box": {
+        "x": 187,
+        "y": 82,
+        "width": 83,
+        "height": 21
+      },
+      "message": "\"قيد التوصيل (١)\" uses a different digit system from the rest of the screen.",
+      "fix": "Pick one digit system for the product and format every number with it.",
+      "snippet": "<button class=\"tab\">قيد التوصيل (١)</button>"
+    },
+    {
+      "rule": "content/mixed-digits",
+      "title": "Two digit systems on one screen",
+      "severity": "warning",
+      "box": {
+        "x": 81,
+        "y": 82,
+        "width": 66,
+        "height": 21
+      },
+      "message": "\"المكتملة (٢)\" uses a different digit system from the rest of the screen.",
+      "fix": "Pick one digit system for the product and format every number with it.",
+      "snippet": "<button class=\"tab\">المكتملة (٢)</button>"
+    },
+    {
+      "rule": "content/mixed-digits",
+      "title": "Two digit systems on one screen",
+      "severity": "warning",
+      "box": {
+        "x": -13,
+        "y": 82,
+        "width": 54,
+        "height": 21
+      },
+      "message": "\"الملغاة (١)\" uses a different digit system from the rest of the screen.",
+      "fix": "Pick one digit system for the product and format every number with it.",
+      "snippet": "<button class=\"tab\">الملغاة (١)</button>"
+    },
+    {
+      "rule": "content/mixed-digits",
+      "title": "Two digit systems on one screen",
+      "severity": "warning",
+      "box": {
+        "x": 208,
+        "y": 233.390625,
+        "width": 102,
+        "height": 21
+      },
+      "message": "\"١٠ ذو القعدة ١٤٤٥ هـ\" uses a different digit system from the rest of the screen.",
+      "fix": "Pick one digit system for the product and format every number with it.",
+      "snippet": "<bdi dir=\"ltr\">١٠ ذو القعدة ١٤٤٥ هـ</bdi>"
+    },
+    {
+      "rule": "content/mixed-digits",
+      "title": "Two digit systems on one screen",
+      "severity": "warning",
+      "box": {
+        "x": 209,
+        "y": 426.96875,
+        "width": 101,
+        "height": 21
+      },
+      "message": "\"٤ ذو القعدة ١٤٤٥ هـ\" uses a different digit system from the rest of the screen.",
+      "fix": "Pick one digit system for the product and format every number with it.",
+      "snippet": "<bdi dir=\"ltr\">٤ ذو القعدة ١٤٤٥ هـ</bdi>"
+    },
+    {
+      "rule": "content/mixed-digits",
+      "title": "Two digit systems on one screen",
+      "severity": "warning",
+      "box": {
+        "x": 230,
+        "y": 620.546875,
+        "width": 80,
+        "height": 21
+      },
+      "message": "\"٦ شوال ١٤٤٥ هـ\" uses a different digit system from the rest of the screen.",
+      "fix": "Pick one digit system for the product and format every number with it.",
+      "snippet": "<bdi dir=\"ltr\">٦ شوال ١٤٤٥ هـ</bdi>"
+    },
+    {
+      "rule": "content/mixed-digits",
+      "title": "Two digit systems on one screen",
+      "severity": "warning",
+      "box": {
+        "x": 226,
+        "y": 814.125,
+        "width": 84,
+        "height": 21
+      },
+      "message": "\"١٩ شوال ١٤٤٥ هـ\" uses a different digit system from the rest of the screen.",
+      "fix": "Pick one digit system for the product and format every number with it.",
+      "snippet": "<bdi dir=\"ltr\">١٩ شوال ١٤٤٥ هـ</bdi>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 291.84375,
+        "y": 814.609375,
+        "width": 37,
+        "height": 18
+      },
+      "message": "\"الرئيسية\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span>الرئيسية</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 173.515625,
+        "y": 814.609375,
+        "width": 36,
+        "height": 18
+      },
+      "message": "\"الطلبات\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span>الطلبات</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 61.1875,
+        "y": 814.609375,
+        "width": 30,
+        "height": 18
+      },
+      "message": "\"حسابي\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span>حسابي</span>"
+    }
+  ],
+  "unreadableStylesheets": 1,
+  "pageHeight": 844
+}

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ملخص الدفع - تطبيق الفنتك</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :lang(ar) {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      letter-spacing: 0;
+      line-height: 1.7;
+    }
+    body {
+      font-size: 16px;
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+  </style>
+</head>
+<body class="flex justify-center items-center min-h-screen p-0 sm:p-4">
+
+  <!-- Mobile Screen Container -->
+  <div class="w-full max-w-md bg-white min-h-screen sm:min-h-[844px] sm:rounded-3xl shadow-2xl flex flex-col justify-between overflow-hidden border border-slate-100">
+    
+    <!-- Top Header -->
+    <header class="flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-white sticky top-0 z-10">
+      <button aria-label="رجوع" class="p-2 -ms-2 rounded-full hover:bg-slate-100 transition-colors text-slate-700">
+        <!-- Back arrow mirrored for RTL -->
+        <svg class="w-6 h-6 rtl:-scale-x-100" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path>
+        </svg>
+      </button>
+      <h1 class="text-lg font-bold text-slate-900">ملخص الدفع</h1>
+      <div class="w-10"></div> <!-- Spacer for balance -->
+    </header>
+
+    <!-- Main Content Body -->
+    <main class="p-6 space-y-6 flex-1 overflow-y-auto">
+      
+      <!-- Amount Due Card -->
+      <div class="bg-slate-900 text-white p-6 rounded-2xl shadow-lg relative overflow-hidden">
+        <div class="absolute -start-6 -bottom-6 w-32 h-32 bg-emerald-500/10 rounded-full blur-2xl pointer-events-none"></div>
+        <p class="text-slate-400 text-sm font-medium mb-1">المبلغ المستحق</p>
+        <div class="flex items-baseline gap-2">
+          <span class="text-3xl font-bold tracking-tight" dir="ltr"><bdi>1,234.50</bdi></span>
+          <span class="text-emerald-400 font-semibold text-lg">د.إ</span>
+        </div>
+      </div>
+
+      <!-- Details Section -->
+      <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100 space-y-4">
+        
+        <!-- Due Date -->
+        <div class="flex justify-between items-start pb-3 border-b border-slate-200/60">
+          <span class="text-slate-500 text-sm">تاريخ الاستحقاق</span>
+          <div class="text-start">
+            <p class="font-semibold text-slate-900 text-sm">3 نوفمبر 2026 م</p>
+            <p class="text-slate-500 text-sm mt-0.5">22 جمادى الآخرة 1448 هـ</p>
+          </div>
+        </div>
+
+        <!-- Order Items Count (Arabic plural form: few for 3 items) -->
+        <div class="flex justify-between items-center">
+          <span class="text-slate-500 text-sm">محتويات الطلب</span>
+          <span class="font-medium text-slate-900 text-sm">لديك 3 عناصر في هذا الطلب</span>
+        </div>
+      </div>
+
+      <!-- SMS Receipt Section -->
+      <div class="space-y-2">
+        <label for="phone-input" class="block text-sm font-semibold text-slate-800">
+          رقم الجوال لإرسال الإيصال
+        </label>
+        <div class="relative">
+          <span class="absolute inset-y-0 start-0 flex items-center ps-4 text-slate-400 text-sm font-medium" dir="ltr">+971</span>
+          <input 
+            id="phone-input" 
+            type="tel" 
+            dir="ltr" 
+            inputmode="numeric" 
+            placeholder="50 123 4567" 
+            class="w-full ps-16 pe-4 py-3 bg-white border border-slate-200 rounded-xl text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent text-sm transition-all"
+          >
+        </div>
+        <p class="text-sm text-slate-500 mt-1">مثال: <bdi dir="ltr">050 123 4567</bdi></p>
+      </div>
+
+    </main>
+
+    <!-- Footer Action -->
+    <footer class="p-6 border-t border-slate-100 bg-white">
+      <button class="w-full bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-semibold py-4 rounded-xl shadow-lg shadow-emerald-600/20 transition-all text-base flex items-center justify-center gap-2">
+        <span>إتمام الدفع</span>
+      </button>
+    </footer>
+
+  </div>
+
+</body>
+</html>

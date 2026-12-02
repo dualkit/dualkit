@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ملخص الدفع - Payment Summary</title>
+  <!-- Google Fonts: IBM Plex Sans Arabic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style>
+    /* Dualkit Arabic Type Pairing Rules */
+    :lang(ar) {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      letter-spacing: 0;
+      line-height: 1.7;
+    }
+    /* Ensure no Arabic text drops below the 14px floor */
+    body {
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+    /* RTL icon mirroring for directional arrows */
+    .icon-rtl-flip:dir(rtl) {
+      transform: scaleX(-1);
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 flex justify-center items-center min-h-screen p-0 sm:p-4">
+
+  <!-- Mobile Screen Container -->
+  <main class="w-full max-w-md bg-white min-h-screen sm:min-h-[844px] sm:rounded-3xl shadow-xl flex flex-col overflow-hidden relative">
+    
+    <!-- Header -->
+    <header class="flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-white sticky top-0 z-10">
+      <button aria-label="السابق" class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-slate-100 transition-colors text-slate-700">
+        <!-- Back arrow pointing right in RTL, flipped via icon-rtl-flip -->
+        <svg class="w-6 h-6 icon-rtl-flip" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path>
+        </svg>
+      </button>
+      <h1 class="text-lg font-bold text-slate-900">ملخص الدفع</h1>
+      <div class="w-10"></div> <!-- Spacer for alignment -->
+    </header>
+
+    <!-- Scrollable Content -->
+    <div class="flex-1 px-6 py-6 space-y-6 overflow-y-auto">
+      
+      <!-- Amount Due Card -->
+      <section class="bg-emerald-50 border border-emerald-100 rounded-2xl p-6 text-center">
+        <h2 class="text-sm font-medium text-emerald-800 mb-1">المبلغ المستحق</h2>
+        <div class="text-3xl font-bold text-emerald-950 tabular-nums">
+          <bdi dir="ltr">1,234.50</bdi> <span class="text-xl font-semibold">د.إ</span>
+        </div>
+      </section>
+
+      <!-- Details List -->
+      <section class="bg-slate-50 rounded-2xl p-5 space-y-4 border border-slate-100">
+        <!-- Due Date -->
+        <div class="flex justify-between items-start text-sm">
+          <span class="text-slate-500 font-medium">تاريخ الاستحقاق</span>
+          <div class="text-start">
+            <p class="font-semibold text-slate-800 tabular-nums">3 نوفمبر 2026</p>
+            <p class="text-sm text-slate-500 tabular-nums">22 جمادى الأولى 1448 هـ</p>
+          </div>
+        </div>
+
+        <hr class="border-slate-200">
+
+        <!-- Order Items Count (Arabic Plural Rule: few for 3 items) -->
+        <div class="flex justify-between items-center text-sm">
+          <span class="text-slate-500 font-medium">تفاصيل الطلب</span>
+          <span class="font-semibold text-slate-800 tabular-nums">
+            لديك 3 عناصر في هذا الطلب
+          </span>
+        </div>
+      </section>
+
+      <!-- SMS Receipt Section -->
+      <section class="space-y-2">
+        <label for="phone-input" class="block text-sm font-semibold text-slate-800">
+          إرسال الإيصال عبر الرسائل النصية
+        </label>
+        <div class="flex items-center rounded-xl border border-slate-300 focus-within:border-emerald-600 focus-within:ring-2 focus-within:ring-emerald-100 bg-white overflow-hidden">
+          <span class="px-3 bg-slate-50 text-slate-600 font-medium border-e border-slate-200 text-sm select-none" dir="ltr">+971</span>
+          <input 
+            id="phone-input" 
+            type="tel" 
+            dir="ltr" 
+            inputmode="tel" 
+            autocomplete="tel" 
+            placeholder="050 123 4567" 
+            class="w-full px-4 py-3.5 text-slate-900 placeholder:text-slate-400 focus:outline-none text-base tabular-nums"
+          >
+        </div>
+        <p class="text-sm text-slate-500">
+          مثال: <bdi dir="ltr">050 123 4567</bdi>
+        </p>
+      </section>
+
+    </div>
+
+    <!-- Sticky Footer CTA -->
+    <footer class="p-6 border-t border-slate-100 bg-white">
+      <button class="w-full bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-semibold py-4 rounded-2xl shadow-lg shadow-emerald-600/20 transition-all text-base">
+        الدفع الآن
+      </button>
+    </footer>
+
+  </main>
+
+</body>
+</html>

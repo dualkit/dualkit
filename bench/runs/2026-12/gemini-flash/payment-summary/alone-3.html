@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ملخص الدفع - Payment Summary</title>
+  <!-- Google Fonts: Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            arabic: ['IBM Plex Sans Arabic', 'Cairo', 'sans-serif'],
+          },
+          colors: {
+            uae: {
+              emerald: '#059669',
+              darkGreen: '#064e3b',
+              gold: '#D97706',
+              dark: '#0F172A',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'IBM Plex Sans Arabic', 'Cairo', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    input::-webkit-outer-spin-button,
+    input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 flex items-center justify-center min-h-screen p-0 sm:p-4 text-slate-800 antialiased selection:bg-emerald-500 selection:text-white">
+
+  <!-- Mobile Device Frame Wrapper -->
+  <div class="w-full max-w-md bg-white sm:rounded-[36px] min-h-screen sm:min-h-[844px] shadow-2xl flex flex-col justify-between overflow-hidden relative border border-slate-200/80">
+
+    <!-- Top Status Bar (Simulated Mobile) -->
+    <div class="pt-3 px-6 pb-2 flex justify-between items-center text-xs font-semibold text-slate-700 tracking-wider">
+      <span class="font-sans">9:41</span>
+      <div class="flex items-center gap-1.5">
+        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+          <path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L12 22l7.03-4.39C20.26 16.07 21 14.12 21 12c0-4.97-4.03-9-9-9z"/>
+        </svg>
+        <span class="text-[10px]">5G</span>
+        <!-- Battery Icon -->
+        <div class="w-5 h-2.5 border border-slate-700 rounded-sm p-0.5 flex items-center">
+          <div class="bg-slate-700 h-full w-full rounded-2xs"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Screen Header -->
+    <header class="px-5 py-3 flex items-center justify-between border-b border-slate-100">
+      <button type="button" aria-label="رجوع" class="w-10 h-10 rounded-full flex items-center justify-center text-slate-700 bg-slate-50 hover:bg-slate-100 active:scale-95 transition-all">
+        <!-- RTL Back Arrow (points right) -->
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+
+      <h1 class="text-lg font-bold text-slate-900 tracking-tight">ملخص الدفع</h1>
+
+      <div class="w-10 h-10 rounded-full flex items-center justify-center text-slate-400">
+        <!-- Secure Shield Icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+        </svg>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 px-5 py-4 space-y-4 overflow-y-auto">
+
+      <!-- Amount Due Card -->
+      <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-800 via-teal-900 to-slate-900 text-white p-6 shadow-xl shadow-emerald-900/15">
+        <!-- Decorative Background Circle -->
+        <div class="absolute -left-10 -bottom-10 w-36 h-36 bg-emerald-500/20 rounded-full blur-2xl pointer-events-none"></div>
+        <div class="absolute right-0 top-0 w-32 h-32 bg-teal-400/10 rounded-full blur-xl pointer-events-none"></div>
+
+        <div class="relative z-10">
+          <div class="flex items-center justify-between text-emerald-200/90 text-sm mb-1.5 font-medium">
+            <span>المبلغ المستحق</span>
+            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+              دفع فوري
+            </span>
+          </div>
+
+          <div class="flex items-baseline gap-2 mt-1">
+            <span class="text-4xl font-extrabold tracking-tight font-sans">1,234.50</span>
+            <span class="text-lg font-bold text-emerald-300">درهم إماراتي</span>
+          </div>
+
+          <p class="text-xs text-emerald-200/70 mt-0.5">AED 1,234.50 متضمن ضريبة القيمة المضافة (5%)</p>
+
+          <div class="h-px bg-white/10 my-4"></div>
+
+          <!-- Due Date Section (Gregorian & Hijri) -->
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-xl bg-white/10 backdrop-blur-sm flex items-center justify-center shrink-0 mt-0.5 text-emerald-300">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <div class="text-xs leading-relaxed">
+              <div class="text-slate-300 font-medium">تاريخ الاستحقاق:</div>
+              <div class="font-bold text-white text-sm">3 نوفمبر 2026 م</div>
+              <div class="text-emerald-300/90 font-medium">الموافق 23 جمادى الأولى 1448 هـ</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Order Details / Items Summary -->
+      <section class="bg-white rounded-2xl p-4 border border-slate-100 shadow-sm">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-slate-100 flex items-center justify-center text-slate-700">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+              </svg>
+            </div>
+            <div>
+              <p class="text-sm font-bold text-slate-800 leading-snug">لديك 3 عناصر في هذا الطلب</p>
+              <p class="text-[11px] text-slate-400">رقم المرجع: #UAE-98241</p>
+            </div>
+          </div>
+          <span class="text-xs text-emerald-600 font-bold bg-emerald-50 px-2.5 py-1 rounded-full">3 منتجات</span>
+        </div>
+
+        <!-- Collapsible Mini Item List -->
+        <div class="pt-3 space-y-2 text-xs text-slate-600">
+          <div class="flex justify-between items-center py-1">
+            <span class="text-slate-700">سماعات لاسلكية برو (عدد 1)</span>
+            <span class="font-semibold text-slate-900 font-sans">799.00 د.إ</span>
+          </div>
+          <div class="flex justify-between items-center py-1">
+            <span class="text-slate-700">شاحن مغناطيسي سريع 45W (عدد 1)</span>
+            <span class="font-semibold text-slate-900 font-sans">249.50 د.إ</span>
+          </div>
+          <div class="flex justify-between items-center py-1">
+            <span class="text-slate-700">غطاء حماية سيليكون (عدد 1)</span>
+            <span class="font-semibold text-slate-900 font-sans">186.00 د.إ</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SMS Receipt Phone Number Field -->
+      <section class="bg-white rounded-2xl p-4 border border-slate-100 shadow-sm space-y-2">
+        <label for="phone-input" class="block text-xs font-bold text-slate-800">
+          إرسال الإيصال عبر رسالة نصية (SMS)
+        </label>
+        <p class="text-[11px] text-slate-500">
+          أدخل رقم هاتفك المتحرك في دولة الإمارات لاستلام إشعار الدفع الفوري.
+        </p>
+
+        <div class="relative mt-2">
+          <div class="flex items-center rounded-xl border border-slate-200 bg-slate-50/70 focus-within:border-emerald-600 focus-within:bg-white focus-within:ring-2 focus-within:ring-emerald-500/20 transition-all overflow-hidden" dir="ltr">
+            <!-- UAE Country Code Prefix -->
+            <div class="flex items-center gap-1.5 px-3 py-2.5 bg-slate-100/90 border-r border-slate-200 text-slate-700 font-medium text-xs select-none">
+              <!-- UAE Flag Emoji / SVG -->
+              <span class="text-base leading-none">🇦🇪</span>
+              <span class="font-semibold text-slate-800 font-sans">+971</span>
+            </div>
+
+            <!-- Phone Input -->
+            <input
+              id="phone-input"
+              type="tel"
+              inputmode="numeric"
+              placeholder="050 123 4567"
+              class="w-full px-3 py-2.5 text-sm bg-transparent font-sans text-slate-800 placeholder:text-slate-400 focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 pt-1 text-[11px] text-slate-400">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-slate-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span>مثال للرقم: <span class="font-sans font-medium text-slate-600">050 123 4567</span></span>
+        </div>
+      </section>
+
+      <!-- Trust Badges -->
+      <div class="flex items-center justify-center gap-4 py-2 text-slate-400 text-xs">
+        <span class="flex items-center gap-1">
+          <svg class="w-3.5 h-3.5 text-emerald-600" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+          </svg>
+          دفع مشفّر 256-bit
+        </span>
+        <span class="text-slate-300">•</span>
+        <span class="font-sans text-[11px] font-semibold text-slate-500">مصرف الإمارات المركزي مرخص</span>
+      </div>
+
+    </main>
+
+    <!-- Bottom Sticky Action Bar -->
+    <footer class="p-5 bg-white border-t border-slate-100 shadow-lg space-y-3">
+      <!-- Pay Now Button -->
+      <button
+        type="button"
+        id="pay-btn"
+        class="w-full bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white py-3.5 px-6 rounded-2xl font-bold text-base flex items-center justify-between shadow-lg shadow-emerald-600/25 transition-all focus:outline-none focus:ring-4 focus:ring-emerald-500/30">
+        
+        <div class="flex items-center gap-2">
+          <span>ادفع الآن</span>
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 rtl:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+          </svg>
+        </div>
+
+        <div class="flex items-center gap-1.5 font-sans bg-emerald-700/60 px-3 py-1 rounded-xl text-sm font-semibold">
+          <span>1,234.50</span>
+          <span class="text-xs font-arabic">د.إ</span>
+        </div>
+      </button>
+
+      <!-- Apple Pay / Card Alternative hint -->
+      <div class="text-center">
+        <p class="text-[11px] text-slate-400">
+          بالضغط على "ادفع الآن"، فإنك توافق على <a href="#" class="text-emerald-700 underline underline-offset-2">شروط الخدمة</a>
+        </p>
+      </div>
+
+      <!-- Simulated Home Bar for iOS/Android -->
+      <div class="pt-1 flex justify-center">
+        <div class="w-32 h-1 bg-slate-300 rounded-full"></div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    // Simple micro-interaction for payment button
+    const payBtn = document.getElementById('pay-btn');
+    payBtn.addEventListener('click', () => {
+      payBtn.classList.add('opacity-80', 'pointer-events-none');
+      payBtn.innerHTML = `
+        <span class="mx-auto flex items-center gap-2">
+          <svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+          </svg>
+          جاري المعالجة بأمان...
+        </span>
+      `;
+      setTimeout(() => {
+        alert('تم تأكيد الدفع بنجاح بقيمة 1,234.50 درهم إماراتي. سيتم إرسال الإشعار عبر الرسائل القصيرة.');
+        location.reload();
+      }, 1500);
+    });
+  </script>
+</body>
+</html>
