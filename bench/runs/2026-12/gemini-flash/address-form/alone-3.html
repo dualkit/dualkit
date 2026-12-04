@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>عنوان التوصيل - بقالة دبي السريعة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #059669;
+            --primary-dark: #047857;
+            --primary-light: #ecfdf5;
+            --accent: #f59e0b;
+            --bg-body: #f3f4f6;
+            --bg-card: #ffffff;
+            --text-main: #111827;
+            --text-muted: #6b7280;
+            --border-color: #e5e7eb;
+            --focus-ring: rgba(5, 150, 105, 0.2);
+            --danger: #ef4444;
+            --radius-md: 14px;
+            --radius-sm: 10px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Cairo', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        /* Mobile App Frame */
+        .app-container {
+            width: 100%;
+            max-width: 440px;
+            background-color: var(--bg-card);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            box-shadow: 0 0 30px rgba(0,0,0,0.06);
+        }
+
+        /* Top App Bar */
+        .app-header {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            background: #ffffff;
+            border-bottom: 1px solid var(--border-color);
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .header-title-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .back-btn {
+            background: #f9fafb;
+            border: 1px solid var(--border-color);
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--text-main);
+            transition: all 0.2s;
+        }
+
+        .back-btn:active {
+            transform: scale(0.95);
+            background: #f3f4f6;
+        }
+
+        .header-text h1 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .header-text p {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .badge-grocery {
+            background-color: var(--primary-light);
+            color: var(--primary);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* Form Area */
+        .content-scroll {
+            flex: 1;
+            padding: 16px 16px 120px;
+            overflow-y: auto;
+        }
+
+        /* Dubai Banner */
+        .dubai-banner {
+            background: linear-gradient(135deg, #064e3b 0%, #059669 100%);
+            color: white;
+            padding: 14px 16px;
+            border-radius: var(--radius-md);
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.15);
+        }
+
+        .dubai-banner-icon {
+            background: rgba(255, 255, 255, 0.2);
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .dubai-banner h3 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .dubai-banner p {
+            font-size: 0.75rem;
+            opacity: 0.9;
+            line-height: 1.3;
+        }
+
+        /* Property Type Switcher (Building / Villa) */
+        .type-selector {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: #f3f4f6;
+            padding: 4px;
+            border-radius: var(--radius-md);
+            margin-bottom: 16px;
+            gap: 4px;
+        }
+
+        .type-btn {
+            border: none;
+            background: transparent;
+            padding: 10px 14px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .type-btn.active {
+            background: #ffffff;
+            color: var(--primary);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+            font-weight: 700;
+        }
+
+        /* Inputs and Labels */
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-label {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #374151;
+        }
+
+        .label-hint {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .form-input, .form-select {
+            width: 100%;
+            background-color: #fafafa;
+            border: 1.5px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 12px 42px 12px 14px;
+            font-family: inherit;
+            font-size: 0.92rem;
+            color: var(--text-main);
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .form-input:focus, .form-select:focus {
+            background-color: #ffffff;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px var(--focus-ring);
+        }
+
+        .form-select {
+            appearance: none;
+            -webkit-appearance: none;
+            cursor: pointer;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: left 14px center;
+            background-size: 16px;
+            padding-left: 36px;
+        }
+
+        .input-icon {
+            position: absolute;
+            right: 14px;
+            color: #9ca3af;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+        }
+
+        .form-input:focus + .input-icon,
+        .form-select:focus + .input-icon {
+            color: var(--primary);
+        }
+
+        /* Phone Input Field */
+        .phone-container {
+            display: flex;
+            direction: ltr; /* Keeps international code standard */
+            align-items: center;
+            border: 1.5px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            background: #fafafa;
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+
+        .phone-container:focus-within {
+            background-color: #ffffff;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px var(--focus-ring);
+        }
+
+        .phone-prefix {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 12px 12px;
+            background-color: #f3f4f6;
+            border-right: 1.5px solid var(--border-color);
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: #374151;
+            user-select: none;
+        }
+
+        .uae-flag {
+            width: 20px;
+            height: 14px;
+            border-radius: 2px;
+            object-fit: cover;
+            box-shadow: 0 0 1px rgba(0,0,0,0.4);
+        }
+
+        .phone-input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            padding: 12px 14px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-main);
+            outline: none;
+            text-align: left;
+            direction: ltr;
+        }
+
+        /* Makani Highlight Box */
+        .makani-box {
+            background: #fffbeb;
+            border: 1px dashed #f59e0b;
+            border-radius: var(--radius-sm);
+            padding: 10px 12px;
+            margin-top: 6px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .makani-badge {
+            background: #f59e0b;
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 800;
+            padding: 2px 6px;
+            border-radius: 4px;
+            letter-spacing: 0.5px;
+        }
+
+        .makani-help {
+            font-size: 0.75rem;
+            color: #92400e;
+            line-height: 1.3;
+        }
+
+        /* Address Tag (Home, Work, Other) */
+        .tags-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .tag-pill {
+            flex: 1;
+            padding: 8px 10px;
+            border-radius: 20px;
+            border: 1.5px solid var(--border-color);
+            background: white;
+            color: var(--text-muted);
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .tag-pill.active {
+            border-color: var(--primary);
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        /* Fixed Bottom Action */
+        .footer-cta {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 440px;
+            background: #ffffff;
+            border-top: 1px solid var(--border-color);
+            padding: 14px 16px env(safe-area-inset-bottom, 14px);
+            box-shadow: 0 -4px 14px rgba(0,0,0,0.05);
+            z-index: 40;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            padding: 15px;
+            font-family: inherit;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 4px 14px rgba(5, 150, 105, 0.3);
+            transition: all 0.2s;
+        }
+
+        .btn-submit:active {
+            transform: scale(0.98);
+            background-color: var(--primary-dark);
+        }
+
+        /* Success Toast */
+        .toast {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            background: #10b981;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 100;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            opacity: 0;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+        <div class="header-title-box">
+            <button type="button" class="back-btn" aria-label="الرجوع">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+            </button>
+            <div class="header-text">
+                <h1>عنوان التوصيل</h1>
+                <p>توصيل بقالة سريع وطازج</p>
+            </div>
+        </div>
+        <div class="badge-grocery">
+            <span>دبي</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="12" cy="12" r="10"></circle>
+            </svg>
+        </div>
+    </header>
+
+    <!-- Scrollable Form -->
+    <main class="content-scroll">
+        <!-- Top Info Banner -->
+        <div class="dubai-banner">
+            <div class="dubai-banner-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                    <path d="M2 17l10 5 10-5"></path>
+                    <path d="M2 12l10 5 10-5"></path>
+                </svg>
+            </div>
+            <div>
+                <h3>توصيل فائق السرعة في دبي</h3>
+                <p>أدخل عنوانك بدقة لتستلم خضرواتك ومقاضيك في أقل من 30 دقيقة</p>
+            </div>
+        </div>
+
+        <form id="addressForm" onsubmit="handleFormSubmit(event)">
+            <!-- Emirate Picker (Default: Dubai) -->
+            <div class="form-group">
+                <label class="form-label" for="emirate">
+                    <span>الإمارة <span style="color:var(--danger)">*</span></span>
+                </label>
+                <div class="input-wrapper">
+                    <select id="emirate" name="emirate" class="form-select" required>
+                        <option value="Dubai" selected>دبي (Dubai)</option>
+                        <option value="AbuDhabi">أبوظبي (Abu Dhabi)</option>
+                        <option value="Sharjah">الشارقة (Sharjah)</option>
+                        <option value="Ajman">عجمان (Ajman)</option>
+                        <option value="UmmAlQuwain">أم القيوين (Umm Al Quwain)</option>
+                        <option value="RasAlKhaimah">رأس الخيمة (Ras Al Khaimah)</option>
+                        <option value="Fujairah">الفجيرة (Fujairah)</option>
+                    </select>
+                    <span class="input-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                    </span>
+                </div>
+            </div>
+
+            <!-- Property Type Toggle: Building or Villa -->
+            <div class="type-selector">
+                <button type="button" class="type-btn active" id="btnApartment" onclick="setPropertyType('apartment')">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
+                        <line x1="9" y1="22" x2="9" y2="22.01"></line>
+                        <line x1="15" y1="22" x2="15" y2="22.01"></line>
+                        <line x1="9" y1="6" x2="9" y2="6.01"></line>
+                        <line x1="15" y1="6" x2="15" y2="6.01"></line>
+                        <line x1="9" y1="10" x2="9" y2="10.01"></line>
+                        <line x1="15" y1="10" x2="15" y2="10.01"></line>
+                        <line x1="9" y1="14" x2="9" y2="14.01"></line>
+                        <line x1="15" y1="14" x2="15" y2="14.01"></line>
+                    </svg>
+                    شقة / مبنى
+                </button>
+                <button type="button" class="type-btn" id="btnVilla" onclick="setPropertyType('villa')">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                    </svg>
+                    فيلا
+                </button>
+            </div>
+
+            <!-- Building / Villa Field -->
+            <div class="form-group">
+                <label class="form-label" for="buildingVilla" id="buildingLabel">
+                    <span>اسم المبنى ورقم الشقة <span style="color:var(--danger)">*</span></span>
+                </label>
+                <div class="input-wrapper">
+                    <input type="text" id="buildingVilla" name="buildingVilla" class="form-input" placeholder="مثال: برج الأميرة، شقة 1402" required>
+                    <span class="input-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 21h18"></path>
+                            <path d="M19 21v-4"></path>
+                            <path d="M19 13v-2"></path>
+                            <path d="M19 7V4a1 1 0 0 0-1-1H6a1 1 0 0 0-1 1v17"></path>
+                        </svg>
+                    </span>
+                </div>
+            </div>
+
+            <!-- Area Field -->
+            <div class="form-group">
+                <label class="form-label" for="area">
+                    <span>المنطقة / الحي <span style="color:var(--danger)">*</span></span>
+                    <span class="label-hint">دبي مارينا، البرشاء، ديرة...</span>
+                </label>
+                <div class="input-wrapper">
+                    <input type="text" id="area" name="area" class="form-input" placeholder="مثال: الخليج التجاري (Business Bay)" required>
+                    <span class="input-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+                        </svg>
+                    </span>
+                </div>
+            </div>
+
+            <!-- Street Field -->
+            <div class="form-group">
+                <label class="form-label" for="street">
+                    <span>اسم أو رقم الشارع <span style="color:var(--danger)">*</span></span>
+                </label>
+                <div class="input-wrapper">
+                    <input type="text" id="street" name="street" class="form-input" placeholder="مثال: شارع مراسي درايف أو شارع 24" required>
+                    <span class="input-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="4" y1="9" x2="20" y2="9"></line>
+                            <line x1="4" y1="15" x2="20" y2="15"></line>
+                            <line x1="10" y1="3" x2="8" y2="21"></line>
+                            <line x1="16" y1="3" x2="14" y2="21"></line>
+                        </svg>
+                    </span>
+                </div>
+            </div>
+
+            <!-- Makani Number Field -->
+            <div class="form-group">
+                <label class="form-label" for="makani">
+                    <span>رقم مكاني (Makani Number)</span>
+                    <span class="label-hint">10 أرقام</span>
+                </label>
+                <div class="input-wrapper">
+                    <input type="text" id="makani" name="makani" class="form-input" placeholder="مثال: 30032 95320" maxlength="11" oninput="formatMakani(this)">
+                    <span class="input-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="3" y1="9" x2="21" y2="9"></line>
+                            <line x1="9" y1="21" x2="9" y2="9"></line>
+                        </svg>
+                    </span>
+                </div>
+                <div class="makani-box">
+                    <span class="makani-badge">مكاني</span>
+                    <span class="makani-help">نظام العنونة الذكي المعتمد في بلدية دبي. تجده عادةً على لوحة معدنية عند مدخل المبنى.</span>
+                </div>
+            </div>
+
+            <!-- Phone Number Field -->
+            <div class="form-group">
+                <label class="form-label" for="phone">
+                    <span>رقم الهاتف للتواصل <span style="color:var(--danger)">*</span></span>
+                    <span class="label-hint">سيتصل بك مندوب البقالة</span>
+                </label>
+                <div class="phone-container">
+                    <div class="phone-prefix">
+                        <svg class="uae-flag" viewBox="0 0 640 480">
+                            <!-- UAE Flag Vector -->
+                            <rect width="640" height="160" fill="#00732f"/>
+                            <rect y="160" width="640" height="160" fill="#ffffff"/>
+                            <rect y="320" width="640" height="160" fill="#000000"/>
+                            <rect width="190" height="480" fill="#ff0000"/>
+                        </svg>
+                        <span>+971</span>
+                    </div>
+                    <input 
+                        type="tel" 
+                        id="phone" 
+                        name="phone" 
+                        class="phone-input" 
+                        placeholder="050 123 4567" 
+                        pattern="^(0?5[024568])?[0-9\s]{7,10}$"
+                        title="يرجى كتابة رقم هاتف متحرك صحيح داخل الإمارات" 
+                        required
+                    >
+                </div>
+            </div>
+
+            <!-- Label Tags -->
+            <div class="form-group">
+                <label class="form-label">
+                    <span>تسمية العنوان</span>
+                </label>
+                <div class="tags-row">
+                    <button type="button" class="tag-pill active" onclick="selectTag(this)">
+                        <span>🏠</span> المنزل
+                    </button>
+                    <button type="button" class="tag-pill" onclick="selectTag(this)">
+                        <span>💼</span> العمل
+                    </button>
+                    <button type="button" class="tag-pill" onclick="selectTag(this)">
+                        <span>📍</span> آخر
+                    </button>
+                </div>
+            </div>
+        </form>
+    </main>
+
+    <!-- Fixed Bottom Bar -->
+    <div class="footer-cta">
+        <button type="submit" form="addressForm" class="btn-submit">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>حفظ العنوان</span>
+        </button>
+    </div>
+</div>
+
+<!-- Success Toast Notification -->
+<div class="toast" id="toast">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+    </svg>
+    <span>تم حفظ عنوان التوصيل بنجاح!</span>
+</div>
+
+<script>
+    // Toggle Villa vs Building/Apartment
+    function setPropertyType(type) {
+        const btnApartment = document.getElementById('btnApartment');
+        const btnVilla = document.getElementById('btnVilla');
+        const inputField = document.getElementById('buildingVilla');
+        const label = document.getElementById('buildingLabel');
+
+        if (type === 'villa') {
+            btnVilla.classList.add('active');
+            btnApartment.classList.remove('active');
+            label.innerHTML = '<span>رقم الفيلا والشارع الداخلي <span style="color:var(--danger)">*</span></span>';
+            inputField.placeholder = 'مثال: فيلا رقم 42، مجمع المرابع العربية';
+        } else {
+            btnApartment.classList.add('active');
+            btnVilla.classList.remove('active');
+            label.innerHTML = '<span>اسم المبنى ورقم الشقة <span style="color:var(--danger)">*</span></span>';
+            inputField.placeholder = 'مثال: برج الأميرة، شقة 1402';
+        }
+    }
+
+    // Format Makani Number (Dubai's 10-digit format: 12345 67890)
+    function formatMakani(input) {
+        let value = input.value.replace(/\D/g, '');
+        if (value.length > 5) {
+            value = value.substring(0, 5) + ' ' + value.substring(5, 10);
+        }
+        input.value = value;
+    }
+
+    // Select tag pill
+    function selectTag(el) {
+        document.querySelectorAll('.tag-pill').forEach(btn => btn.classList.remove('active'));
+        el.classList.add('active');
+    }
+
+    // Handle Form Submit
+    function handleFormSubmit(e) {
+        e.preventDefault();
+
+        // Show toast animation
+        const toast = document.getElementById('toast');
+        toast.classList.add('show');
+
+        // Optional haptic vibration for real devices
+        if ('vibrate' in navigator) {
+            navigator.vibrate([40, 60, 40]);
+        }
+
+        setTimeout(() => {
+            toast.classList.remove('show');
+        }, 3200);
+    }
+</script>
+
+</body>
+</html>

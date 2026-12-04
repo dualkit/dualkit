@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>رمز التحقق لمرة واحدة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #006C35;          /* Saudi National / Bank Emerald */
+      --primary-dark: #004d26;
+      --primary-light: #e8f5ed;
+      --accent-gold: #c29b38;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --bg-screen: #f8fafc;
+      --card-bg: #ffffff;
+      --error: #ef4444;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: #0f172a;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    /* Mobile Frame Mockup */
+    .phone-container {
+      width: 100%;
+      max-width: 390px;
+      height: 780px;
+      background: var(--card-bg);
+      border-radius: 44px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4), inset 0 0 0 2px rgba(255, 255, 255, 0.1);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 8px solid #1e293b;
+    }
+
+    /* Status Bar */
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 24px 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+      z-index: 10;
+    }
+
+    .status-bar .icons {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    /* App Header / Navigation */
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 20px;
+      position: relative;
+    }
+
+    .back-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-main);
+      transition: all 0.2s ease;
+    }
+
+    .back-btn:hover {
+      background: #f1f5f9;
+    }
+
+    .bank-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--primary);
+    }
+
+    .bank-emblem {
+      width: 28px;
+      height: 28px;
+      background: linear-gradient(135deg, var(--primary) 0%, #009647 100%);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    /* Main Content */
+    .content {
+      flex: 1;
+      padding: 24px 24px 32px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .badge-icon {
+      width: 64px;
+      height: 64px;
+      background: var(--primary-light);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 12px 0 20px;
+      color: var(--primary);
+    }
+
+    .title {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 8px;
+      letter-spacing: -0.3px;
+    }
+
+    .description {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+
+    .phone-number {
+      direction: ltr;
+      display: inline-block;
+      font-weight: 600;
+      color: var(--text-main);
+      background: #f1f5f9;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-top: 4px;
+    }
+
+    /* OTP Inputs Group */
+    .otp-container {
+      display: flex;
+      gap: 8px;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      direction: ltr; /* inputs ordered 1-6 standard */
+    }
+
+    .otp-input {
+      width: 46px;
+      height: 56px;
+      font-size: 24px;
+      font-weight: 700;
+      text-align: center;
+      border: 1.5px solid var(--border-color);
+      border-radius: 12px;
+      background-color: #fafbfc;
+      color: var(--text-main);
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      outline: none;
+    }
+
+    .otp-input:focus {
+      border-color: var(--primary);
+      background-color: #ffffff;
+      box-shadow: 0 0 0 4px rgba(0, 108, 53, 0.12);
+      transform: translateY(-2px);
+    }
+
+    .otp-input.filled {
+      border-color: #94a3b8;
+      background-color: #ffffff;
+    }
+
+    /* Resend Timer */
+    .timer-section {
+      text-align: center;
+      margin-bottom: auto;
+      font-size: 14px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .timer-clock {
+      font-weight: 600;
+      color: var(--primary);
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .resend-btn {
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      display: none;
+      text-decoration: underline;
+    }
+
+    .resend-btn:disabled {
+      color: var(--text-muted);
+      cursor: not-allowed;
+      text-decoration: none;
+    }
+
+    /* Actions Footer */
+    .footer-actions {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn-verify {
+      width: 100%;
+      height: 54px;
+      background-color: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 10px 20px rgba(0, 108, 53, 0.25);
+      transition: all 0.2s ease;
+    }
+
+    .btn-verify:hover {
+      background-color: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-verify:active {
+      transform: translateY(1px);
+    }
+
+    .btn-verify:disabled {
+      background-color: #cbd5e1;
+      color: #94a3b8;
+      box-shadow: none;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .security-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    /* Home Indicator */
+    .home-indicator {
+      width: 134px;
+      height: 5px;
+      background-color: #cbd5e1;
+      border-radius: 10px;
+      margin: 16px auto 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="phone-container">
+    <!-- Status Bar Mockup -->
+    <div class="status-bar">
+      <span>09:41</span>
+      <div class="icons">
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor">
+          <path d="M1 9h2V3H1v6zm4 2h2V1H5v10zm4-4h2V5H9v4zm4-6v8h2V1h-2z"/>
+        </svg>
+        <svg width="15" height="12" viewBox="0 0 16 12" fill="currentColor">
+          <path d="M8 2.5C5.2 2.5 2.7 3.6.9 5.4L0 4.5C2.1 2.4 5 1 8 1s5.9 1.4 8 3.5l-.9.9C13.3 3.6 10.8 2.5 8 2.5zm0 3.5c-1.8 0-3.4.7-4.6 1.9l-.9-.9C4 5.6 5.9 4.8 8 4.8s4 .8 5.5 2.2l-.9.9C11.4 6.7 9.8 6 8 6zm0 3.5c-.8 0-1.6.3-2.1.9L8 12.5l2.1-2.1c-.5-.6-1.3-.9-2.1-.9z"/>
+        </svg>
+        <svg width="22" height="11" viewBox="0 0 24 12" fill="currentColor">
+          <rect x="1" y="1" width="19" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/>
+          <rect x="3" y="3" width="14" height="6" rx="1.5"/>
+          <path d="M21 4.5v3a1.5 1.5 0 0 0 1.5-1.5 1.5 1.5 0 0 0-1.5-1.5z"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- App Header -->
+    <header class="app-header">
+      <button class="back-btn" aria-label="رجوع">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18l6-6-6-6"/>
+        </svg>
+      </button>
+
+      <div class="bank-logo">
+        <div class="bank-emblem">🇸🇦</div>
+        <span>المصرف الرقمي</span>
+      </div>
+
+      <div style="width: 40px;"></div> <!-- placeholder to balance flex -->
+    </header>
+
+    <!-- Main Form Content -->
+    <main class="content">
+      <div class="badge-icon">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+      </div>
+
+      <h1 class="title">أدخل رمز التحقق</h1>
+      <p class="description">
+        تم إرسال رمز مكون من 6 أرقام إلى 
+        <br>
+        <span class="phone-number">+966 55 123 4567</span>
+      </p>
+
+      <!-- 6-digit Code Inputs -->
+      <div class="otp-container" id="otp-group">
+        <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-input" data-index="0" autofocus />
+        <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-input" data-index="1" />
+        <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-input" data-index="2" />
+        <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-input" data-index="3" />
+        <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-input" data-index="4" />
+        <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-input" data-index="5" />
+      </div>
+
+      <!-- Countdown / Resend -->
+      <div class="timer-section">
+        <span id="countdown-text">
+          إعادة الإرسال خلال 
+          <span class="timer-clock" id="timer">0:45</span>
+        </span>
+        <button type="button" id="resend-btn" class="resend-btn" onclick="restartTimer()">إعادة إرسال الرمز الآن</button>
+      </div>
+
+      <!-- Action Button -->
+      <div class="footer-actions">
+        <button type="button" class="btn-verify" id="verify-btn" disabled>
+          <span>تأكيد</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </button>
+
+        <div class="security-note">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          <span>لا تشارك رمز التحقق لمرة واحدة مع أي شخص حرصاً على أمانك</span>
+        </div>
+      </div>
+    </main>
+
+    <!-- iOS Home Indicator -->
+    <div class="home-indicator"></div>
+  </div>
+
+  <script>
+    const inputs = document.querySelectorAll('.otp-input');
+    const verifyBtn = document.getElementById('verify-btn');
+    const timerDisplay = document.getElementById('timer');
+    const countdownText = document.getElementById('countdown-text');
+    const resendBtn = document.getElementById('resend-btn');
+
+    // Handle input behavior (auto focus next, backspace, paste)
+    inputs.forEach((input, idx) => {
+      input.addEventListener('input', (e) => {
+        const val = e.target.value.replace(/[^0-9]/g, '');
+        e.target.value = val;
+
+        if (val) {
+          input.classList.add('filled');
+          if (idx < inputs.length - 1) {
+            inputs[idx + 1].focus();
+          }
+        } else {
+          input.classList.remove('filled');
+        }
+        checkCompletion();
+      });
+
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace' && !input.value && idx > 0) {
+          inputs[idx - 1].focus();
+        }
+      });
+
+      input.addEventListener('paste', (e) => {
+        e.preventDefault();
+        const pastedData = (e.clipboardData || window.clipboardData)
+          .getData('text')
+          .replace(/[^0-9]/g, '')
+          .slice(0, 6);
+
+        if (!pastedData) return;
+
+        pastedData.split('').forEach((char, i) => {
+          if (inputs[i]) {
+            inputs[i].value = char;
+            inputs[i].classList.add('filled');
+          }
+        });
+
+        const nextIndex = Math.min(pastedData.length, inputs.length - 1);
+        inputs[nextIndex].focus();
+        checkCompletion();
+      });
+    });
+
+    function checkCompletion() {
+      const allFilled = Array.from(inputs).every(inp => inp.value.length === 1);
+      verifyBtn.disabled = !allFilled;
+    }
+
+    // Countdown Timer Logic
+    let timeLeft = 45;
+    let timerInterval;
+
+    function startTimer() {
+      countdownText.style.display = 'inline';
+      resendBtn.style.display = 'none';
+      
+      clearInterval(timerInterval);
+      updateTimerDisplay();
+
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        updateTimerDisplay();
+
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          countdownText.style.display = 'none';
+          resendBtn.style.display = 'inline-block';
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const minutes = Math.floor(timeLeft / 60);
+      const seconds = timeLeft % 60;
+      timerDisplay.textContent = `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+    }
+
+    function restartTimer() {
+      timeLeft = 45;
+      startTimer();
+    }
+
+    // Start timer on page load
+    startTimer();
+
+    // Verify Action handler
+    verifyBtn.addEventListener('click', () => {
+      const code = Array.from(inputs).map(inp => inp.value).join('');
+      alert('تم تأكيد الرمز بنجاح: ' + code);
+    });
+  </script>
+</body>
+</html>
