@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>عنوان التوصيل - بقالة دبي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #059669;
+      --primary-dark: #047857;
+      --primary-light: #ecfdf5;
+      --primary-border: #a7f3d0;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-subtle: #64748b;
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --border-color: #cbd5e1;
+      --border-focus: #059669;
+      --error-color: #dc2626;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --type-label-size: 14px;
+      --type-caption-size: 14px;
+      --type-body-size: 16px;
+    }
+
+    :lang(ar) {
+      letter-spacing: 0;
+      text-transform: none;
+      font-style: normal;
+      line-height: 1.65;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: #e2e8f0;
+      color: var(--text-main);
+      font-size: var(--type-body-size);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 0;
+    }
+
+    /* Mobile shell frame */
+    .app-viewport {
+      width: 100%;
+      max-width: 440px;
+      min-height: 100vh;
+      background-color: var(--bg-page);
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+      position: relative;
+    }
+
+    /* Directional icon mirroring */
+    .icon-directional:dir(rtl) {
+      transform: scaleX(-1);
+    }
+
+    /* App Header */
+    .header {
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border-color);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .btn-icon {
+      border: none;
+      background: #f1f5f9;
+      color: var(--text-main);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .header-title-wrap {
+      flex: 1;
+    }
+
+    .header-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.3;
+    }
+
+    .header-subtitle {
+      font-size: var(--type-caption-size);
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    /* Main Form */
+    .form-content {
+      padding: 20px 16px 120px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Address Type Selector */
+    .type-selector-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .section-legend {
+      font-size: var(--type-label-size);
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .type-options {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .type-pill {
+      position: relative;
+    }
+
+    .type-pill input {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .type-pill label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 8px;
+      background: #f8fafc;
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      font-size: var(--type-label-size);
+      font-weight: 500;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .type-pill input:checked + label {
+      background-color: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      font-weight: 600;
+    }
+
+    /* Field Card */
+    .fields-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: var(--type-label-size);
+      font-weight: 600;
+      color: var(--text-main);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+
+    .optional-tag {
+      font-size: var(--type-caption-size);
+      font-weight: 400;
+      color: var(--text-subtle);
+    }
+
+    .input-control {
+      width: 100%;
+      height: 48px;
+      padding: 10px 14px;
+      font-size: var(--type-body-size);
+      color: var(--text-main);
+      background-color: #ffffff;
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .input-control:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.15);
+    }
+
+    .input-control::placeholder {
+      color: #94a3b8;
+    }
+
+    .select-wrap {
+      position: relative;
+    }
+
+    .select-control {
+      appearance: none;
+      -webkit-appearance: none;
+      padding-inline-end: 38px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .select-arrow {
+      position: absolute;
+      inset-inline-end: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      color: var(--text-subtle);
+      display: flex;
+    }
+
+    /* Phone Number Field with isolated LTR container */
+    .phone-input-wrap {
+      display: flex;
+      direction: ltr; /* Keeps prefix on the start/left edge */
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+      overflow: hidden;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .phone-input-wrap:focus-within {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.15);
+    }
+
+    .phone-prefix-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 12px;
+      background-color: #f8fafc;
+      border-inline-end: 1.5px solid var(--border-color);
+      color: var(--text-main);
+      font-size: var(--type-label-size);
+      font-weight: 600;
+      user-select: none;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .phone-input {
+      border: none;
+      height: 46px;
+      padding: 8px 12px;
+      font-size: var(--type-body-size);
+      flex: 1;
+      outline: none;
+      color: var(--text-main);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .phone-input::placeholder {
+      color: #94a3b8;
+    }
+
+    /* Hint text */
+    .field-hint {
+      font-size: var(--type-caption-size);
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Makani Card with specific info */
+    .makani-card {
+      background-color: #f0fdf4;
+      border: 1.5px dashed #86efac;
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .makani-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .makani-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #166534;
+      font-weight: 700;
+      font-size: var(--type-label-size);
+    }
+
+    .makani-hint {
+      font-size: var(--type-caption-size);
+      color: #15803d;
+      line-height: 1.5;
+    }
+
+    /* Floating bottom action */
+    .footer-action {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      max-width: 440px;
+      background-color: var(--bg-card);
+      border-top: 1px solid var(--border-color);
+      padding: 14px 16px 20px 16px;
+      z-index: 30;
+      box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .submit-btn {
+      width: 100%;
+      height: 50px;
+      background-color: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius-md);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .submit-btn:hover {
+      background-color: var(--primary-dark);
+    }
+
+    .submit-btn:active {
+      transform: scale(0.985);
+    }
+
+    /* Success Toast Overlay */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(3px);
+      z-index: 50;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .sheet-card {
+      width: 100%;
+      max-width: 440px;
+      background: #ffffff;
+      border-start-start-radius: 20px;
+      border-start-end-radius: 20px;
+      padding: 24px 20px 32px 20px;
+      animation: slideUp 0.25s ease-out;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    .sheet-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background-color: var(--primary-light);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .sheet-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .sheet-summary {
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      font-size: var(--type-label-size);
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin: 16px 0 20px 0;
+    }
+
+    .sheet-summary-item {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px dashed var(--border-color);
+      padding: 4px 0;
+    }
+
+    .sheet-summary-item:last-child {
+      border-bottom: none;
+    }
+
+    .sheet-btn {
+      width: 100%;
+      height: 48px;
+      border: none;
+      background-color: var(--text-main);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-viewport">
+    <!-- Header with Back Button and Title -->
+    <header class="header">
+      <button type="button" class="btn-icon" aria-label="رجوع">
+        <svg class="icon-directional" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+      <div class="header-title-wrap">
+        <h1 class="header-title">عنوان التوصيل الجديد</h1>
+        <p class="header-subtitle">الطلبات الطازجة وسريعة التحضير</p>
+      </div>
+    </header>
+
+    <!-- Address Form -->
+    <form id="addressForm" class="form-content" novalidate>
+      
+      <!-- Address Type (Home / Villa / Office) -->
+      <section class="type-selector-card" aria-label="نوع العنوان">
+        <span class="section-legend">نوع العقار</span>
+        <div class="type-options">
+          <div class="type-pill">
+            <input type="radio" id="type-apartment" name="addressType" value="شقة" checked>
+            <label for="type-apartment">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
+                <line x1="9" y1="6" x2="9" y2="6.01"></line>
+                <line x1="15" y1="6" x2="15" y2="6.01"></line>
+                <line x1="9" y1="10" x2="9" y2="10.01"></line>
+                <line x1="15" y1="10" x2="15" y2="10.01"></line>
+              </svg>
+              <span>شقة</span>
+            </label>
+          </div>
+          <div class="type-pill">
+            <input type="radio" id="type-villa" name="addressType" value="فيلا">
+            <label for="type-villa">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+              </svg>
+              <span>فيلا</span>
+            </label>
+          </div>
+          <div class="type-pill">
+            <input type="radio" id="type-office" name="addressType" value="مكتب">
+            <label for="type-office">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+              </svg>
+              <span>مكتب</span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Geographical Location Fields -->
+      <section class="fields-card">
+        
+        <!-- Emirate Picker: Defaults to Dubai -->
+        <div class="field-group">
+          <label for="emirate" class="field-label">الإمارة</label>
+          <div class="select-wrap">
+            <select id="emirate" name="emirate" class="input-control select-control" required>
+              <option value="دبي" selected>دبي (Dubai)</option>
+              <option value="أبوظبي">أبوظبي</option>
+              <option value="الشارقة">الشارقة</option>
+              <option value="عجمان">عجمان</option>
+              <option value="أم القيوين">أم القيوين</option>
+              <option value="رأس الخيمة">رأس الخيمة</option>
+              <option value="الفجيرة">الفجيرة</option>
+            </select>
+            <div class="select-arrow" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Area Field -->
+        <div class="field-group">
+          <label for="area" class="field-label">المنطقة</label>
+          <input 
+            type="text" 
+            id="area" 
+            name="area" 
+            class="input-control" 
+            dir="auto" 
+            placeholder="مثال: وسط مدينة دبي أو مرسى دبي" 
+            autocomplete="address-level2" 
+            required
+          />
+        </div>
+
+        <!-- Street Field -->
+        <div class="field-group">
+          <label for="street" class="field-label">الشارع</label>
+          <input 
+            type="text" 
+            id="street" 
+            name="street" 
+            class="input-control" 
+            dir="auto" 
+            placeholder="اسم الشارع أو رقمه" 
+            autocomplete="street-address" 
+            required
+          />
+        </div>
+
+        <!-- Building / Villa Field -->
+        <div class="field-group">
+          <label for="building" class="field-label" id="buildingLabel">المبنى أو الفيلا</label>
+          <input 
+            type="text" 
+            id="building" 
+            name="building" 
+            class="input-control" 
+            dir="auto" 
+            placeholder="اسم البرج، رقم الطابق، ورقم الشقة أو الفيلا" 
+            required
+          />
+        </div>
+
+      </section>
+
+      <!-- Makani Dubai Number -->
+      <section class="makani-card">
+        <div class="makani-header">
+          <div class="makani-badge">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 0 0-8-8z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <span>رقم مكاني (Makani)</span>
+          </div>
+          <span class="optional-tag">اختياري</span>
+        </div>
+        
+        <p class="makani-hint">
+          الرمز الجغرافي الذكي المكون من 10 أرقام لوصول السائق مباشرة إلى المدخل الدقيق.
+        </p>
+
+        <div class="field-group" style="margin-top: 4px;">
+          <!-- Numeric input for Makani with isolated sample -->
+          <input 
+            type="text" 
+            id="makani" 
+            name="makani" 
+            class="input-control" 
+            inputmode="numeric" 
+            dir="ltr" 
+            maxlength="11" 
+            placeholder="30032 95320"
+          />
+        </div>
+      </section>
+
+      <!-- Contact Phone Number with strict UAE formatting & isolates -->
+      <section class="fields-card">
+        <div class="field-group">
+          <label for="phone" class="field-label">
+            <span>رقم الهاتف المتحرك للتسليم</span>
+          </label>
+          
+          <!-- Unified LTR wrapper keeping country code prefix on the start edge -->
+          <div class="phone-input-wrap">
+            <span class="phone-prefix-badge" title="الإمارات العربية المتحدة">
+              <span>🇦🇪</span>
+              <bdi dir="ltr">+971</bdi>
+            </span>
+            <input 
+              type="tel" 
+              id="phone" 
+              name="phone" 
+              class="phone-input" 
+              dir="ltr" 
+              inputmode="tel" 
+              autocomplete="tel-national" 
+              placeholder="050 123 4567" 
+              required
+            />
+          </div>
+
+          <p class="field-hint">
+            مثال <bdi dir="ltr">050 123 4567</bdi> — للتواصل عند وصول مندوب التوصيل
+          </p>
+        </div>
+      </section>
+
+      <!-- Fixed Save Button -->
+      <div class="footer-action">
+        <button type="submit" class="submit-btn" id="submitButton">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+            <polyline points="17 21 17 13 7 13 7 21"></polyline>
+            <polyline points="7 3 7 8 15 8"></polyline>
+          </svg>
+          <span>حفظ العنوان</span>
+        </button>
+      </div>
+
+    </form>
+
+    <!-- Confirmation Sheet (Modal preview) -->
+    <div id="confirmSheet" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <div class="sheet-card">
+        <div class="sheet-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+        <h2 id="sheetTitle" class="sheet-title">تم حفظ عنوان التوصيل بنجاح</h2>
+        <div class="sheet-summary" id="savedSummary">
+          <!-- Populated by JS -->
+        </div>
+        <button type="button" class="sheet-btn" id="closeSheetBtn">الاستمرار للتسوق</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // Normalise typed Eastern Arabic and Persian digits to Western digits
+    function toWesternDigits(str) {
+      if (!str) return '';
+      return str
+        .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d).toString())
+        .replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d).toString());
+    }
+
+    const phoneInput = document.getElementById('phone');
+    const makaniInput = document.getElementById('makani');
+    const addressForm = document.getElementById('addressForm');
+    const confirmSheet = document.getElementById('confirmSheet');
+    const closeSheetBtn = document.getElementById('closeSheetBtn');
+    const savedSummary = document.getElementById('savedSummary');
+
+    // Live normalisation for phone input
+    phoneInput.addEventListener('input', (e) => {
+      const cursor = e.target.selectionStart;
+      const original = e.target.value;
+      const normalized = toWesternDigits(original);
+      if (original !== normalized) {
+        e.target.value = normalized;
+        e.target.setSelectionRange(cursor, cursor);
+      }
+    });
+
+    // Makani formatter: 10 digits formatted as 5 + space + 5 (e.g. 30032 95320)
+    makaniInput.addEventListener('input', (e) => {
+      let raw = toWesternDigits(e.target.value).replace(/\D/g, '');
+      if (raw.length > 10) raw = raw.slice(0, 10);
+      
+      if (raw.length > 5) {
+        e.target.value = raw.slice(0, 5) + ' ' + raw.slice(5);
+      } else {
+        e.target.value = raw;
+      }
+    });
+
+    // Form submission & validation
+    addressForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const emirate = document.getElementById('emirate').value;
+      const area = document.getElementById('area').value.trim();
+      const street = document.getElementById('street').value.trim();
+      const building = document.getElementById('building').value.trim();
+      const phoneRaw = toWesternDigits(phoneInput.value).replace(/\s+/g, '');
+      const makaniRaw = toWesternDigits(makaniInput.value).replace(/\s+/g, '');
+      const selectedType = document.querySelector('input[name="addressType"]:checked').value;
+
+      if (!area || !street || !building) {
+        alert('يرجى ملء جميع الحقول المطلوبة للعنوان.');
+        return;
+      }
+
+      // Basic UAE phone validation (050xxxxxxx, 055xxxxxxx, 50xxxxxxx, etc.)
+      const phonePattern = /^(?:\+?971|0)?(5[024568]\d{7})$/;
+      const match = phoneRaw.match(phonePattern);
+      if (!match) {
+        phoneInput.focus();
+        alert('يرجى إدخال رقم هاتف إماراتي صالح، مثال 050 123 4567');
+        return;
+      }
+
+      // Display clean formatted summary in bottom modal
+      const formattedPhone = '0' + match[1].slice(0, 2) + ' ' + match[1].slice(2, 5) + ' ' + match[1].slice(5);
+      const makaniFormatted = makaniRaw.length === 10 
+        ? `<bdi dir="ltr">${makaniRaw.slice(0, 5)} ${makaniRaw.slice(5)}</bdi>` 
+        : 'غير محدد';
+
+      savedSummary.innerHTML = `
+        <div class="sheet-summary-item">
+          <span>نوع العنوان:</span>
+          <strong>${selectedType}</strong>
+        </div>
+        <div class="sheet-summary-item">
+          <span>الإمارة والمنطقة:</span>
+          <strong>${emirate}، ${area}</strong>
+        </div>
+        <div class="sheet-summary-item">
+          <span>الشارع والمبنى:</span>
+          <strong>${street} - ${building}</strong>
+        </div>
+        <div class="sheet-summary-item">
+          <span>رقم مكاني:</span>
+          <span>${makaniFormatted}</span>
+        </div>
+        <div class="sheet-summary-item">
+          <span>رقم الهاتف:</span>
+          <strong dir="ltr"><bdi dir="ltr">+971 ${formattedPhone}</bdi></strong>
+        </div>
+      `;
+
+      confirmSheet.classList.add('open');
+    });
+
+    closeSheetBtn.addEventListener('click', () => {
+      confirmSheet.classList.remove('open');
+    });
+
+    // Close when tapping outside sheet
+    confirmSheet.addEventListener('click', (e) => {
+      if (e.target === confirmSheet) {
+        confirmSheet.classList.remove('open');
+      }
+    });
+  </script>
+</body>
+</html>

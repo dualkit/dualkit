@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>رمز التحقق لمرة واحدة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #064E3B;
+      --primary-hover: #043c2e;
+      --primary-light: #ECFDF5;
+      --accent: #059669;
+      --surface: #FFFFFF;
+      --bg: #F8FAFC;
+      --border: #E2E8F0;
+      --border-focus: #059669;
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --text-caption: #64748B;
+      --warning-bg: #FFFBEB;
+      --warning-border: #FDE68A;
+      --warning-text: #92400E;
+      --disabled-bg: #E2E8F0;
+      --disabled-text: #94A3B8;
+
+      --type-caption-size: 14px;
+      --type-label-size: 15px;
+      --type-body-size: 16px;
+      --type-title-size: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :lang(ar) {
+      letter-spacing: 0;
+      text-transform: none;
+      font-style: normal;
+      line-height: 1.65;
+    }
+
+    body {
+      font-family: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: var(--type-body-size);
+      background-color: #0F172A;
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+
+    /* Mobile Device Frame */
+    .phone-container {
+      width: 100%;
+      max-width: 412px;
+      min-height: 844px;
+      background-color: var(--surface);
+      border-radius: 40px;
+      overflow: hidden;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 0 10px #1E293B;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* Status Bar Simulation */
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-block-start: 14px;
+      padding-block-end: 8px;
+      padding-inline: 28px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-main);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .status-icons {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Navigation Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-inline: 20px;
+      padding-block: 14px;
+      border-block-end: 1px solid #F1F5F9;
+    }
+
+    .nav-btn {
+      background: none;
+      border: 1px solid var(--border);
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-main);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      background-color: var(--bg);
+      border-color: #CBD5E1;
+    }
+
+    /* Mirror directional icon in RTL */
+    .icon-directional:dir(rtl) {
+      transform: scaleX(-1);
+    }
+
+    .bank-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 17px;
+      color: var(--primary);
+    }
+
+    .brand-emblem {
+      width: 24px;
+      height: 24px;
+      background: linear-gradient(135deg, #059669, #064E3B);
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+    }
+
+    /* Main Screen Content */
+    .content {
+      flex: 1;
+      padding-inline: 24px;
+      padding-block: 28px 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .shield-badge {
+      width: 58px;
+      height: 58px;
+      background-color: var(--primary-light);
+      border: 1px solid #D1FAE5;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      margin-block-end: 22px;
+    }
+
+    .title {
+      font-size: var(--type-title-size);
+      font-weight: 700;
+      color: var(--text-main);
+      margin-block-end: 10px;
+      line-height: 1.35;
+    }
+
+    .subtitle {
+      font-size: var(--type-body-size);
+      color: var(--text-muted);
+      margin-block-end: 32px;
+      line-height: 1.7;
+    }
+
+    .phone-tag {
+      font-weight: 600;
+      color: var(--text-main);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* OTP Inputs Group */
+    .otp-section {
+      margin-block-end: 28px;
+    }
+
+    .otp-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin-block-end: 14px;
+    }
+
+    .otp-box {
+      aspect-ratio: 1 / 1.18;
+      width: 100%;
+      text-align: center;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-main);
+      background-color: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+      font-variant-numeric: tabular-nums;
+      padding: 0;
+    }
+
+    .otp-box:focus {
+      background-color: #FFFFFF;
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.15);
+    }
+
+    .otp-box.filled {
+      border-color: #0F172A;
+      background-color: #FFFFFF;
+    }
+
+    /* Countdown & Resend */
+    .resend-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 44px;
+      padding-block: 4px;
+    }
+
+    .countdown-text {
+      font-size: var(--type-caption-size);
+      color: var(--text-caption);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .timer-val {
+      font-weight: 600;
+      color: var(--text-main);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .resend-btn {
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-family: inherit;
+      font-size: var(--type-caption-size);
+      font-weight: 600;
+      cursor: pointer;
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: background-color 0.15s ease;
+    }
+
+    .resend-btn:hover:not(:disabled) {
+      background-color: var(--primary-light);
+    }
+
+    .resend-btn:disabled {
+      color: var(--disabled-text);
+      cursor: not-allowed;
+    }
+
+    /* Security Notice */
+    .security-notice {
+      margin-block-start: auto;
+      margin-block-end: 24px;
+      background-color: var(--warning-bg);
+      border: 1px solid var(--warning-border);
+      border-radius: 12px;
+      padding-inline: 14px;
+      padding-block: 12px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .security-icon {
+      flex-shrink: 0;
+      color: var(--warning-text);
+      margin-block-start: 2px;
+    }
+
+    .security-text {
+      font-size: var(--type-caption-size);
+      color: var(--warning-text);
+      line-height: 1.6;
+    }
+
+    /* Primary Action Button */
+    .action-container {
+      padding-block-start: 8px;
+    }
+
+    .btn-verify {
+      width: 100%;
+      height: 54px;
+      background-color: var(--primary);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: var(--type-body-size);
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-verify:hover:not(:disabled) {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-verify:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    .btn-verify:disabled {
+      background-color: var(--disabled-bg);
+      color: var(--disabled-text);
+      cursor: not-allowed;
+    }
+
+    /* Success Toast Simulation */
+    .toast {
+      position: absolute;
+      inset-inline: 24px;
+      bottom: 24px;
+      background: #064E3B;
+      color: #FFFFFF;
+      padding: 16px 20px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+      transform: translateY(120%);
+      opacity: 0;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+      z-index: 50;
+      font-size: var(--type-label-size);
+      font-weight: 500;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="phone-container" role="region" aria-label="شاشة التحقق من العمليات المصرفية">
+    
+    <!-- System Status Bar -->
+    <header class="status-bar" aria-hidden="true">
+      <bdi dir="ltr">9:41</bdi>
+      <div class="status-icons">
+        <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor">
+          <path d="M1 8.5h2.5V11H1zM5.5 6.5H8V11H5.5zM10 4.5h2.5V11H10zM14.5 1.5H17V11h-2.5z"/>
+        </svg>
+        <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor">
+          <path d="M7.5 2.5C9.8 2.5 11.8 3.5 13.2 5.1L14.7 3.6C12.9 1.6 10.3 0.5 7.5 0.5C4.7 0.5 2.1 1.6 0.3 3.6L1.8 5.1C3.2 3.5 5.2 2.5 7.5 2.5ZM7.5 6.5C8.9 6.5 10.1 7.1 11 8.1L12.5 6.6C11.2 5.3 9.4 4.5 7.5 4.5C5.6 4.5 3.8 5.3 2.5 6.6L4 8.1C4.9 7.1 6.1 6.5 7.5 6.5ZM7.5 9.5C8.3 9.5 9 10.2 9 11H6C6 10.2 6.7 9.5 7.5 9.5Z"/>
+        </svg>
+        <svg width="24" height="11" viewBox="0 0 24 11" fill="currentColor">
+          <rect x="0.5" y="0.5" width="20" height="10" rx="3" stroke="currentColor" fill="none"/>
+          <rect x="2" y="2" width="14" height="7" rx="1.5" fill="currentColor"/>
+          <path d="M22 4v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </header>
+
+    <!-- App Header -->
+    <div class="header">
+      <button type="button" class="nav-btn" aria-label="الرجوع إلى الصفحة السابقة">
+        <svg class="icon-directional" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+
+      <div class="bank-brand">
+        <div class="brand-emblem">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+            <polyline points="2 17 12 22 22 17"></polyline>
+            <polyline points="2 12 12 17 22 12"></polyline>
+          </svg>
+        </div>
+        <span>المصرف</span>
+      </div>
+
+      <button type="button" class="nav-btn" aria-label="المساعدة والدعم">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+          <line x1="12" y1="17" x2="12.01" y2="17"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Main OTP Verification Content -->
+    <div class="content">
+      <div class="shield-badge">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          <path d="m9 12 2 2 4-4"></path>
+        </svg>
+      </div>
+
+      <h1 class="title">أدخل رمز التحقق</h1>
+      
+      <p class="subtitle">
+        أرسلنا رمزاً مكوناً من 6 أرقام إلى
+        <bdi dir="ltr" class="phone-tag">+966 55 123 4567</bdi>
+      </p>
+
+      <!-- Code Input Grid (Left-to-Right numeric entry order) -->
+      <section class="otp-section" aria-label="حقول إدخال رمز التحقق">
+        <div class="otp-grid" id="otpContainer" dir="ltr">
+          <input 
+            type="text" 
+            inputmode="numeric" 
+            pattern="[0-9]*" 
+            maxlength="1" 
+            class="otp-box" 
+            data-index="0" 
+            autocomplete="one-time-code"
+            aria-label="الرقم الأول من رمز التحقق" 
+            autofocus
+          >
+          <input 
+            type="text" 
+            inputmode="numeric" 
+            pattern="[0-9]*" 
+            maxlength="1" 
+            class="otp-box" 
+            data-index="1" 
+            aria-label="الرقم الثاني من رمز التحقق"
+          >
+          <input 
+            type="text" 
+            inputmode="numeric" 
+            pattern="[0-9]*" 
+            maxlength="1" 
+            class="otp-box" 
+            data-index="2" 
+            aria-label="الرقم الثالث من رمز التحقق"
+          >
+          <input 
+            type="text" 
+            inputmode="numeric" 
+            pattern="[0-9]*" 
+            maxlength="1" 
+            class="otp-box" 
+            data-index="3" 
+            aria-label="الرقم الرابع من رمز التحقق"
+          >
+          <input 
+            type="text" 
+            inputmode="numeric" 
+            pattern="[0-9]*" 
+            maxlength="1" 
+            class="otp-box" 
+            data-index="4" 
+            aria-label="الرقم الخامس من رمز التحقق"
+          >
+          <input 
+            type="text" 
+            inputmode="numeric" 
+            pattern="[0-9]*" 
+            maxlength="1" 
+            class="otp-box" 
+            data-index="5" 
+            aria-label="الرقم السادس من رمز التحقق"
+          >
+        </div>
+
+        <div class="resend-container">
+          <div class="countdown-text" id="countdownWrapper">
+            <span>إعادة الإرسال خلال</span>
+            <bdi dir="ltr" class="timer-val" id="timer">0:45</bdi>
+          </div>
+          <button type="button" class="resend-btn" id="resendBtn" disabled>
+            إعادة إرسال الرمز
+          </button>
+        </div>
+      </section>
+
+      <!-- Security Guidance Box -->
+      <div class="security-notice" role="alert">
+        <svg class="security-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+        <p class="security-text">
+          تنبيه أمني: للحفاظ على سرية حسابك، لا تشارك هذا الرمز مع أي شخص، حتى لو ادعى أنه من موظفي المصرف.
+        </p>
+      </div>
+
+      <!-- Submit Action -->
+      <div class="action-container">
+        <button type="button" class="btn-verify" id="verifyBtn" disabled>
+          <span>التحقق</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Feedback Toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+      </svg>
+      <span id="toastMessage">تم التحقق من الرمز بنجاح</span>
+    </div>
+
+  </main>
+
+  <script>
+    // Converts Arabic-Indic (٠١٢٣٤٥٦٧٨٩) and Eastern Arabic/Persian digits to Western (0-9)
+    function toWesternDigits(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/[٠-٩]/g, d => d.charCodeAt(0) - 1632)
+        .replace(/[۰-۹]/g, d => d.charCodeAt(0) - 1776);
+    }
+
+    const inputs = Array.from(document.querySelectorAll('.otp-box'));
+    const verifyBtn = document.getElementById('verifyBtn');
+    const resendBtn = document.getElementById('resendBtn');
+    const timerEl = document.getElementById('timer');
+    const countdownWrapper = document.getElementById('countdownWrapper');
+    const toast = document.getElementById('toast');
+    const toastMessage = document.getElementById('toastMessage');
+
+    // State
+    let countdownSeconds = 45;
+    let timerInterval = null;
+
+    // Check completeness and update button
+    function updateState() {
+      const allFilled = inputs.every(input => input.value.trim().length === 1);
+      verifyBtn.disabled = !allFilled;
+      inputs.forEach(input => {
+        input.classList.toggle('filled', input.value.trim().length === 1);
+      });
+    }
+
+    // Input Events Handling (Typing, Arrow keys, Backspace, Paste)
+    inputs.forEach((input, index) => {
+      input.addEventListener('input', (e) => {
+        const raw = e.target.value;
+        const normalized = toWesternDigits(raw).replace(/[^0-9]/g, '');
+
+        if (normalized.length > 0) {
+          input.value = normalized[normalized.length - 1];
+          if (index < inputs.length - 1) {
+            inputs[index + 1].focus();
+            inputs[index + 1].select();
+          }
+        } else {
+          input.value = '';
+        }
+        updateState();
+      });
+
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace') {
+          if (!input.value && index > 0) {
+            inputs[index - 1].focus();
+            inputs[index - 1].value = '';
+            e.preventDefault();
+          } else {
+            input.value = '';
+          }
+          updateState();
+        } else if (e.key === 'ArrowLeft') {
+          if (index > 0) {
+            inputs[index - 1].focus();
+            e.preventDefault();
+          }
+        } else if (e.key === 'ArrowRight') {
+          if (index < inputs.length - 1) {
+            inputs[index + 1].focus();
+            e.preventDefault();
+          }
+        }
+      });
+
+      input.addEventListener('focus', () => {
+        input.select();
+      });
+
+      input.addEventListener('paste', (e) => {
+        e.preventDefault();
+        const clipboard = (e.clipboardData || window.clipboardData).getData('text');
+        const digits = toWesternDigits(clipboard).replace(/[^0-9]/g, '').slice(0, 6);
+
+        if (digits) {
+          digits.split('').forEach((digit, i) => {
+            if (inputs[i]) {
+              inputs[i].value = digit;
+            }
+          });
+          const nextIndex = Math.min(digits.length, inputs.length - 1);
+          inputs[nextIndex].focus();
+          updateState();
+        }
+      });
+    });
+
+    // Countdown Timer logic
+    function startTimer() {
+      clearInterval(timerInterval);
+      countdownSeconds = 45;
+      resendBtn.disabled = true;
+      countdownWrapper.style.display = 'flex';
+      renderTimer();
+
+      timerInterval = setInterval(() => {
+        countdownSeconds--;
+        renderTimer();
+
+        if (countdownSeconds <= 0) {
+          clearInterval(timerInterval);
+          resendBtn.disabled = false;
+        }
+      }, 1000);
+    }
+
+    function renderTimer() {
+      const minutes = Math.floor(countdownSeconds / 60);
+      const seconds = countdownSeconds % 60;
+      const formatted = `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+      timerEl.textContent = formatted;
+    }
+
+    // Resend action
+    resendBtn.addEventListener('click', () => {
+      if (resendBtn.disabled) return;
+      
+      // Clear inputs
+      inputs.forEach(input => {
+        input.value = '';
+        input.classList.remove('filled');
+      });
+      inputs[0].focus();
+      updateState();
+
+      // Restart countdown
+      startTimer();
+      showToast('تم إرسال رمز تحقق جديد إلى هاتفك');
+    });
+
+    // Verify Action
+    verifyBtn.addEventListener('click', () => {
+      const code = inputs.map(i => i.value).join('');
+      if (code.length === 6) {
+        verifyBtn.disabled = true;
+        verifyBtn.innerHTML = '<span>جارٍ التحقق...</span>';
+
+        setTimeout(() => {
+          verifyBtn.innerHTML = '<span>التحقق</span>';
+          verifyBtn.disabled = false;
+          showToast('تم تأكيد العملية المصرفية بنجاح');
+        }, 900);
+      }
+    });
+
+    function showToast(msg) {
+      toastMessage.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3500);
+    }
+
+    // Initialize timer on page load
+    startTimer();
+  </script>
+</body>
+</html>

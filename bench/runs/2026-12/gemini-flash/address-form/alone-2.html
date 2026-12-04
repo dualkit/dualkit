@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>عنوان التوصيل - طلبات البقالة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #10b981;
+      --primary-dark: #059669;
+      --primary-light: #ecfdf5;
+      --accent: #f59e0b;
+      --text-main: #1f2937;
+      --text-muted: #6b7280;
+      --bg-page: #f3f4f6;
+      --bg-card: #ffffff;
+      --border: #e5e7eb;
+      --border-focus: #10b981;
+      --danger: #ef4444;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+      --shadow-md: 0 4px 12px -2px rgba(0,0,0,0.08);
+      --shadow-float: 0 10px 25px -5px rgba(16, 185, 129, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      font-family: 'Tajawal', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: #0f172a;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 0;
+      color: var(--text-main);
+    }
+
+    /* Mobile Device Container */
+    .mobile-frame {
+      width: 100%;
+      max-width: 420px;
+      min-height: 100vh;
+      background: var(--bg-page);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    @media (min-width: 450px) {
+      .mobile-frame {
+        min-height: 844px;
+        height: 92vh;
+        max-height: 880px;
+        border-radius: 36px;
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4), 0 0 0 8px #1e293b;
+        overflow-y: auto;
+      }
+    }
+
+    /* Top Navigation */
+    .app-header {
+      position: sticky;
+      top: 0;
+      background: var(--bg-card);
+      z-index: 30;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-main);
+      transition: all 0.2s;
+    }
+
+    .header-btn:active {
+      background: var(--bg-page);
+      transform: scale(0.95);
+    }
+
+    .header-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .header-placeholder {
+      width: 38px;
+    }
+
+    /* Delivery Banner Mini */
+    .delivery-badge {
+      background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+      margin: 14px 16px 0;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border: 1px solid #a7f3d0;
+    }
+
+    .delivery-badge-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--primary);
+      color: white;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .delivery-badge-text h4 {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #065f46;
+      line-height: 1.3;
+    }
+
+    .delivery-badge-text p {
+      font-size: 0.75rem;
+      color: #047857;
+      margin-top: 2px;
+    }
+
+    /* Form Content */
+    .form-wrapper {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-bottom: 120px;
+    }
+
+    .section-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(229, 231, 235, 0.8);
+    }
+
+    /* Address Type Selector (Chips) */
+    .type-selector-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .type-chips {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .chip-btn {
+      border: 1.5px solid var(--border);
+      background: #fafafa;
+      padding: 10px 8px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+    }
+
+    .chip-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke-width: 2;
+    }
+
+    .chip-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    /* Inputs */
+    .form-group {
+      margin-bottom: 14px;
+      position: relative;
+    }
+
+    .form-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .form-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .optional-tag {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .makani-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: #fee2e2;
+      color: #b91c1c;
+      padding: 2px 7px;
+      border-radius: 6px;
+      letter-spacing: 0.2px;
+    }
+
+    .input-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-icon {
+      position: absolute;
+      right: 12px;
+      color: #9ca3af;
+      display: flex;
+      align-items: center;
+      pointer-events: none;
+      width: 20px;
+      height: 20px;
+    }
+
+    .form-input, .form-select {
+      width: 100%;
+      height: 48px;
+      padding: 0 42px 0 14px;
+      background: #f9fafb;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-main);
+      outline: none;
+      transition: all 0.2s ease;
+      direction: rtl;
+    }
+
+    .form-input::placeholder {
+      color: #9ca3af;
+      font-size: 0.86rem;
+      font-weight: 400;
+    }
+
+    .form-input:focus, .form-select:focus {
+      background: #ffffff;
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+    }
+
+    /* Select styling */
+    .form-select {
+      appearance: none;
+      -webkit-appearance: none;
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236B7280'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: left 12px center;
+      background-size: 16px;
+    }
+
+    /* Phone number special input */
+    .phone-field-wrapper {
+      display: flex;
+      gap: 8px;
+      direction: ltr; /* keep flag and prefix tidy */
+    }
+
+    .phone-prefix {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #f9fafb;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0 12px;
+      height: 48px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--text-main);
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    .phone-prefix .flag {
+      font-size: 1.1rem;
+    }
+
+    .phone-input {
+      flex: 1;
+      height: 48px;
+      padding: 0 14px;
+      background: #f9fafb;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-main);
+      outline: none;
+      letter-spacing: 0.5px;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .phone-input:focus {
+      background: #ffffff;
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+    }
+
+    /* Makani hint box */
+    .makani-hint {
+      margin-top: 5px;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .makani-hint svg {
+      width: 13px;
+      height: 13px;
+      stroke: #9ca3af;
+      flex-shrink: 0;
+    }
+
+    /* Checkbox Default Address */
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-top: 4px;
+      cursor: pointer;
+    }
+
+    .custom-checkbox {
+      width: 20px;
+      height: 20px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+      background: #fff;
+      flex-shrink: 0;
+    }
+
+    .custom-checkbox svg {
+      width: 14px;
+      height: 14px;
+      stroke: white;
+      stroke-width: 3;
+      display: none;
+    }
+
+    input[type="checkbox"]:checked + .custom-checkbox {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    input[type="checkbox"]:checked + .custom-checkbox svg {
+      display: block;
+    }
+
+    .checkbox-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-main);
+      user-select: none;
+    }
+
+    /* Bottom Action Bar */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 12px 18px calc(14px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -4px 14px rgba(0,0,0,0.05);
+      z-index: 40;
+    }
+
+    @media (min-width: 450px) {
+      .bottom-bar {
+        position: absolute;
+        border-bottom-left-radius: 36px;
+        border-bottom-right-radius: 36px;
+      }
+    }
+
+    .btn-save {
+      width: 100%;
+      height: 52px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 14px;
+      font-size: 1.02rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: var(--shadow-float);
+      transition: all 0.2s ease;
+    }
+
+    .btn-save:active {
+      transform: scale(0.98);
+      filter: brightness(0.95);
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: absolute;
+      top: 80px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: #064e3b;
+      color: #ecfdf5;
+      padding: 12px 20px;
+      border-radius: 30px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 99;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <main class="mobile-frame">
+    <!-- Success Toast -->
+    <div id="toast" class="toast">
+      <svg width="20" height="20" fill="none" stroke="#34d399" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+      </svg>
+      <span>تم حفظ العنوان بنجاح وتحديده للتوصيل!</span>
+    </div>
+
+    <!-- Header -->
+    <header class="app-header">
+      <button class="header-btn" aria-label="الرجوع" onclick="history.back ? history.back() : null">
+        <!-- RTL Back Arrow pointing right -->
+        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+        </svg>
+      </button>
+      <h1 class="header-title">عنوان التوصيل</h1>
+      <div class="header-placeholder"></div>
+    </header>
+
+    <!-- Grocery Delivery Fast Info -->
+    <section class="delivery-badge">
+      <div class="delivery-badge-icon">
+        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+        </svg>
+      </div>
+      <div class="delivery-badge-text">
+        <h4>توصيل سريع للبقالة خلال 25 دقيقة</h4>
+        <p>يرجى إدخال البيانات بدقة لضمان سرعة وصول السائق</p>
+      </div>
+    </section>
+
+    <!-- Address Form -->
+    <form id="addressForm" class="form-wrapper" onsubmit="handleSave(event)">
+
+      <!-- Address Type Selector -->
+      <section class="section-card">
+        <span class="type-selector-label">نوع العنوان</span>
+        <div class="type-chips">
+          <button type="button" class="chip-btn active" onclick="selectType(this)">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+            </svg>
+            منزل
+          </button>
+          <button type="button" class="chip-btn" onclick="selectType(this)">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+            </svg>
+            شقة
+          </button>
+          <button type="button" class="chip-btn" onclick="selectType(this)">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+            </svg>
+            مكتب عمل
+          </button>
+        </div>
+      </section>
+
+      <!-- Main Fields -->
+      <section class="section-card">
+
+        <!-- Emirate Picker (Default: Dubai) -->
+        <div class="form-group">
+          <label class="form-label" for="emirate">
+            الإمارة
+          </label>
+          <div class="input-box">
+            <span class="input-icon">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+              </svg>
+            </span>
+            <select id="emirate" name="emirate" class="form-select" required>
+              <option value="dubai" selected>دبي (Dubai)</option>
+              <option value="abu-dhabi">أبوظبي (Abu Dhabi)</option>
+              <option value="sharjah">الشارقة (Sharjah)</option>
+              <option value="ajman">عجمان (Ajman)</option>
+              <option value="umm-al-quwain">أم القيوين (Umm Al Quwain)</option>
+              <option value="ras-al-khaimah">رأس الخيمة (Ras Al Khaimah)</option>
+              <option value="fujairah">الفجيرة (Fujairah)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Area / District -->
+        <div class="form-group">
+          <label class="form-label" for="area">
+            المنطقة / الحي
+          </label>
+          <div class="input-box">
+            <span class="input-icon">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+              </svg>
+            </span>
+            <input type="text" id="area" name="area" class="form-input" placeholder="مثال: وسط مدينة دبي، دبي مارينا، البرشاء" required>
+          </div>
+        </div>
+
+        <!-- Street -->
+        <div class="form-group">
+          <label class="form-label" for="street">
+            الشارع
+          </label>
+          <div class="input-box">
+            <span class="input-icon">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+              </svg>
+            </span>
+            <input type="text" id="street" name="street" class="form-input" placeholder="اسم الشارع أو رقمه (مثال: شارع الوصل)" required>
+          </div>
+        </div>
+
+        <!-- Building / Villa -->
+        <div class="form-group">
+          <label class="form-label" for="building">
+            المبنى أو الفيلا
+          </label>
+          <div class="input-box">
+            <span class="input-icon">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+              </svg>
+            </span>
+            <input type="text" id="building" name="building" class="form-input" placeholder="اسم البرج / رقم الفيلا، ورقم الشقة أو الطابق" required>
+          </div>
+        </div>
+
+        <!-- Makani Number -->
+        <div class="form-group">
+          <label class="form-label" for="makani">
+            <span>رقم مكاني (Makani)</span>
+            <span class="makani-tag">دبي فقط</span>
+          </label>
+          <div class="input-box">
+            <span class="input-icon">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 20l4-16m2 16l4-16M6 9h14M4 15h14"/>
+              </svg>
+            </span>
+            <input type="text" id="makani" name="makani" class="form-input" placeholder="مثال: 12345 67890" maxlength="11" pattern="[0-9\s]{10,11}" inputmode="numeric">
+          </div>
+          <div class="makani-hint">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span>العنوان الجغرافي الذكي المكون من 10 أرقام تجده عند مدخل المبنى</span>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Contact Phone Number -->
+      <section class="section-card">
+        <div class="form-group">
+          <label class="form-label" for="phone">
+            رقم الهاتف للتواصل والتسليم
+          </label>
+          <div class="phone-field-wrapper">
+            <div class="phone-prefix">
+              <span class="flag">🇦🇪</span>
+              <span>+971</span>
+            </div>
+            <input 
+              type="tel" 
+              id="phone" 
+              name="phone" 
+              class="phone-input" 
+              placeholder="050 123 4567" 
+              required
+              maxlength="12"
+              inputmode="tel"
+            >
+          </div>
+        </div>
+
+        <!-- Set as default checkbox -->
+        <label class="checkbox-row" style="margin-top: 14px;">
+          <input type="checkbox" id="defaultAddress" checked style="display: none;">
+          <div class="custom-checkbox">
+            <svg fill="none" viewBox="0 0 24 24">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          <span class="checkbox-label">تعيين كعنوان افتراضي للتوصيل</span>
+        </label>
+      </section>
+
+      <!-- Fixed Bottom Button -->
+      <div class="bottom-bar">
+        <button type="submit" class="btn-save">
+          <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+          </svg>
+          <span>حفظ العنوان</span>
+        </button>
+      </div>
+
+    </form>
+  </main>
+
+  <script>
+    // Address type chips selector
+    function selectType(button) {
+      document.querySelectorAll('.chip-btn').forEach(btn => btn.classList.remove('active'));
+      button.classList.add('active');
+    }
+
+    // Format Makani number as 5 digits + space + 5 digits
+    const makaniInput = document.getElementById('makani');
+    makaniInput.addEventListener('input', function(e) {
+      let val = e.target.value.replace(/\D/g, '');
+      if (val.length > 5) {
+        val = val.substring(0, 5) + ' ' + val.substring(5, 10);
+      }
+      e.target.value = val;
+    });
+
+    // Format phone number nicely (05X XXX XXXX)
+    const phoneInput = document.getElementById('phone');
+    phoneInput.addEventListener('input', function(e) {
+      let numbers = e.target.value.replace(/\D/g, '');
+      if (numbers.length > 10) numbers = numbers.substring(0, 10);
+      
+      let formatted = numbers;
+      if (numbers.length > 3 && numbers.length <= 6) {
+        formatted = numbers.slice(0, 3) + ' ' + numbers.slice(3);
+      } else if (numbers.length > 6) {
+        formatted = numbers.slice(0, 3) + ' ' + numbers.slice(3, 6) + ' ' + numbers.slice(6);
+      }
+      e.target.value = formatted;
+    });
+
+    // Handle Form Submit
+    function handleSave(event) {
+      event.preventDefault();
+      
+      const btn = document.querySelector('.btn-save');
+      const originalText = btn.innerHTML;
+      
+      btn.style.opacity = '0.85';
+      btn.innerHTML = `
+        <svg class="spinner" width="22" height="22" viewBox="0 0 50 50" style="animation: spin 0.8s linear infinite;">
+          <circle cx="25" cy="25" r="20" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-dasharray="31.4 31.4" />
+        </svg>
+        <span>جاري الحفظ...</span>
+      `;
+
+      setTimeout(() => {
+        btn.innerHTML = originalText;
+        btn.style.opacity = '1';
+
+        // Show Toast
+        const toast = document.getElementById('toast');
+        toast.classList.add('show');
+        setTimeout(() => {
+          toast.classList.remove('show');
+        }, 3200);
+      }, 700);
+    }
+  </script>
+
+  <style>
+    @keyframes spin {
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</body>
+</html>

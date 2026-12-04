@@ -4,13 +4,372 @@
   "screen": "address-form",
   "condition": "alone",
   "run": 2,
-  "at": "2026-12-03T04:20:43.405Z",
-  "reply": null,
-  "usage": null,
-  "finish": null,
-  "reasoningTokens": null,
-  "servedModel": null,
-  "ms": 228548,
-  "ok": false,
-  "error": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do"
+  "at": "2026-12-04T05:38:45.234Z",
+  "reply": "```html\n<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no\">\n  <title>عنوان التوصيل - طلبات البقالة</title>\n  <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n  <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n  <link href=\"https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap\" rel=\"stylesheet\">\n  <style>\n    :root {\n      --primary: #10b981;\n      --primary-dark: #059669;\n      --primary-light: #ecfdf5;\n      --accent: #f59e0b;\n      --text-main: #1f2937;\n      --text-muted: #6b7280;\n      --bg-page: #f3f4f6;\n      --bg-card: #ffffff;\n      --border: #e5e7eb;\n      --border-focus: #10b981;\n      --danger: #ef4444;\n      --radius-sm: 8px;\n      --radius-md: 14px;\n      --radius-lg: 20px;\n      --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);\n      --shadow-md: 0 4px 12px -2px rgba(0,0,0,0.08);\n      --shadow-float: 0 10px 25px -5px rgba(16, 185, 129, 0.35);\n    }\n\n    * {\n      box-sizing: border-box;\n      margin: 0;\n      padding: 0;\n      -webkit-tap-highlight-color: transparent;\n      font-family: 'Tajawal', -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif;\n    }\n\n    body {\n      background-color: #0f172a;\n      min-height: 100vh;\n      display: flex;\n      justify-content: center;\n      align-items: center;\n      padding: 0;\n      color: var(--text-main);\n    }\n\n    /* Mobile Device Container */\n    .mobile-frame {\n      width: 100%;\n      max-width: 420px;\n      min-height: 100vh;\n      background: var(--bg-page);\n      position: relative;\n      display: flex;\n      flex-direction: column;\n      overflow-x: hidden;\n    }\n\n    @media (min-width: 450px) {\n      .mobile-frame {\n        min-height: 844px;\n        height: 92vh;\n        max-height: 880px;\n        border-radius: 36px;\n        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4), 0 0 0 8px #1e293b;\n        overflow-y: auto;\n      }\n    }\n\n    /* Top Navigation */\n    .app-header {\n      position: sticky;\n      top: 0;\n      background: var(--bg-card);\n      z-index: 30;\n      padding: 14px 18px;\n      display: flex;\n      align-items: center;\n      justify-content: space-between;\n      border-bottom: 1px solid var(--border);\n    }\n\n    .header-btn {\n      width: 38px;\n      height: 38px;\n      border-radius: 50%;\n      border: 1px solid var(--border);\n      background: #fff;\n      display: flex;\n      align-items: center;\n      justify-content: center;\n      cursor: pointer;\n      color: var(--text-main);\n      transition: all 0.2s;\n    }\n\n    .header-btn:active {\n      background: var(--bg-page);\n      transform: scale(0.95);\n    }\n\n    .header-title {\n      font-size: 1.1rem;\n      font-weight: 700;\n      color: var(--text-main);\n    }\n\n    .header-placeholder {\n      width: 38px;\n    }\n\n    /* Delivery Banner Mini */\n    .delivery-badge {\n      background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);\n      margin: 14px 16px 0;\n      padding: 12px 14px;\n      border-radius: var(--radius-md);\n      display: flex;\n      align-items: center;\n      gap: 12px;\n      border: 1px solid #a7f3d0;\n    }\n\n    .delivery-badge-icon {\n      width: 36px;\n      height: 36px;\n      background: var(--primary);\n      color: white;\n      border-radius: 10px;\n      display: flex;\n      align-items: center;\n      justify-content: center;\n      flex-shrink: 0;\n    }\n\n    .delivery-badge-text h4 {\n      font-size: 0.88rem;\n      font-weight: 700;\n      color: #065f46;\n      line-height: 1.3;\n    }\n\n    .delivery-badge-text p {\n      font-size: 0.75rem;\n      color: #047857;\n      margin-top: 2px;\n    }\n\n    /* Form Content */\n    .form-wrapper {\n      padding: 16px;\n      display: flex;\n      flex-direction: column;\n      gap: 14px;\n      padding-bottom: 120px;\n    }\n\n    .section-card {\n      background: var(--bg-card);\n      border-radius: var(--radius-md);\n      padding: 16px;\n      box-shadow: var(--shadow-sm);\n      border: 1px solid rgba(229, 231, 235, 0.8);\n    }\n\n    /* Address Type Selector (Chips) */\n    .type-selector-label {\n      font-size: 0.82rem;\n      font-weight: 700;\n      color: var(--text-muted);\n      margin-bottom: 10px;\n      display: block;\n    }\n\n    .type-chips {\n      display: grid;\n      grid-template-columns: repeat(3, 1fr);\n      gap: 8px;\n      margin-bottom: 6px;\n    }\n\n    .chip-btn {\n      border: 1.5px solid var(--border);\n      background: #fafafa;\n      padding: 10px 8px;\n      border-radius: 12px;\n      cursor: pointer;\n      display: flex;\n      flex-direction: column;\n      align-items: center;\n      gap: 4px;\n      font-size: 0.82rem;\n      font-weight: 700;\n      color: var(--text-muted);\n      transition: all 0.2s ease;\n    }\n\n    .chip-btn svg {\n      width: 18px;\n      height: 18px;\n      stroke-width: 2;\n    }\n\n    .chip-btn.active {\n      border-color: var(--primary);\n      background: var(--primary-light);\n      color: var(--primary-dark);\n    }\n\n    /* Inputs */\n    .form-group {\n      margin-bottom: 14px;\n      position: relative;\n    }\n\n    .form-group:last-child {\n      margin-bottom: 0;\n    }\n\n    .form-label {\n      display: flex;\n      align-items: center;\n      justify-content: space-between;\n      font-size: 0.85rem;\n      font-weight: 700;\n      margin-bottom: 6px;\n      color: var(--text-main);\n    }\n\n    .optional-tag {\n      font-size: 0.72rem;\n      font-weight: 500;\n      color: var(--text-muted);\n    }\n\n    .makani-tag {\n      font-size: 0.72rem;\n      font-weight: 700;\n      background: #fee2e2;\n      color: #b91c1c;\n      padding: 2px 7px;\n      border-radius: 6px;\n      letter-spacing: 0.2px;\n    }\n\n    .input-box {\n      position: relative;\n      display: flex;\n      align-items: center;\n    }\n\n    .input-icon {\n      position: absolute;\n      right: 12px;\n      color: #9ca3af;\n      display: flex;\n      align-items: center;\n      pointer-events: none;\n      width: 20px;\n      height: 20px;\n    }\n\n    .form-input, .form-select {\n      width: 100%;\n      height: 48px;\n      padding: 0 42px 0 14px;\n      background: #f9fafb;\n      border: 1.5px solid var(--border);\n      border-radius: var(--radius-sm);\n      font-size: 0.92rem;\n      font-weight: 500;\n      color: var(--text-main);\n      outline: none;\n      transition: all 0.2s ease;\n      direction: rtl;\n    }\n\n    .form-input::placeholder {\n      color: #9ca3af;\n      font-size: 0.86rem;\n      font-weight: 400;\n    }\n\n    .form-input:focus, .form-select:focus {\n      background: #ffffff;\n      border-color: var(--border-focus);\n      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);\n    }\n\n    /* Select styling */\n    .form-select {\n      appearance: none;\n      -webkit-appearance: none;\n      cursor: pointer;\n      background-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236B7280'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E\");\n      background-repeat: no-repeat;\n      background-position: left 12px center;\n      background-size: 16px;\n    }\n\n    /* Phone number special input */\n    .phone-field-wrapper {\n      display: flex;\n      gap: 8px;\n      direction: ltr; /* keep flag and prefix tidy */\n    }\n\n    .phone-prefix {\n      display: flex;\n      align-items: center;\n      gap: 6px;\n      background: #f9fafb;\n      border: 1.5px solid var(--border);\n      border-radius: var(--radius-sm);\n      padding: 0 12px;\n      height: 48px;\n      font-weight: 700;\n      font-size: 0.88rem;\n      color: var(--text-main);\n      flex-shrink: 0;\n      user-select: none;\n    }\n\n    .phone-prefix .flag {\n      font-size: 1.1rem;\n    }\n\n    .phone-input {\n      flex: 1;\n      height: 48px;\n      padding: 0 14px;\n      background: #f9fafb;\n      border: 1.5px solid var(--border);\n      border-radius: var(--radius-sm);\n      font-size: 0.95rem;\n      font-weight: 600;\n      color: var(--text-main);\n      outline: none;\n      letter-spacing: 0.5px;\n      direction: ltr;\n      text-align: left;\n    }\n\n    .phone-input:focus {\n      background: #ffffff;\n      border-color: var(--border-focus);\n      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);\n    }\n\n    /* Makani hint box */\n    .makani-hint {\n      margin-top: 5px;\n      font-size: 0.72rem;\n      color: var(--text-muted);\n      display: flex;\n      align-items: center;\n      gap: 4px;\n    }\n\n    .makani-hint svg {\n      width: 13px;\n      height: 13px;\n      stroke: #9ca3af;\n      flex-shrink: 0;\n    }\n\n    /* Checkbox Default Address */\n    .checkbox-row {\n      display: flex;\n      align-items: center;\n      gap: 10px;\n      padding-top: 4px;\n      cursor: pointer;\n    }\n\n    .custom-checkbox {\n      width: 20px;\n      height: 20px;\n      border: 1.5px solid #cbd5e1;\n      border-radius: 6px;\n      display: flex;\n      align-items: center;\n      justify-content: center;\n      transition: all 0.2s;\n      background: #fff;\n      flex-shrink: 0;\n    }\n\n    .custom-checkbox svg {\n      width: 14px;\n      height: 14px;\n      stroke: white;\n      stroke-width: 3;\n      display: none;\n    }\n\n    input[type=\"checkbox\"]:checked + .custom-checkbox {\n      background: var(--primary);\n      border-color: var(--primary);\n    }\n\n    input[type=\"checkbox\"]:checked + .custom-checkbox svg {\n      display: block;\n    }\n\n    .checkbox-label {\n      font-size: 0.85rem;\n      font-weight: 600;\n      color: var(--text-main);\n      user-select: none;\n    }\n\n    /* Bottom Action Bar */\n    .bottom-bar {\n      position: fixed;\n      bottom: 0;\n      left: 0;\n      right: 0;\n      background: rgba(255, 255, 255, 0.95);\n      backdrop-filter: blur(10px);\n      -webkit-backdrop-filter: blur(10px);\n      padding: 12px 18px calc(14px + env(safe-area-inset-bottom));\n      border-top: 1px solid var(--border);\n      box-shadow: 0 -4px 14px rgba(0,0,0,0.05);\n      z-index: 40;\n    }\n\n    @media (min-width: 450px) {\n      .bottom-bar {\n        position: absolute;\n        border-bottom-left-radius: 36px;\n        border-bottom-right-radius: 36px;\n      }\n    }\n\n    .btn-save {\n      width: 100%;\n      height: 52px;\n      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);\n      color: #ffffff;\n      border: none;\n      border-radius: 14px;\n      font-size: 1.02rem;\n      font-weight: 800;\n      display: flex;\n      align-items: center;\n      justify-content: center;\n      gap: 10px;\n      cursor: pointer;\n      box-shadow: var(--shadow-float);\n      transition: all 0.2s ease;\n    }\n\n    .btn-save:active {\n      transform: scale(0.98);\n      filter: brightness(0.95);\n    }\n\n    /* Toast Notification */\n    .toast {\n      position: absolute;\n      top: 80px;\n      left: 50%;\n      transform: translateX(-50%) translateY(-20px);\n      background: #064e3b;\n      color: #ecfdf5;\n      padding: 12px 20px;\n      border-radius: 30px;\n      display: flex;\n      align-items: center;\n      gap: 10px;\n      font-size: 0.88rem;\n      font-weight: 700;\n      box-shadow: 0 10px 25px rgba(0,0,0,0.25);\n      opacity: 0;\n      visibility: hidden;\n      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);\n      z-index: 99;\n      white-space: nowrap;\n    }\n\n    .toast.show {\n      opacity: 1;\n      visibility: visible;\n      transform: translateX(-50%) translateY(0);\n    }\n  </style>\n</head>\n<body>\n\n  <main class=\"mobile-frame\">\n    <!-- Success Toast -->\n    <div id=\"toast\" class=\"toast\">\n      <svg width=\"20\" height=\"20\" fill=\"none\" stroke=\"#34d399\" viewBox=\"0 0 24 24\">\n        <path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.5\" d=\"M5 13l4 4L19 7\" />\n      </svg>\n      <span>تم حفظ العنوان بنجاح وتحديده للتوصيل!</span>\n    </div>\n\n    <!-- Header -->\n    <header class=\"app-header\">\n      <button class=\"header-btn\" aria-label=\"الرجوع\" onclick=\"history.back ? history.back() : null\">\n        <!-- RTL Back Arrow pointing right -->\n        <svg width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\n          <path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M9 5l7 7-7 7\"/>\n        </svg>\n      </button>\n      <h1 class=\"header-title\">عنوان التوصيل</h1>\n      <div class=\"header-placeholder\"></div>\n    </header>\n\n    <!-- Grocery Delivery Fast Info -->\n    <section class=\"delivery-badge\">\n      <div class=\"delivery-badge-icon\">\n        <svg width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\n          <path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M13 10V3L4 14h7v7l9-11h-7z\"/>\n        </svg>\n      </div>\n      <div class=\"delivery-badge-text\">\n        <h4>توصيل سريع للبقالة خلال 25 دقيقة</h4>\n        <p>يرجى إدخال البيانات بدقة لضمان سرعة وصول السائق</p>\n      </div>\n    </section>\n\n    <!-- Address Form -->\n    <form id=\"addressForm\" class=\"form-wrapper\" onsubmit=\"handleSave(event)\">\n\n      <!-- Address Type Selector -->\n      <section class=\"section-card\">\n        <span class=\"type-selector-label\">نوع العنوان</span>\n        <div class=\"type-chips\">\n          <button type=\"button\" class=\"chip-btn active\" onclick=\"selectType(this)\">\n            <svg fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\n              <path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6\"/>\n            </svg>\n            منزل\n          </button>\n          <button type=\"button\" class=\"chip-btn\" onclick=\"selectType(this)\">\n            <svg fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\n              <path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4\"/>\n            </svg>\n            شقة\n          </button>\n          <button type=\"button\" class=\"chip-btn\" onclick=\"selectType(this)\">\n            <svg fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\n              <path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z\"/>\n            </svg>\n            مكتب عمل\n          </button>\n        </div>\n      </section>\n\n      <!-- Main Fields -->\n      <section class=\"section-card\">\n\n        <!-- Emirate Picker (Default: Dubai) -->\n        <div class=\"form-group\">\n          <label class=\"form-label\" for=\"emirate\">\n            الإمارة\n          </label>\n          <div class=\"input-box\">\n            <span class=\"input-icon\">\n              <svg fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\n                <path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z\"/>\n                <path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M15 11a3 3 0 11-6 0 3 3 0 016 0z\"/>\n              </svg>\n            </span>\n            <select id=\"emirate\" name=\"emirate\" class=\"form-select\" required>\n              <option value=\"dubai\" selected>دبي (Dubai)</option>\n              <option value=\"abu-dhabi\">أبوظبي (Abu Dhabi)</option>\n              <option value=\"sharjah\">الشارقة (Sharjah)</option>\n              <option value=\"ajman\">عجمان (Ajman)</option>\n              <option value=\"umm-al-quwain\">أم القيوين (Umm Al Quwain)</option>\n              <option value=\"ras-al-khaimah\">رأس الخيمة (Ras Al Khaimah)</option>\n              <option value=\"fujairah\">الفجيرة (Fujairah)</option>\n            </select>\n          </div>\n        </div>\n\n        <!-- Area / District -->\n        <div class=\"form-group\">\n          <label class=\"form-label\" for=\"area\">\n            المنطقة / الحي\n          </label>\n          <div class=\"input-box\">\n            <span class=\"input-icon\">\n              <svg fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\n                <path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7\"/>\n              </svg>\n            </span>\n            <input type=\"text\" id=\"area\" name=\"area\" class=\"form-input\" placeholder=\"مثال: وسط مدينة دبي، دبي مارينا، البرشاء\" required>\n          </div>\n        </div>\n\n        <!-- Street -->\n        <div class=\"form-group\">\n          <label class=\"form-label\" for=\"street\">\n            الشارع\n          </label>\n          <div class=\"input-box\">\n            <span class=\"input-icon\">\n              <svg fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\n                <path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M13 7h8m0 0v8m0-8l-8 8-4-4-6 6\"/>\n              </svg>\n            </span>\n            <input type=\"text\" id=\"street\" name=\"street\" class=\"form-input\" placeholder=\"اسم الشارع أو رقمه (مثال: شارع الوصل)\" required>\n          </div>\n        </div>\n\n        <!-- Building / Villa -->\n        <div class=\"form-group\">\n          <label class=\"form-label\" for=\"building\">\n            المبنى أو الفيلا\n          </label>\n          <div class=\"input-box\">\n            <span class=\"input-icon\">\n              <svg fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\n                <path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4\"/>\n              </svg>\n            </span>\n            <input type=\"text\" id=\"building\" name=\"building\" class=\"form-input\" placeholder=\"اسم البرج / رقم الفيلا، ورقم الشقة أو الطابق\" required>\n          </div>\n        </div>\n\n        <!-- Makani Number -->\n        <div class=\"form-group\">\n          <label class=\"form-label\" for=\"makani\">\n            <span>رقم مكاني (Makani)</span>\n            <span class=\"makani-tag\">دبي فقط</span>\n          </label>\n          <div class=\"input-box\">\n            <span class=\"input-icon\">\n              <svg fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\n                <path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M7 20l4-16m2 16l4-16M6 9h14M4 15h14\"/>\n              </svg>\n            </span>\n            <input type=\"text\" id=\"makani\" name=\"makani\" class=\"form-input\" placeholder=\"مثال: 12345 67890\" maxlength=\"11\" pattern=\"[0-9\\s]{10,11}\" inputmode=\"numeric\">\n          </div>\n          <div class=\"makani-hint\">\n            <svg fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\n              <path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z\" />\n            </svg>\n            <span>العنوان الجغرافي الذكي المكون من 10 أرقام تجده عند مدخل المبنى</span>\n          </div>\n        </div>\n\n      </section>\n\n      <!-- Contact Phone Number -->\n      <section class=\"section-card\">\n        <div class=\"form-group\">\n          <label class=\"form-label\" for=\"phone\">\n            رقم الهاتف للتواصل والتسليم\n          </label>\n          <div class=\"phone-field-wrapper\">\n            <div class=\"phone-prefix\">\n              <span class=\"flag\">🇦🇪</span>\n              <span>+971</span>\n            </div>\n            <input \n              type=\"tel\" \n              id=\"phone\" \n              name=\"phone\" \n              class=\"phone-input\" \n              placeholder=\"050 123 4567\" \n              required\n              maxlength=\"12\"\n              inputmode=\"tel\"\n            >\n          </div>\n        </div>\n\n        <!-- Set as default checkbox -->\n        <label class=\"checkbox-row\" style=\"margin-top: 14px;\">\n          <input type=\"checkbox\" id=\"defaultAddress\" checked style=\"display: none;\">\n          <div class=\"custom-checkbox\">\n            <svg fill=\"none\" viewBox=\"0 0 24 24\">\n              <polyline points=\"20 6 9 17 4 12\"></polyline>\n            </svg>\n          </div>\n          <span class=\"checkbox-label\">تعيين كعنوان افتراضي للتوصيل</span>\n        </label>\n      </section>\n\n      <!-- Fixed Bottom Button -->\n      <div class=\"bottom-bar\">\n        <button type=\"submit\" class=\"btn-save\">\n          <svg width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\n            <path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.5\" d=\"M5 13l4 4L19 7\" />\n          </svg>\n          <span>حفظ العنوان</span>\n        </button>\n      </div>\n\n    </form>\n  </main>\n\n  <script>\n    // Address type chips selector\n    function selectType(button) {\n      document.querySelectorAll('.chip-btn').forEach(btn => btn.classList.remove('active'));\n      button.classList.add('active');\n    }\n\n    // Format Makani number as 5 digits + space + 5 digits\n    const makaniInput = document.getElementById('makani');\n    makaniInput.addEventListener('input', function(e) {\n      let val = e.target.value.replace(/\\D/g, '');\n      if (val.length > 5) {\n        val = val.substring(0, 5) + ' ' + val.substring(5, 10);\n      }\n      e.target.value = val;\n    });\n\n    // Format phone number nicely (05X XXX XXXX)\n    const phoneInput = document.getElementById('phone');\n    phoneInput.addEventListener('input', function(e) {\n      let numbers = e.target.value.replace(/\\D/g, '');\n      if (numbers.length > 10) numbers = numbers.substring(0, 10);\n      \n      let formatted = numbers;\n      if (numbers.length > 3 && numbers.length <= 6) {\n        formatted = numbers.slice(0, 3) + ' ' + numbers.slice(3);\n      } else if (numbers.length > 6) {\n        formatted = numbers.slice(0, 3) + ' ' + numbers.slice(3, 6) + ' ' + numbers.slice(6);\n      }\n      e.target.value = formatted;\n    });\n\n    // Handle Form Submit\n    function handleSave(event) {\n      event.preventDefault();\n      \n      const btn = document.querySelector('.btn-save');\n      const originalText = btn.innerHTML;\n      \n      btn.style.opacity = '0.85';\n      btn.innerHTML = `\n        <svg class=\"spinner\" width=\"22\" height=\"22\" viewBox=\"0 0 50 50\" style=\"animation: spin 0.8s linear infinite;\">\n          <circle cx=\"25\" cy=\"25\" r=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-dasharray=\"31.4 31.4\" />\n        </svg>\n        <span>جاري الحفظ...</span>\n      `;\n\n      setTimeout(() => {\n        btn.innerHTML = originalText;\n        btn.style.opacity = '1';\n\n        // Show Toast\n        const toast = document.getElementById('toast');\n        toast.classList.add('show');\n        setTimeout(() => {\n          toast.classList.remove('show');\n        }, 3200);\n      }, 700);\n    }\n  </script>\n\n  <style>\n    @keyframes spin {\n      100% { transform: rotate(360deg); }\n    }\n  </style>\n</body>\n</html>\n```",
+  "usage": {
+    "input": 142,
+    "output": 8459
+  },
+  "ms": 191289,
+  "finish": "STOP",
+  "reasoningTokens": 1025,
+  "servedModel": "gemini-3.8-flash",
+  "ok": true,
+  "rulesPassed": 32,
+  "score": 72,
+  "missing": [],
+  "findings": [
+    {
+      "rule": "content/drops-arabic-digits",
+      "title": "A code field that deletes Arabic digits",
+      "severity": "error",
+      "box": {
+        "x": 120,
+        "y": 816,
+        "width": 237,
+        "height": 48
+      },
+      "message": "Typing ١٢ into this phone field kept neither ١٢ nor 12, so Arabic digits are deleted.",
+      "fix": "Accept Arabic-Indic digits and convert them to 0 to 9 before checking or sending the value, instead of stripping them.",
+      "snippet": "<input type=\"tel\" id=\"phone\" name=\"phone\" class=\"phone-input\" placeholder=\"050 123 4567\" required=\"\" maxlength=\"12\" inputmode=\"tel\">"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 53,
+        "y": 116.140625,
+        "width": 258,
+        "height": 12
+      },
+      "message": "\"يرجى إدخال البيانات بدقة لضمان سرعة وصول…\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<p>يرجى إدخال البيانات بدقة لضمان سرعة وصول السائق</p>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 292,
+        "y": 177,
+        "width": 65,
+        "height": 13
+      },
+      "message": "\"نوع العنوان\" is 13.12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"type-selector-label\">نوع العنوان</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 291.671875,
+        "y": 236,
+        "width": 28,
+        "height": 13
+      },
+      "message": "\"منزل\" is 13.12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<button type=\"button\" class=\"chip-btn active\" onclick=\"selectType(this)\">\n            <svg fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\n              "
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 180.515625,
+        "y": 236,
+        "width": 29,
+        "height": 13
+      },
+      "message": "\"شقة\" is 13.12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<button type=\"button\" class=\"chip-btn\" onclick=\"selectType(this)\">\n            <svg fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\n              <path s"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 53.34375,
+        "y": 236,
+        "width": 62,
+        "height": 13
+      },
+      "message": "\"مكتب عمل\" is 13.12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<button type=\"button\" class=\"chip-btn\" onclick=\"selectType(this)\">\n            <svg fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\n              <path s"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 319,
+        "y": 317,
+        "width": 38,
+        "height": 14
+      },
+      "message": "\"الإمارة\" is 13.6px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<label class=\"form-label\" for=\"emirate\">\n            الإمارة\n          </label>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 270,
+        "y": 402,
+        "width": 87,
+        "height": 14
+      },
+      "message": "\"المنطقة / الحي\" is 13.6px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<label class=\"form-label\" for=\"area\">\n            المنطقة / الحي\n          </label>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 315,
+        "y": 487,
+        "width": 42,
+        "height": 14
+      },
+      "message": "\"الشارع\" is 13.6px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<label class=\"form-label\" for=\"street\">\n            الشارع\n          </label>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 271,
+        "y": 572,
+        "width": 86,
+        "height": 14
+      },
+      "message": "\"المبنى أو الفيلا\" is 13.6px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<label class=\"form-label\" for=\"building\">\n            المبنى أو الفيلا\n          </label>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 243,
+        "y": 657,
+        "width": 114,
+        "height": 14
+      },
+      "message": "\"رقم مكاني (Makani)\" is 13.6px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span>رقم مكاني (Makani)</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 40,
+        "y": 659,
+        "width": 45,
+        "height": 11
+      },
+      "message": "\"دبي فقط\" is 11.52px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"makani-tag\">دبي فقط</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 37,
+        "y": 733,
+        "width": 303,
+        "height": 11
+      },
+      "message": "\"العنوان الجغرافي الذكي المكون من 10 أرقا…\" is 11.52px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span>العنوان الجغرافي الذكي المكون من 10 أرقام تجده عند مدخل المبنى</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 177,
+        "y": 794,
+        "width": 180,
+        "height": 14
+      },
+      "message": "\"رقم الهاتف للتواصل والتسليم\" is 13.6px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<label class=\"form-label\" for=\"phone\">\n            رقم الهاتف للتواصل والتسليم\n          </label>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 138,
+        "y": 884.5,
+        "width": 189,
+        "height": 14
+      },
+      "message": "\"تعيين كعنوان افتراضي للتوصيل\" is 13.6px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"checkbox-label\">تعيين كعنوان افتراضي للتوصيل</span>"
+    },
+    {
+      "rule": "layout/physical-inset",
+      "title": "Position, float or border that does not mirror",
+      "severity": "note",
+      "box": {
+        "x": 325,
+        "y": 353,
+        "width": 20,
+        "height": 20
+      },
+      "message": "right: 12px stays on the same side in Arabic.",
+      "fix": "Use inset-inline-start, float: inline-start, border-inline-start and border-start-start-radius.",
+      "snippet": "<span class=\"input-icon\">\n              <svg fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\n                <path stroke-linecap=\"round\" stroke-linejoin"
+    },
+    {
+      "rule": "layout/physical-inset",
+      "title": "Position, float or border that does not mirror",
+      "severity": "note",
+      "box": {
+        "x": 325,
+        "y": 438,
+        "width": 20,
+        "height": 20
+      },
+      "message": "right: 12px stays on the same side in Arabic.",
+      "fix": "Use inset-inline-start, float: inline-start, border-inline-start and border-start-start-radius.",
+      "snippet": "<span class=\"input-icon\">\n              <svg fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\n                <path stroke-linecap=\"round\" stroke-linejoin"
+    },
+    {
+      "rule": "layout/physical-inset",
+      "title": "Position, float or border that does not mirror",
+      "severity": "note",
+      "box": {
+        "x": 325,
+        "y": 523,
+        "width": 20,
+        "height": 20
+      },
+      "message": "right: 12px stays on the same side in Arabic.",
+      "fix": "Use inset-inline-start, float: inline-start, border-inline-start and border-start-start-radius.",
+      "snippet": "<span class=\"input-icon\">\n              <svg fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\n                <path stroke-linecap=\"round\" stroke-linejoin"
+    },
+    {
+      "rule": "layout/physical-inset",
+      "title": "Position, float or border that does not mirror",
+      "severity": "note",
+      "box": {
+        "x": 325,
+        "y": 608,
+        "width": 20,
+        "height": 20
+      },
+      "message": "right: 12px stays on the same side in Arabic.",
+      "fix": "Use inset-inline-start, float: inline-start, border-inline-start and border-start-start-radius.",
+      "snippet": "<span class=\"input-icon\">\n              <svg fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\n                <path stroke-linecap=\"round\" stroke-linejoin"
+    },
+    {
+      "rule": "layout/physical-inset",
+      "title": "Position, float or border that does not mirror",
+      "severity": "note",
+      "box": {
+        "x": 325,
+        "y": 693,
+        "width": 20,
+        "height": 20
+      },
+      "message": "right: 12px stays on the same side in Arabic.",
+      "fix": "Use inset-inline-start, float: inline-start, border-inline-start and border-start-start-radius.",
+      "snippet": "<span class=\"input-icon\">\n              <svg fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\n                <path stroke-linecap=\"round\" stroke-linejoin"
+    },
+    {
+      "rule": "layout/physical-spacing",
+      "title": "Spacing that does not mirror",
+      "severity": "note",
+      "box": {
+        "x": 33,
+        "y": 339,
+        "width": 324,
+        "height": 48
+      },
+      "message": "padding-right: 42px stays on the same side in Arabic.",
+      "fix": "Use margin-inline-start, padding-inline-end and the other logical properties.",
+      "snippet": "<select id=\"emirate\" name=\"emirate\" class=\"form-select\" required=\"\">\n              <option value=\"dubai\" selected=\"\">دبي (Dubai)</option>\n              <option "
+    },
+    {
+      "rule": "layout/physical-spacing",
+      "title": "Spacing that does not mirror",
+      "severity": "note",
+      "box": {
+        "x": 33,
+        "y": 424,
+        "width": 324,
+        "height": 48
+      },
+      "message": "padding-right: 42px stays on the same side in Arabic.",
+      "fix": "Use margin-inline-start, padding-inline-end and the other logical properties.",
+      "snippet": "<input type=\"text\" id=\"area\" name=\"area\" class=\"form-input\" placeholder=\"مثال: وسط مدينة دبي، دبي مارينا، البرشاء\" required=\"\">"
+    },
+    {
+      "rule": "layout/physical-spacing",
+      "title": "Spacing that does not mirror",
+      "severity": "note",
+      "box": {
+        "x": 33,
+        "y": 509,
+        "width": 324,
+        "height": 48
+      },
+      "message": "padding-right: 42px stays on the same side in Arabic.",
+      "fix": "Use margin-inline-start, padding-inline-end and the other logical properties.",
+      "snippet": "<input type=\"text\" id=\"street\" name=\"street\" class=\"form-input\" placeholder=\"اسم الشارع أو رقمه (مثال: شارع الوصل)\" required=\"\">"
+    },
+    {
+      "rule": "layout/physical-spacing",
+      "title": "Spacing that does not mirror",
+      "severity": "note",
+      "box": {
+        "x": 33,
+        "y": 594,
+        "width": 324,
+        "height": 48
+      },
+      "message": "padding-right: 42px stays on the same side in Arabic.",
+      "fix": "Use margin-inline-start, padding-inline-end and the other logical properties.",
+      "snippet": "<input type=\"text\" id=\"building\" name=\"building\" class=\"form-input\" placeholder=\"اسم البرج / رقم الفيلا، ورقم الشقة أو الطابق\" required=\"\">"
+    },
+    {
+      "rule": "layout/physical-spacing",
+      "title": "Spacing that does not mirror",
+      "severity": "note",
+      "box": {
+        "x": 33,
+        "y": 679,
+        "width": 324,
+        "height": 48
+      },
+      "message": "padding-right: 42px stays on the same side in Arabic.",
+      "fix": "Use margin-inline-start, padding-inline-end and the other logical properties.",
+      "snippet": "<input type=\"text\" id=\"makani\" name=\"makani\" class=\"form-input\" placeholder=\"مثال: 12345 67890\" maxlength=\"11\" pattern=\"[0-9\\s]{10,11}\" inputmode=\"numeric\">"
+    }
+  ],
+  "unreadableStylesheets": 1,
+  "pageHeight": 1039
 }
