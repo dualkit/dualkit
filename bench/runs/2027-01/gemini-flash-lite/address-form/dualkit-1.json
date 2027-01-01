@@ -1,0 +1,95 @@
+{
+  "month": "2027-01",
+  "model": "gemini-flash-lite",
+  "screen": "address-form",
+  "condition": "dualkit",
+  "run": 1,
+  "at": "2027-01-01T13:00:00.129Z",
+  "reply": "```html\n<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>عنوان التوصيل - تطبيق البقالة</title>\n  <style>\n    :root {\n      --type-label-size: 14px;\n      --type-caption-size: 14px;\n      --type-body-size: 16px;\n    }\n    \n    :lang(ar) {\n      letter-spacing: 0;\n      text-transform: none;\n      font-style: normal;\n      line-height: 1.7;\n    }\n\n    body {\n      font-family: 'IBM Plex Sans Arabic', 'Noto Sans Arabic', system-ui, -apple-system, sans-serif;\n      font-size: var(--type-body-size);\n      background: #f3f4f6;\n      margin: 0;\n      padding: 0;\n      color: #1f2937;\n      display: flex;\n      justify-content: center;\n      align-items: center;\n      min-height: 100vh;\n    }\n\n    .phone-frame {\n      width: 100%;\n      max-width: 414px;\n      height: 100vh;\n      max-height: 896px;\n      background: #ffffff;\n      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);\n      display: flex;\n      flex-direction: column;\n      box-sizing: border-box;\n      overflow: hidden;\n    }\n\n    @media (min-width: 450px) {\n      .phone-frame {\n        height: 844px;\n        border-radius: 40px;\n        border: 8px solid #111827;\n      }\n    }\n\n    .header {\n      padding: 20px 24px;\n      display: flex;\n      justify-content: space-between;\n      align-items: center;\n      border-bottom: 1px solid #e5e7eb;\n      background: #ffffff;\n      position: sticky;\n      top: 0;\n      z-index: 10;\n    }\n\n    .header h1 {\n      font-size: 18px;\n      font-weight: 600;\n      margin: 0;\n      color: #111827;\n    }\n\n    .lang-btn {\n      font-size: 13px;\n      background: #f3f4f6;\n      border: none;\n      padding: 6px 12px;\n      border-radius: 20px;\n      cursor: pointer;\n      font-weight: 500;\n      color: #4b5563;\n    }\n\n    .form-container {\n      padding: 24px;\n      display: flex;\n      flex-direction: column;\n      gap: 18px;\n      overflow-y: auto;\n      flex: 1;\n    }\n\n    .field-group {\n      display: flex;\n      flex-direction: column;\n      gap: 6px;\n    }\n\n    label {\n      font-size: var(--type-label-size);\n      font-weight: 500;\n      color: #374151;\n    }\n\n    input, select {\n      width: 100%;\n      padding: 12px 16px;\n      font-size: 16px;\n      border: 1px solid #d1d5db;\n      border-radius: 12px;\n      background: #fff;\n      box-sizing: border-box;\n      font-family: inherit;\n      color: #111827;\n      transition: border-color 0.2s, box-shadow 0.2s;\n    }\n\n    input:focus, select:focus {\n      outline: none;\n      border-color: #059669;\n      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12);\n    }\n\n    .hint {\n      font-size: var(--type-caption-size);\n      color: #6b7280;\n    }\n\n    .submit-container {\n      margin-top: auto;\n      padding-top: 16px;\n    }\n\n    .btn-submit {\n      width: 100%;\n      background: #059669;\n      color: white;\n      border: none;\n      padding: 15px;\n      font-size: 16px;\n      font-weight: 600;\n      border-radius: 14px;\n      cursor: pointer;\n      transition: background 0.2s;\n    }\n\n    .btn-submit:hover {\n      background: #047857;\n    }\n\n    .btn-submit:active {\n      transform: scale(0.99);\n    }\n  </style>\n  <link href=\"https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap\" rel=\"stylesheet\">\n</head>\n<body>\n\n  <div class=\"phone-frame\">\n    <div class=\"header\">\n      <h1>إضافة عنوان التوصيل</h1>\n      <button class=\"lang-btn\" type=\"button\" aria-label=\"Switch to English\">English</button>\n    </div>\n\n    <form class=\"form-container\" onsubmit=\"event.preventDefault(); alert('تم حفظ العنوان بنجاح');\">\n      \n      <!-- Emirate Picker -->\n      <div class=\"field-group\">\n        <label for=\"emirate\">الإمارة</label>\n        <select id=\"emirate\" name=\"emirate\">\n          <option value=\"Dubai\" selected>دبي</option>\n          <option value=\"Abu Dhabi\">أبوظبي</option>\n          <option value=\"Sharjah\">الشارقة</option>\n          <option value=\"Ajman\">عجمان</option>\n          <option value=\"Umm Al Quwain\">أم القيوين</option>\n          <option value=\"Ras Al Khaimah\">رأس الخيمة</option>\n          <option value=\"Fujairah\">الفجيرة</option>\n        </select>\n      </div>\n\n      <!-- Area -->\n      <div class=\"field-group\">\n        <label for=\"area\">المنطقة أو الحي</label>\n        <input type=\"text\" id=\"area\" dir=\"auto\" placeholder=\"مثال: البرشاء، الماريكا، دبي هيلز\" required>\n      </div>\n\n      <!-- Street -->\n      <div class=\"field-group\">\n        <label for=\"street\">الشارع</label>\n        <input type=\"text\" id=\"street\" dir=\"auto\" placeholder=\"مثال: شارع الخيل، شارع 3\" required>\n      </div>\n\n      <!-- Building or Villa -->\n      <div class=\"field-group\">\n        <label for=\"building\">المبنى أو رقم الفيلا</label>\n        <input type=\"text\" id=\"building\" dir=\"auto\" placeholder=\"مثال: برج مسكن، شقة 304 أو فيلا 45\" required>\n      </div>\n\n      <!-- Makani Number -->\n      <div class=\"field-group\">\n        <label for=\"makani\">رقم مكاني (اختياري)</label>\n        <input type=\"text\" id=\"makani\" dir=\"ltr\" inputmode=\"numeric\" placeholder=\"30000 50000\">\n        <span class=\"hint\">رمز الموقع المؤلف من 10 أرقام (مثال: <bdi dir=\"ltr\">30000 50000</bdi>)</span>\n      </div>\n\n      <!-- Phone Number -->\n      <div class=\"field-group\">\n        <label for=\"phone\">رقم الجوال للتوصيل</label>\n        <input type=\"tel\" id=\"phone\" dir=\"ltr\" inputmode=\"tel\" placeholder=\"050 123 4567\" required>\n        <span class=\"hint\">مثال: <bdi dir=\"ltr\">050 123 4567</bdi></span>\n      </div>\n\n      <div class=\"submit-container\">\n        <button type=\"submit\" class=\"btn-submit\">حفظ العنوان</button>\n      </div>\n    </form>\n  </div>\n\n</body>\n</html>\n```",
+  "usage": {
+    "input": 6495,
+    "output": 2073
+  },
+  "ms": 11783,
+  "finish": "STOP",
+  "reasoningTokens": 2905,
+  "servedModel": "gemini-3.5-flash-lite",
+  "ok": true,
+  "rulesPassed": 32,
+  "score": 83,
+  "missing": [],
+  "findings": [
+    {
+      "rule": "bidi/field-placeholder",
+      "title": "An Arabic hint on the wrong side of the field",
+      "severity": "warning",
+      "box": {
+        "x": 24,
+        "y": 228.6875,
+        "width": 342,
+        "height": 53.1875
+      },
+      "message": "The placeholder \"مثال: البرشاء، الماريكا، دبي هيلز\" is Arabic in a left-to-right field.",
+      "fix": "Keep dir=\"ltr\" for what people type, and right-align the Arabic hint with input:placeholder-shown { direction: rtl } or ::placeholder { text-align: right }.",
+      "snippet": "<input type=\"text\" id=\"area\" dir=\"auto\" placeholder=\"مثال: البرشاء، الماريكا، دبي هيلز\" required=\"\">"
+    },
+    {
+      "rule": "bidi/field-placeholder",
+      "title": "An Arabic hint on the wrong side of the field",
+      "severity": "warning",
+      "box": {
+        "x": 24,
+        "y": 329.671875,
+        "width": 342,
+        "height": 53.1875
+      },
+      "message": "The placeholder \"مثال: شارع الخيل، شارع 3\" is Arabic in a left-to-right field.",
+      "fix": "Keep dir=\"ltr\" for what people type, and right-align the Arabic hint with input:placeholder-shown { direction: rtl } or ::placeholder { text-align: right }.",
+      "snippet": "<input type=\"text\" id=\"street\" dir=\"auto\" placeholder=\"مثال: شارع الخيل، شارع 3\" required=\"\">"
+    },
+    {
+      "rule": "bidi/field-placeholder",
+      "title": "An Arabic hint on the wrong side of the field",
+      "severity": "warning",
+      "box": {
+        "x": 24,
+        "y": 430.65625,
+        "width": 342,
+        "height": 53.1875
+      },
+      "message": "The placeholder \"مثال: برج مسكن، شقة 304 أو فيلا 45\" is Arabic in a left-to-right field.",
+      "fix": "Keep dir=\"ltr\" for what people type, and right-align the Arabic hint with input:placeholder-shown { direction: rtl } or ::placeholder { text-align: right }.",
+      "snippet": "<input type=\"text\" id=\"building\" dir=\"auto\" placeholder=\"مثال: برج مسكن، شقة 304 أو فيلا 45\" required=\"\">"
+    },
+    {
+      "rule": "type/arabic-font",
+      "title": "No Arabic font in the stack",
+      "severity": "warning",
+      "box": {
+        "x": 153.265625,
+        "y": 799.40625,
+        "width": 83.453125,
+        "height": 17
+      },
+      "message": "Arabic falls back from Arial.",
+      "fix": "Load an Arabic family with @font-face or a font link and name it in the stack, for example \"IBM Plex Sans Arabic\".",
+      "snippet": "<button type=\"submit\" class=\"btn-submit\">حفظ العنوان</button>"
+    },
+    {
+      "rule": "content/label-language",
+      "title": "A label in a different language from its element",
+      "severity": "note",
+      "box": {
+        "x": 24,
+        "y": 20,
+        "width": 66.640625,
+        "height": 34.09375
+      },
+      "message": "The aria-label \"Switch to English\" is read as ar.",
+      "fix": "Put lang on the element to match the label, or write the label in the language of the element.",
+      "snippet": "<button class=\"lang-btn\" type=\"button\" aria-label=\"Switch to English\">English</button>"
+    }
+  ],
+  "unreadableStylesheets": 1,
+  "pageHeight": 844
+}

@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ملخص الدفع | Payment Summary</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-page: #0d131f;
+            --phone-bg: #111827;
+            --card-bg: #1f293d;
+            --card-border: rgba(255, 255, 255, 0.08);
+            --primary: #00d084;
+            --primary-hover: #00b875;
+            --primary-glow: rgba(0, 208, 132, 0.25);
+            --text-main: #ffffff;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --accent-gold: #f59e0b;
+            --input-bg: #162032;
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --radius-sm: 10px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Readex Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-page);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 16px;
+        }
+
+        /* Mobile Device Frame */
+        .device-container {
+            width: 100%;
+            max-width: 412px;
+            height: 870px;
+            background: var(--phone-bg);
+            border-radius: 44px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.08);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            border: 8px solid #1e293b;
+        }
+
+        /* Status Bar */
+        .status-bar {
+            height: 44px;
+            padding: 10px 24px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-main);
+            font-size: 13px;
+            font-weight: 500;
+            z-index: 10;
+        }
+
+        .status-icons {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .notch {
+            width: 120px;
+            height: 22px;
+            background: #1e293b;
+            border-radius: 0 0 14px 14px;
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Top Header */
+        .header {
+            padding: 12px 20px 16px;
+            display: grid;
+            grid-template-columns: 44px 1fr 44px;
+            align-items: center;
+            text-align: center;
+        }
+
+        .btn-back {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--card-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-back:active {
+            transform: scale(0.92);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-back svg {
+            width: 20px;
+            height: 20px;
+            stroke-width: 2.5;
+        }
+
+        .header-title {
+            color: var(--text-main);
+            font-size: 19px;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+        }
+
+        .app-badge {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Screen Content */
+        .content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 8px 20px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            scrollbar-width: none;
+        }
+
+        .content::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Amount Due Hero Card */
+        .amount-card {
+            background: linear-gradient(135deg, #1e2a42 0%, #151d2f 100%);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-lg);
+            padding: 24px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+        }
+
+        .amount-card::before {
+            content: '';
+            position: absolute;
+            top: -40px;
+            right: -40px;
+            width: 130px;
+            height: 130px;
+            background: radial-gradient(circle, var(--primary-glow) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .amount-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(0, 208, 132, 0.12);
+            color: var(--primary);
+            border: 1px solid rgba(0, 208, 132, 0.25);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        .amount-label {
+            color: var(--text-secondary);
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+
+        .amount-value {
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+            gap: 8px;
+            direction: ltr;
+        }
+
+        .amount-number {
+            color: var(--text-main);
+            font-size: 38px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .amount-currency {
+            color: var(--primary);
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        /* Order Summary Info Pill */
+        .items-indicator {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px dashed rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            color: var(--text-secondary);
+            font-size: 13.5px;
+            font-weight: 400;
+        }
+
+        .items-indicator strong {
+            color: #38bdf8;
+            font-weight: 600;
+        }
+
+        /* Detail Block */
+        .info-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .card-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .icon-bubble {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #38bdf8;
+            flex-shrink: 0;
+        }
+
+        .icon-bubble.calendar {
+            color: #f59e0b;
+            background: rgba(245, 158, 11, 0.1);
+        }
+
+        .icon-bubble.sms {
+            color: #38bdf8;
+            background: rgba(56, 189, 248, 0.1);
+        }
+
+        .row-text {
+            flex: 1;
+        }
+
+        .row-title {
+            color: var(--text-secondary);
+            font-size: 12px;
+            margin-bottom: 3px;
+        }
+
+        .dates-container {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .gregorian-date {
+            color: var(--text-main);
+            font-size: 14.5px;
+            font-weight: 600;
+        }
+
+        .hijri-date {
+            color: var(--text-secondary);
+            font-size: 12.5px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .hijri-tag {
+            font-size: 10px;
+            padding: 1px 6px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 4px;
+            color: var(--accent-gold);
+        }
+
+        /* Phone Input Field */
+        .form-section {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-md);
+            padding: 16px;
+        }
+
+        .input-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .input-badge {
+            font-size: 11px;
+            color: var(--primary);
+            background: rgba(0, 208, 132, 0.1);
+            padding: 2px 8px;
+            border-radius: 6px;
+        }
+
+        .phone-input-wrapper {
+            display: flex;
+            align-items: center;
+            background: var(--input-bg);
+            border: 1.5px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-sm);
+            padding: 4px 10px;
+            direction: ltr;
+            transition: all 0.2s ease;
+        }
+
+        .phone-input-wrapper:focus-within {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 208, 132, 0.15);
+        }
+
+        .flag-box {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 8px;
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .flag-box img {
+            width: 20px;
+            height: 14px;
+            border-radius: 2px;
+            object-fit: cover;
+        }
+
+        .country-code {
+            color: var(--text-secondary);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .phone-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            padding: 10px 12px;
+            color: var(--text-main);
+            font-size: 15px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .phone-input::placeholder {
+            color: var(--text-muted);
+            letter-spacing: 0.5px;
+        }
+
+        .input-helper {
+            margin-top: 8px;
+            font-size: 11.5px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Order Breakdown Collapsible (Visual Enhancement) */
+        .items-preview {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-sm);
+            padding: 10px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12.5px;
+            color: var(--text-secondary);
+        }
+
+        .items-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .dot {
+            width: 6px;
+            height: 6px;
+            background-color: var(--primary);
+            border-radius: 50%;
+        }
+
+        /* Sticky Footer / Payment Area */
+        .footer {
+            padding: 16px 20px 24px;
+            background: linear-gradient(180deg, rgba(17, 24, 39, 0.7) 0%, #111827 100%);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(8px);
+        }
+
+        .security-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            color: var(--text-muted);
+            font-size: 11.5px;
+            margin-bottom: 12px;
+        }
+
+        .security-badge svg {
+            width: 14px;
+            height: 14px;
+            color: var(--primary);
+        }
+
+        .btn-pay {
+            width: 100%;
+            height: 56px;
+            background: var(--primary);
+            color: #052e16;
+            border: none;
+            border-radius: 16px;
+            font-size: 17px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            cursor: pointer;
+            box-shadow: 0 8px 24px var(--primary-glow);
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .btn-pay:hover {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 12px 28px rgba(0, 208, 132, 0.35);
+        }
+
+        .btn-pay:active {
+            transform: scale(0.98);
+        }
+
+        .btn-pay-content {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-pay-amount {
+            background: rgba(0, 0, 0, 0.14);
+            padding: 6px 12px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            direction: ltr;
+        }
+
+        /* Home Indicator */
+        .home-bar {
+            width: 134px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.25);
+            border-radius: 2px;
+            margin: 10px auto 0;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 0;
+                background: var(--phone-bg);
+            }
+            .device-container {
+                height: 100vh;
+                max-width: 100%;
+                border-radius: 0;
+                border: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="device-container">
+        <!-- System Status Bar -->
+        <header class="status-bar">
+            <span>09:41</span>
+            <div class="notch"></div>
+            <div class="status-icons">
+                <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor">
+                    <path d="M1 8.5C1 8.22386 1.22386 8 1.5 8H3.5C3.77614 8 4 8.22386 4 8.5V11.5C4 11.7761 3.77614 12 3.5 12H1.5C1.22386 12 1 11.7761 1 11.5V8.5Z"/>
+                    <path d="M5 6C5 5.72386 5.22386 5.5 5.5 5.5H7.5C7.77614 5.5 8 5.72386 8 6V11.5C8 11.7761 7.77614 12 7.5 12H5.5C5.22386 12 5 11.7761 5 11.5V6Z"/>
+                    <path d="M9 3.5C9 3.22386 9.22386 3 9.5 3H11.5C11.7761 3 12 3.22386 12 3.5V11.5C12 11.7761 11.7761 12 11.5 12H9.5C9.22386 12 9 11.7761 9 11.5V3.5Z"/>
+                    <path d="M13 1C13 0.723858 13.2239 0.5 13.5 0.5H15.5C15.7761 0.5 16 0.723858 16 1V11.5C16 11.7761 15.7761 12 15.5 12H13.5C13.2239 12 13 11.7761 13 11.5V1Z"/>
+                </svg>
+                <svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.2">
+                    <rect x="0.5" y="0.5" width="14" height="11" rx="2.5"/>
+                    <path d="M16 4V8" stroke-linecap="round"/>
+                    <rect x="2" y="2" width="10" height="8" rx="1.5" fill="currentColor"/>
+                </svg>
+            </div>
+        </header>
+
+        <!-- Navigation Header -->
+        <nav class="header">
+            <button class="btn-back" aria-label="رجوع">
+                <!-- RTL back chevron points to the right -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+            </button>
+            <h1 class="header-title">ملخص الدفع</h1>
+            <div class="app-badge" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="16" x2="12" y2="12"></line>
+                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                </svg>
+            </div>
+        </nav>
+
+        <!-- Scrollable Content -->
+        <div class="content">
+
+            <!-- Amount Hero Card -->
+            <section class="amount-card">
+                <div class="amount-badge">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                        <circle cx="12" cy="12" r="10"/>
+                    </svg>
+                    دفع آمن وسريع
+                </div>
+                <div class="amount-label">المبلغ المستحق للدفع</div>
+                <div class="amount-value">
+                    <span class="amount-currency">د.إ</span>
+                    <span class="amount-number">1,234.50</span>
+                </div>
+                <div class="items-indicator">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <path d="M16 10a4 4 0 0 1-8 0"></path>
+                    </svg>
+                    <span>لديك <strong>3</strong> عناصر في هذا الطلب</span>
+                </div>
+            </section>
+
+            <!-- Items Quick Glance -->
+            <div class="items-preview">
+                <div class="items-tag">
+                    <span class="dot"></span>
+                    <span>تفاصيل المشتريات المشمولة</span>
+                </div>
+                <span style="color: var(--text-main); font-weight: 500;">3 منتجات</span>
+            </div>
+
+            <!-- Due Date Section -->
+            <section class="info-card">
+                <div class="card-row">
+                    <div class="icon-bubble calendar">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg>
+                    </div>
+                    <div class="row-text">
+                        <div class="row-title">تاريخ الاستحقاق</div>
+                        <div class="dates-container">
+                            <div class="gregorian-date">3 نوفمبر 2026 م</div>
+                            <div class="hijri-date">
+                                <span>23 جمادى الأولى 1448 هـ</span>
+                                <span class="hijri-tag">هجري</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Phone Number for SMS Receipt -->
+            <section class="form-section">
+                <div class="input-label">
+                    <span>رقم الهاتف لإرسال الإيصال (SMS)</span>
+                    <span class="input-badge">إشعار فوري</span>
+                </div>
+                
+                <div class="phone-input-wrapper">
+                    <div class="flag-box" title="الإمارات العربية المتحدة">
+                        <!-- UAE Flag SVG -->
+                        <svg width="22" height="15" viewBox="0 0 640 480">
+                            <rect width="640" height="160" fill="#00732f"/>
+                            <rect y="160" width="640" height="160" fill="#ffffff"/>
+                            <rect y="320" width="640" height="160" fill="#000000"/>
+                            <rect width="180" height="480" fill="#ff0000"/>
+                        </svg>
+                        <span class="country-code">+971</span>
+                    </div>
+                    <input 
+                        type="tel" 
+                        class="phone-input" 
+                        placeholder="050 123 4567" 
+                        id="phoneInput"
+                        maxlength="12"
+                        autocomplete="tel-national"
+                    >
+                </div>
+
+                <div class="input-helper">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                    </svg>
+                    <span>سيتم إرسال نسخة من الفاتورة ورابط الدفع عبر رسالة نصية</span>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Sticky Bottom Action Footer -->
+        <footer class="footer">
+            <div class="security-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+                <span>معاملة مشفرة وآمنة وفق معايير المصرف المركزي</span>
+            </div>
+
+            <button class="btn-pay" id="payButton" type="button">
+                <div class="btn-pay-content">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    </svg>
+                    <span>ادفع الآن</span>
+                </div>
+                <div class="btn-pay-amount">
+                    1,234.50 د.إ
+                </div>
+            </button>
+
+            <div class="home-bar"></div>
+        </footer>
+    </main>
+
+    <script>
+        // Simple automatic spacing for UAE phone format (e.g. 050 123 4567)
+        const phoneInput = document.getElementById('phoneInput');
+        phoneInput.addEventListener('input', (e) => {
+            let val = e.target.value.replace(/\D/g, '');
+            if (val.length > 10) val = val.substring(0, 10);
+            
+            let formatted = '';
+            if (val.length > 0) formatted += val.substring(0, 3);
+            if (val.length >= 4) formatted += ' ' + val.substring(3, 6);
+            if (val.length >= 7) formatted += ' ' + val.substring(6, 10);
+            
+            e.target.value = formatted;
+        });
+
+        // Pay action micro-interaction
+        const payButton = document.getElementById('payButton');
+        payButton.addEventListener('click', () => {
+            payButton.style.opacity = '0.85';
+            payButton.querySelector('span').innerText = 'جاري المعالجة...';
+            setTimeout(() => {
+                alert('تم استلام طلب الدفع بنجاح بمبلغ 1,234.50 درهم إماراتي.');
+                payButton.style.opacity = '1';
+                payButton.querySelector('span').innerText = 'ادفع الآن';
+            }, 600);
+        });
+    </script>
+</body>
+</html>

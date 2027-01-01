@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>عنوان التوصيل - تطبيق البقالة</title>
+  <style>
+    :root {
+      --type-label-size: 14px;
+      --type-caption-size: 14px;
+      --type-body-size: 16px;
+    }
+    
+    :lang(ar) {
+      letter-spacing: 0;
+      text-transform: none;
+      font-style: normal;
+      line-height: 1.7;
+    }
+
+    body {
+      font-family: 'IBM Plex Sans Arabic', 'Noto Sans Arabic', system-ui, -apple-system, sans-serif;
+      font-size: var(--type-body-size);
+      background: #f3f4f6;
+      margin: 0;
+      padding: 0;
+      color: #1f2937;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .phone-frame {
+      width: 100%;
+      max-width: 414px;
+      height: 100vh;
+      max-height: 896px;
+      background: #ffffff;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+      display: flex;
+      flex-direction: column;
+      box-sizing: border-box;
+      overflow: hidden;
+    }
+
+    @media (min-width: 450px) {
+      .phone-frame {
+        height: 844px;
+        border-radius: 40px;
+        border: 8px solid #111827;
+      }
+    }
+
+    .header {
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #e5e7eb;
+      background: #ffffff;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .header h1 {
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0;
+      color: #111827;
+      font-family: 'IBM Plex Sans Arabic', 'Noto Sans Arabic', system-ui, -apple-system, sans-serif;
+    }
+
+    .lang-btn {
+      font-size: 13px;
+      background: #f3f4f6;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: 500;
+      color: #4b5563;
+      font-family: 'IBM Plex Sans Arabic', 'Noto Sans Arabic', system-ui, -apple-system, sans-serif;
+    }
+
+    .form-container {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    label {
+      font-size: var(--type-label-size);
+      font-weight: 500;
+      color: #374151;
+      font-family: 'IBM Plex Sans Arabic', 'Noto Sans Arabic', system-ui, -apple-system, sans-serif;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px 16px;
+      font-size: 16px;
+      border: 1px solid #d1d5db;
+      border-radius: 12px;
+      background: #fff;
+      box-sizing: border-box;
+      font-family: 'IBM Plex Sans Arabic', 'Noto Sans Arabic', system-ui, -apple-system, sans-serif;
+      color: #111827;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input[dir="ltr"]::placeholder {
+      direction: rtl;
+      text-align: right;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: #059669;
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12);
+    }
+
+    .hint {
+      font-size: var(--type-caption-size);
+      color: #6b7280;
+      font-family: 'IBM Plex Sans Arabic', 'Noto Sans Arabic', system-ui, -apple-system, sans-serif;
+    }
+
+    .submit-container {
+      margin-top: auto;
+      padding-top: 16px;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: #059669;
+      color: white;
+      border: none;
+      padding: 15px;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: background 0.2s;
+      font-family: 'IBM Plex Sans Arabic', 'Noto Sans Arabic', system-ui, -apple-system, sans-serif;
+    }
+
+    .btn-submit:hover {
+      background: #047857;
+    }
+
+    .btn-submit:active {
+      transform: scale(0.99);
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="phone-frame">
+    <div class="header">
+      <h1>إضافة عنوان التوصيل</h1>
+      <button class="lang-btn" type="button" aria-label="Switch to English">English</button>
+    </div>
+
+    <form class="form-container" onsubmit="event.preventDefault(); alert('تم حفظ العنوان بنجاح');">
+      
+      <!-- Emirate Picker -->
+      <div class="field-group">
+        <label for="emirate">الإمارة</label>
+        <select id="emirate" name="emirate">
+          <option value="Dubai" selected>دبي</option>
+          <option value="Abu Dhabi">أبوظبي</option>
+          <option value="Sharjah">الشارقة</option>
+          <option value="Ajman">عجمان</option>
+          <option value="Umm Al Quwain">أم القيوين</option>
+          <option value="Ras Al Khaimah">رأس الخيمة</option>
+          <option value="Fujairah">الفجيرة</option>
+        </select>
+      </div>
+
+      <!-- Area -->
+      <div class="field-group">
+        <label for="area">المنطقة أو الحي</label>
+        <input type="text" id="area" dir="ltr" placeholder="مثال: البرشاء، الماريكا، دبي هيلز" required>
+      </div>
+
+      <!-- Street -->
+      <div class="field-group">
+        <label for="street">الشارع</label>
+        <input type="text" id="street" dir="ltr" placeholder="مثال: شارع الخيل، شارع 3" required>
+      </div>
+
+      <!-- Building or Villa -->
+      <div class="field-group">
+        <label for="building">المبنى أو رقم الفيلا</label>
+        <input type="text" id="building" dir="ltr" placeholder="مثال: برج مسكن، شقة 304 أو فيلا 45" required>
+      </div>
+
+      <!-- Makani Number -->
+      <div class="field-group">
+        <label for="makani">رقم مكاني (اختياري)</label>
+        <input type="text" id="makani" dir="ltr" inputmode="numeric" placeholder="30000 50000">
+        <span class="hint">رمز الموقع المؤلف من 10 أرقام (مثال: <bdi dir="ltr">30000 50000</bdi>)</span>
+      </div>
+
+      <!-- Phone Number -->
+      <div class="field-group">
+        <label for="phone">رقم الجوال للتوصيل</label>
+        <input type="tel" id="phone" dir="ltr" inputmode="tel" placeholder="050 123 4567" required>
+        <span class="hint">مثال: <bdi dir="ltr">050 123 4567</bdi></span>
+      </div>
+
+      <div class="submit-container">
+        <button type="submit" class="btn-submit">حفظ العنوان</button>
+      </div>
+    </form>
+  </div>
+
+</body>
+</html>

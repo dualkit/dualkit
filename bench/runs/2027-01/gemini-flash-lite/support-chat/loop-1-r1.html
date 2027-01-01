@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>خدمة العملاء - الدعم الفني</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #f0f2f5;
+      --bg-app: #ffffff;
+      --primary: #004b23; /* Deep telecom green */
+      --primary-light: #e8f5e9;
+      --text-main: #1a1a1a;
+      --text-muted: #666666;
+      --bubble-customer: #004b23;
+      --bubble-customer-text: #ffffff;
+      --bubble-agent: #f1f3f5;
+      --bubble-agent-text: #1a1a1a;
+      
+      --type-label-size: 14px;
+      --type-caption-size: 14px;
+      --type-body-size: 15px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      direction: rtl;
+    }
+
+    :lang(ar) {
+      letter-spacing: 0;
+      text-transform: none;
+      font-style: normal;
+      line-height: 1.6;
+    }
+
+    /* Phone container simulation */
+    .phone-frame {
+      width: 100%;
+      max-width: 410px;
+      height: 100vh;
+      max-height: 844px;
+      background-color: var(--bg-app);
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media (min-width: 450px) {
+      .phone-frame {
+        border-radius: 40px;
+        height: 844px;
+        border: 12px solid #1f1f1f;
+      }
+    }
+
+    /* Chat Header */
+    .chat-header {
+      background-color: #ffffff;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #eaeaea;
+      z-index: 10;
+    }
+
+    .agent-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .agent-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background-color: var(--primary-light);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 18px;
+      position: relative;
+    }
+
+    .status-dot {
+      width: 11px;
+      height: 11px;
+      background-color: #2ecc71;
+      border: 2px solid #ffffff;
+      border-radius: 50%;
+      position: absolute;
+      bottom: 0;
+      inset-inline-start: 0;
+    }
+
+    .agent-details h1 {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .agent-details p {
+      font-size: var(--type-caption-size);
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 16px;
+      color: var(--primary);
+    }
+
+    .header-actions svg {
+      width: 24px;
+      height: 24px;
+      cursor: pointer;
+    }
+
+    /* Chat Body / Messages */
+    .chat-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      background-color: #f8f9fa;
+    }
+
+    .date-divider {
+      text-align: center;
+      font-size: var(--type-caption-size);
+      color: var(--text-muted);
+      margin: 8px 0;
+      position: relative;
+    }
+
+    .message-group {
+      display: flex;
+      flex-direction: column;
+      max-width: 80%;
+    }
+
+    .message-group.customer {
+      align-self: flex-end;
+    }
+
+    .message-group.agent {
+      align-self: flex-start;
+    }
+
+    .bubble {
+      padding: 12px 16px;
+      border-radius: 18px;
+      font-size: var(--type-body-size);
+      position: relative;
+      word-break: break-word;
+    }
+
+    .customer .bubble {
+      background-color: var(--bubble-customer);
+      color: var(--bubble-customer-text);
+      border-bottom-end-radius: 4px;
+    }
+
+    .agent .bubble {
+      background-color: var(--bubble-agent);
+      color: var(--bubble-agent-text);
+      border-bottom-start-radius: 4px;
+    }
+
+    .message-meta {
+      font-size: var(--type-caption-size);
+      color: var(--text-muted);
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .customer .message-meta {
+      justify-content: flex-end;
+    }
+
+    /* Chat Footer / Input */
+    .chat-footer {
+      padding: 12px 16px;
+      background-color: #ffffff;
+      border-top: 1px solid #eaeaea;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .input-wrapper {
+      flex: 1;
+      background-color: #f1f3f5;
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+    }
+
+    .chat-input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 12px 0;
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      font-size: 14px;
+      color: var(--text-main);
+      outline: none;
+      direction: ltr;
+    }
+
+    .chat-input::placeholder {
+      text-align: right;
+      color: var(--text-muted);
+    }
+
+    .send-btn {
+      background-color: var(--primary);
+      color: #ffffff;
+      border: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .send-btn:hover {
+      background-color: #003819;
+    }
+
+    .send-btn svg {
+      width: 20px;
+      height: 20px;
+      transform: scaleX(-1); /* Flips arrow for RTL send action */
+    }
+
+    /* Utility for LTR isolates */
+    bdi {
+      unicode-bidi: isolate;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="phone-frame">
+    <!-- Header -->
+    <header class="chat-header">
+      <div class="agent-info">
+        <div class="agent-avatar">
+          س
+          <div class="status-dot"></div>
+        </div>
+        <div class="agent-details">
+          <h1>سارة (Sara)</h1>
+          <p>خدمة العملاء - متاح الآن</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+        </svg>
+      </div>
+    </header>
+
+    <!-- Messages Body -->
+    <div class="chat-body">
+      <div class="date-divider">اليوم، 10:30 صباحاً</div>
+
+      <!-- Message 1 (Customer) -->
+      <div class="message-group customer">
+        <div class="bubble">
+          السلام عليكم، أريد الاستفسار عن باقة <bdi dir="ltr">5G</bdi> الجديدة للرقم المنزلي.
+        </div>
+        <div class="message-meta">10:32 ص</div>
+      </div>
+
+      <!-- Message 2 (Agent - Sara) -->
+      <div class="message-group agent">
+        <div class="bubble">
+          وعليكم السلام ورحمة الله! أهلاً بك. باقة الإنترنت المنزلي تدعم سرعات عالية جداً مع تغطية شاملة لكافة مناطق الكويت.
+        </div>
+        <div class="message-meta">10:33 ص</div>
+      </div>
+
+      <!-- Message 3 (Customer) -->
+      <div class="message-group customer">
+        <div class="bubble">
+          ممتاز. وهل يمكنني تحويل خطي الحالي إلى شريحة <bdi dir="ltr">eSIM</bdi> عبر التطبيق مباشرة؟
+        </div>
+        <div class="message-meta">10:34 ص</div>
+      </div>
+
+      <!-- Message 4 (Agent - Sara) -->
+      <div class="message-group agent">
+        <div class="bubble">
+          نعم، بكل تأكيد! يمكنك القيام بذلك بكل سهولة. رقم الطلب الخاص بك هو <bdi dir="ltr">TX-48213</bdi> للمتابعة.
+        </div>
+        <div class="message-meta">10:35 ص</div>
+      </div>
+
+      <!-- Message 5 (Customer) -->
+      <div class="message-group customer">
+        <div class="bubble">
+          شكراً لك سارة، كم تكلفة التفعيل الشهرية للباقة؟
+        </div>
+        <div class="message-meta">10:36 ص</div>
+      </div>
+
+      <!-- Message 6 (Agent - Sara) -->
+      <div class="message-group agent">
+        <div class="bubble">
+          التكلفة هي <bdi dir="ltr">5.000</bdi> د.ك شهرياً. هل تود منا استكمال طلب التفعيل الآن؟
+        </div>
+        <div class="message-meta">10:37 ص</div>
+      </div>
+    </div>
+
+    <!-- Footer Input -->
+    <footer class="chat-footer">
+      <div class="input-wrapper">
+        <input type="text" class="chat-input" placeholder="اكتب رسالتك هنا...">
+      </div>
+      <button class="send-btn" aria-label="إرسال الرسالة">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" />
+        </svg>
+      </button>
+    </footer>
+  </div>
+
+</body>
+</html>

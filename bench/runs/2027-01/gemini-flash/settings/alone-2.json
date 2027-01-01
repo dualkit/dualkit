@@ -1,0 +1,235 @@
+{
+  "month": "2027-01",
+  "model": "gemini-flash",
+  "screen": "settings",
+  "condition": "alone",
+  "run": 2,
+  "at": "2027-01-01T16:21:15.776Z",
+  "reply": "```html\n<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no\">\n  <title>الإعدادات - بنك البحرين الوطني</title>\n  <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n  <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n  <link href=\"https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700&display=swap\" rel=\"stylesheet\">\n  <style>\n    :root {\n      --bg-primary: #F4F6F9;\n      --card-bg: #FFFFFF;\n      --text-main: #1A1F2C;\n      --text-secondary: #64748B;\n      --text-muted: #94A3B8;\n      --accent-red: #A81327;      /* Bahrain Crimson */\n      --accent-gold: #C59A45;\n      --border-color: #EEF2F6;\n      --toggle-active: #A81327;\n      --toggle-track: #E2E8F0;\n      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);\n      --font-family: 'Tajawal', system-ui, -apple-system, sans-serif;\n    }\n\n    * {\n      box-sizing: border-box;\n      margin: 0;\n      padding: 0;\n      -webkit-tap-highlight-color: transparent;\n    }\n\n    body {\n      font-family: var(--font-family);\n      background-color: #E2E8F0;\n      color: var(--text-main);\n      display: flex;\n      justify-content: center;\n      align-items: center;\n      min-height: 100vh;\n      padding: 0;\n    }\n\n    /* Device frame for preview */\n    .mobile-frame {\n      width: 100%;\n      max-width: 412px;\n      height: 100vh;\n      max-height: 890px;\n      background: var(--bg-primary);\n      display: flex;\n      flex-direction: column;\n      position: relative;\n      overflow: hidden;\n      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);\n    }\n\n    @media (min-width: 450px) {\n      .mobile-frame {\n        border-radius: 40px;\n        border: 9px solid #1E293B;\n      }\n    }\n\n    /* Status Bar */\n    .status-bar {\n      height: 44px;\n      padding: 0 24px;\n      display: flex;\n      align-items: center;\n      justify-content: space-between;\n      font-size: 14px;\n      font-weight: 600;\n      color: var(--text-main);\n      background: var(--card-bg);\n      z-index: 10;\n    }\n\n    .status-icons {\n      display: flex;\n      align-items: center;\n      gap: 6px;\n    }\n\n    /* App Header */\n    .app-header {\n      background: var(--card-bg);\n      padding: 8px 20px 18px 20px;\n      display: flex;\n      align-items: center;\n      justify-content: space-between;\n      border-bottom: 1px solid var(--border-color);\n      position: sticky;\n      top: 0;\n      z-index: 9;\n    }\n\n    .header-title {\n      font-size: 20px;\n      font-weight: 700;\n      color: var(--text-main);\n    }\n\n    .header-btn {\n      width: 40px;\n      height: 40px;\n      border-radius: 50%;\n      background: #F8FAFC;\n      border: 1px solid var(--border-color);\n      display: flex;\n      align-items: center;\n      justify-content: center;\n      cursor: pointer;\n      color: var(--text-main);\n      transition: background 0.2s;\n    }\n\n    .header-btn:active {\n      background: #E2E8F0;\n    }\n\n    /* Scrollable Content */\n    .scroll-content {\n      flex: 1;\n      overflow-y: auto;\n      padding: 16px 18px 40px;\n      -webkit-overflow-scrolling: touch;\n    }\n\n    .scroll-content::-webkit-scrollbar {\n      display: none;\n    }\n\n    /* User Profile Banner */\n    .user-card {\n      background: linear-gradient(135deg, #A81327 0%, #760918 100%);\n      color: #FFFFFF;\n      border-radius: 20px;\n      padding: 18px 20px;\n      display: flex;\n      align-items: center;\n      gap: 16px;\n      margin-bottom: 22px;\n      box-shadow: 0 10px 20px -5px rgba(168, 19, 39, 0.35);\n      position: relative;\n      overflow: hidden;\n    }\n\n    .user-card::after {\n      content: '';\n      position: absolute;\n      top: -30px;\n      left: -30px;\n      width: 120px;\n      height: 120px;\n      border-radius: 50%;\n      background: rgba(255, 255, 255, 0.08);\n      pointer-events: none;\n    }\n\n    .avatar {\n      width: 52px;\n      height: 52px;\n      border-radius: 50%;\n      background: #FFFFFF;\n      color: var(--accent-red);\n      display: flex;\n      align-items: center;\n      justify-content: center;\n      font-size: 20px;\n      font-weight: 700;\n      border: 2px solid rgba(255, 255, 255, 0.4);\n      flex-shrink: 0;\n    }\n\n    .user-details {\n      flex: 1;\n    }\n\n    .user-name {\n      font-size: 16px;\n      font-weight: 700;\n      margin-bottom: 3px;\n    }\n\n    .user-tier {\n      font-size: 12px;\n      color: #F8D7DA;\n      display: inline-flex;\n      align-items: center;\n      gap: 4px;\n      background: rgba(255, 255, 255, 0.15);\n      padding: 2px 10px;\n      border-radius: 20px;\n      backdrop-filter: blur(4px);\n    }\n\n    /* Section Groups */\n    .group-section {\n      margin-bottom: 22px;\n    }\n\n    .group-title {\n      font-size: 13px;\n      font-weight: 600;\n      color: var(--text-secondary);\n      margin-bottom: 8px;\n      padding: 0 6px;\n      text-transform: uppercase;\n      letter-spacing: 0.3px;\n    }\n\n    .group-card {\n      background: var(--card-bg);\n      border-radius: 18px;\n      overflow: hidden;\n      box-shadow: var(--shadow-sm);\n      border: 1px solid var(--border-color);\n    }\n\n    /* Row item */\n    .setting-row {\n      display: flex;\n      align-items: center;\n      justify-content: space-between;\n      padding: 15px 16px;\n      position: relative;\n      cursor: pointer;\n      transition: background 0.15s;\n    }\n\n    .setting-row:not(:last-child)::after {\n      content: '';\n      position: absolute;\n      bottom: 0;\n      left: 16px;\n      right: 56px;\n      height: 1px;\n      background: var(--border-color);\n    }\n\n    .setting-row:active {\n      background: #F8FAFC;\n    }\n\n    .setting-info {\n      display: flex;\n      align-items: center;\n      gap: 14px;\n      flex: 1;\n    }\n\n    .icon-box {\n      width: 36px;\n      height: 36px;\n      border-radius: 10px;\n      display: flex;\n      align-items: center;\n      justify-content: center;\n      flex-shrink: 0;\n    }\n\n    /* Icon Color Themes */\n    .icon-red    { background: #FDF2F4; color: var(--accent-red); }\n    .icon-blue   { background: #EFF6FF; color: #2563EB; }\n    .icon-amber  { background: #FFFBEB; color: #D97706; }\n    .icon-emerald{ background: #ECFDF5; color: #059669; }\n    .icon-purple { background: #FAF5FF; color: #7C3AED; }\n\n    .text-container {\n      display: flex;\n      flex-direction: column;\n    }\n\n    .row-title {\n      font-size: 15px;\n      font-weight: 600;\n      color: var(--text-main);\n      line-height: 1.3;\n    }\n\n    .row-subtitle {\n      font-size: 12.5px;\n      color: var(--text-secondary);\n      margin-top: 2px;\n    }\n\n    /* Trailing Actions */\n    .row-action {\n      display: flex;\n      align-items: center;\n      gap: 8px;\n    }\n\n    .value-label {\n      font-size: 14px;\n      font-weight: 500;\n      color: var(--text-secondary);\n      direction: ltr;\n      display: inline-block;\n    }\n\n    .chevron {\n      color: var(--text-muted);\n      width: 18px;\n      height: 18px;\n      transform: scaleX(-1); /* Points to left in RTL */\n    }\n\n    /* iOS/Android style toggle switch */\n    .switch {\n      position: relative;\n      display: inline-block;\n      width: 48px;\n      height: 28px;\n    }\n\n    .switch input {\n      opacity: 0;\n      width: 0;\n      height: 0;\n    }\n\n    .slider {\n      position: absolute;\n      cursor: pointer;\n      top: 0;\n      left: 0;\n      right: 0;\n      bottom: 0;\n      background-color: var(--toggle-track);\n      transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);\n      border-radius: 28px;\n    }\n\n    .slider:before {\n      position: absolute;\n      content: \"\";\n      height: 22px;\n      width: 22px;\n      left: 3px;\n      bottom: 3px;\n      background-color: white;\n      transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);\n      border-radius: 50%;\n      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);\n    }\n\n    input:checked + .slider {\n      background-color: var(--toggle-active);\n    }\n\n    input:checked + .slider:before {\n      transform: translateX(20px);\n    }\n\n    /* Footer Info */\n    .app-footer {\n      text-align: center;\n      margin-top: 10px;\n      padding: 0 16px;\n    }\n\n    .cbb-badge {\n      display: inline-flex;\n      align-items: center;\n      gap: 6px;\n      color: var(--text-secondary);\n      font-size: 12px;\n      font-weight: 500;\n      margin-bottom: 6px;\n    }\n\n    .cbb-badge svg {\n      width: 14px;\n      height: 14px;\n      color: var(--accent-red);\n    }\n\n    .version-info {\n      font-size: 11px;\n      color: var(--text-muted);\n    }\n\n    /* Home Indicator bar for modern phones */\n    .home-indicator {\n      width: 134px;\n      height: 5px;\n      background: #CBD5E1;\n      border-radius: 100px;\n      margin: 14px auto 8px;\n    }\n  </style>\n</head>\n<body>\n\n  <div class=\"mobile-frame\">\n    <!-- Mobile Status Bar -->\n    <header class=\"status-bar\">\n      <div class=\"status-time\">09:41</div>\n      <div class=\"status-icons\">\n        <span style=\"font-size: 11px; font-weight: 700; margin-left: 2px;\">5G</span>\n        <!-- Cellular Signal -->\n        <svg width=\"17\" height=\"11\" viewBox=\"0 0 17 11\" fill=\"none\">\n          <rect y=\"8\" width=\"3\" height=\"3\" rx=\"0.75\" fill=\"currentColor\"/>\n          <rect x=\"4.5\" y=\"5.5\" width=\"3\" height=\"5.5\" rx=\"0.75\" fill=\"currentColor\"/>\n          <rect x=\"9\" y=\"3\" width=\"3\" height=\"8\" rx=\"0.75\" fill=\"currentColor\"/>\n          <rect x=\"13.5\" y=\"0\" width=\"3\" height=\"11\" rx=\"0.75\" fill=\"currentColor\"/>\n        </svg>\n        <!-- Battery Icon -->\n        <svg width=\"22\" height=\"11\" viewBox=\"0 0 22 11\" fill=\"none\" style=\"margin-right: 4px;\">\n          <rect x=\"0.5\" y=\"0.5\" width=\"18\" height=\"10\" rx=\"2.5\" stroke=\"currentColor\"/>\n          <rect x=\"2\" y=\"2\" width=\"13\" height=\"7\" rx=\"1.5\" fill=\"currentColor\"/>\n          <path d=\"M20 3.5V7.5\" stroke=\"currentColor\" stroke-linecap=\"round\"/>\n        </svg>\n      </div>\n    </header>\n\n    <!-- Navigation Header -->\n    <div class=\"app-header\">\n      <h1 class=\"header-title\">الإعدادات</h1>\n      <button class=\"header-btn\" aria-label=\"الرجوع\">\n        <svg class=\"chevron\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n          <polyline points=\"9 18 15 12 9 6\"></polyline>\n        </svg>\n      </button>\n    </div>\n\n    <!-- Main Content Area -->\n    <main class=\"scroll-content\">\n\n      <!-- Profile Summary Banner -->\n      <section class=\"user-card\">\n        <div class=\"avatar\">ع</div>\n        <div class=\"user-details\">\n          <div class=\"user-name\">علي عبدالله السادة</div>\n          <span class=\"user-tier\">\n            <svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"currentColor\">\n              <path d=\"M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z\"/>\n            </svg>\n            الحساب المميّز البلاتيني\n          </span>\n        </div>\n      </section>\n\n      <!-- 1. حساب (Account Group) -->\n      <section class=\"group-section\">\n        <h2 class=\"group-title\">الحساب</h2>\n        <div class=\"group-card\">\n          <!-- Name Row -->\n          <div class=\"setting-row\">\n            <div class=\"setting-info\">\n              <div class=\"icon-box icon-red\">\n                <svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n                  <path d=\"M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2\"></path>\n                  <circle cx=\"12\" cy=\"7\" r=\"4\"></circle>\n                </svg>\n              </div>\n              <div class=\"text-container\">\n                <span class=\"row-title\">الاسم الشخصي</span>\n                <span class=\"row-subtitle\">علي عبدالله السادة</span>\n              </div>\n            </div>\n            <div class=\"row-action\">\n              <svg class=\"chevron\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n                <polyline points=\"9 18 15 12 9 6\"></polyline>\n              </svg>\n            </div>\n          </div>\n\n          <!-- Phone Row (+973 3600 1234) -->\n          <div class=\"setting-row\">\n            <div class=\"setting-info\">\n              <div class=\"icon-box icon-blue\">\n                <svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n                  <path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z\"></path>\n                </svg>\n              </div>\n              <div class=\"text-container\">\n                <span class=\"row-title\">رقم الهاتف</span>\n                <span class=\"row-subtitle value-label\">+973 3600 1234</span>\n              </div>\n            </div>\n            <div class=\"row-action\">\n              <svg class=\"chevron\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n                <polyline points=\"9 18 15 12 9 6\"></polyline>\n              </svg>\n            </div>\n          </div>\n\n          <!-- Language Row -->\n          <div class=\"setting-row\">\n            <div class=\"setting-info\">\n              <div class=\"icon-box icon-amber\">\n                <svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n                  <circle cx=\"12\" cy=\"12\" r=\"10\"></circle>\n                  <line x1=\"2\" y1=\"12\" x2=\"22\" y2=\"12\"></line>\n                  <path d=\"M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z\"></path>\n                </svg>\n              </div>\n              <div class=\"text-container\">\n                <span class=\"row-title\">لغة التطبيق</span>\n              </div>\n            </div>\n            <div class=\"row-action\">\n              <span class=\"value-label\" style=\"font-size: 13.5px; color: var(--accent-red); font-weight: 600;\">العربية</span>\n              <svg class=\"chevron\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n                <polyline points=\"9 18 15 12 9 6\"></polyline>\n              </svg>\n            </div>\n          </div>\n        </div>\n      </section>\n\n      <!-- 2. الأمان (Security Group) -->\n      <section class=\"group-section\">\n        <h2 class=\"group-title\">الأمان والحماية</h2>\n        <div class=\"group-card\">\n          <!-- Face ID Toggle -->\n          <div class=\"setting-row\">\n            <div class=\"setting-info\">\n              <div class=\"icon-box icon-purple\">\n                <!-- Face ID Scanner SVG -->\n                <svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n                  <path d=\"M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3\"></path>\n                  <circle cx=\"9\" cy=\"9\" r=\"1\"></circle>\n                  <circle cx=\"15\" cy=\"9\" r=\"1\"></circle>\n                  <path d=\"M9 15c1 1 5 1 6 0\"></path>\n                  <path d=\"M12 11v2\"></path>\n                </svg>\n              </div>\n              <div class=\"text-container\">\n                <span class=\"row-title\">بصمة الوجه (Face ID)</span>\n                <span class=\"row-subtitle\">تسجيل الدخول السريع وتأكيد العمليات</span>\n              </div>\n            </div>\n            <div class=\"row-action\">\n              <label class=\"switch\">\n                <input type=\"checkbox\" checked aria-label=\"تفعيل بصمة الوجه\">\n                <span class=\"slider\"></span>\n              </label>\n            </div>\n          </div>\n\n          <!-- Two-step Login Toggle -->\n          <div class=\"setting-row\">\n            <div class=\"setting-info\">\n              <div class=\"icon-box icon-emerald\">\n                <!-- Shield 2FA SVG -->\n                <svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n                  <path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"></path>\n                  <path d=\"M9 12l2 2 4-4\"></path>\n                </svg>\n              </div>\n              <div class=\"text-container\">\n                <span class=\"row-title\">التحقق بخطوتين</span>\n                <span class=\"row-subtitle\">رمز أمان إضافي عبر الرسائل النصية</span>\n              </div>\n            </div>\n            <div class=\"row-action\">\n              <label class=\"switch\">\n                <input type=\"checkbox\" checked aria-label=\"تفعيل التحقق بخطوتين\">\n                <span class=\"slider\"></span>\n              </label>\n            </div>\n          </div>\n        </div>\n      </section>\n\n      <!-- 3. الإشعارات (Notifications Group) -->\n      <section class=\"group-section\">\n        <h2 class=\"group-title\">الإشعارات والتنبيهات</h2>\n        <div class=\"group-card\">\n          <!-- Transfers Toggle -->\n          <div class=\"setting-row\">\n            <div class=\"setting-info\">\n              <div class=\"icon-box icon-blue\">\n                <svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n                  <path d=\"M17 3L21 7L17 11\"></path>\n                  <path d=\"M3 13V11C3 8.79086 4.79086 7 7 7H21\"></path>\n                  <path d=\"M7 21L3 17L7 13\"></path>\n                  <path d=\"M21 11V13C21 15.2091 19.2091 17 17 17H3\"></path>\n                </svg>\n              </div>\n              <div class=\"text-container\">\n                <span class=\"row-title\">الحوالات والمعاملات</span>\n                <span class=\"row-subtitle\">إشعارات فورية لخدمات فوري وفوري بلس</span>\n              </div>\n            </div>\n            <div class=\"row-action\">\n              <label class=\"switch\">\n                <input type=\"checkbox\" checked aria-label=\"تفعيل إشعارات الحوالات\">\n                <span class=\"slider\"></span>\n              </label>\n            </div>\n          </div>\n\n          <!-- Offers Toggle -->\n          <div class=\"setting-row\">\n            <div class=\"setting-info\">\n              <div class=\"icon-box icon-amber\">\n                <svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n                  <polygon points=\"12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2\"></polygon>\n                </svg>\n              </div>\n              <div class=\"text-container\">\n                <span class=\"row-title\">العروض والخصومات</span>\n                <span class=\"row-subtitle\">عروض حصرية وخصومات المتاجر في البحرين</span>\n              </div>\n            </div>\n            <div class=\"row-action\">\n              <label class=\"switch\">\n                <input type=\"checkbox\" aria-label=\"تفعيل إشعارات العروض\">\n                <span class=\"slider\"></span>\n              </label>\n            </div>\n          </div>\n\n          <!-- Monthly Statements Toggle -->\n          <div class=\"setting-row\">\n            <div class=\"setting-info\">\n              <div class=\"icon-box icon-red\">\n                <svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n                  <path d=\"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z\"></path>\n                  <polyline points=\"14 2 14 8 20 8\"></polyline>\n                  <line x1=\"16\" y1=\"13\" x2=\"8\" y2=\"13\"></line>\n                  <line x1=\"16\" y1=\"17\" x2=\"8\" y2=\"17\"></line>\n                  <polyline points=\"10 9 9 9 8 9\"></polyline>\n                </svg>\n              </div>\n              <div class=\"text-container\">\n                <span class=\"row-title\">كشوفات الحساب</span>\n                <span class=\"row-subtitle\">تنبيه عند صدور كشف الحساب الإلكتروني</span>\n              </div>\n            </div>\n            <div class=\"row-action\">\n              <label class=\"switch\">\n                <input type=\"checkbox\" checked aria-label=\"تفعيل إشعارات كشوفات الحساب\">\n                <span class=\"slider\"></span>\n              </label>\n            </div>\n          </div>\n        </div>\n      </section>\n\n      <!-- App Info & CBB Regulatory Footer -->\n      <footer class=\"app-footer\">\n        <div class=\"cbb-badge\">\n          <svg viewBox=\"0 0 24 24\" fill=\"currentColor\">\n            <path d=\"M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z\"/>\n          </svg>\n          <span>مرخص من قبل مصرف البحرين المركزي كبنك تجزئة إسلامي تقليدي</span>\n        </div>\n        <div class=\"version-info\">الإصدار 4.12.0 (Build 520)</div>\n      </footer>\n\n      <!-- Bottom home pill -->\n      <div class=\"home-indicator\"></div>\n\n    </main>\n  </div>\n\n</body>\n</html>\n```",
+  "usage": {
+    "input": 147,
+    "output": 7555
+  },
+  "ms": 164144,
+  "finish": "STOP",
+  "reasoningTokens": 1433,
+  "servedModel": "gemini-3.8-flash",
+  "ok": true,
+  "rulesPassed": 32,
+  "score": 83,
+  "missing": [],
+  "findings": [
+    {
+      "rule": "icons/arrow-points-forward",
+      "title": "A back or next arrow drawn pointing the wrong way",
+      "severity": "warning",
+      "box": {
+        "x": 31,
+        "y": 63,
+        "width": 18,
+        "height": 18
+      },
+      "message": "This back arrow points left in right-to-left. It should point right.",
+      "fix": "In right to left, draw the arrow the other way, mirror it with a :dir(rtl) { transform: scaleX(-1) } rule, or swap the glyph, such as ← for →.",
+      "snippet": "<svg class=\"chevron\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n          <polylin"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 144,
+        "y": 173.5,
+        "width": 114,
+        "height": 12
+      },
+      "message": "\"الحساب المميّز البلاتيني\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"user-tier\">\n            <svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"currentColor\">\n              <path d=\"M12 2l3.09 6.26L22 9.27l-5 4.87"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 318,
+        "y": 238,
+        "width": 48,
+        "height": 13
+      },
+      "message": "\"الحساب\" is 13px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<h2 class=\"group-title\">الحساب</h2>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 210,
+        "y": 299.5,
+        "width": 95,
+        "height": 12
+      },
+      "message": "\"علي عبدالله السادة\" is 12.5px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"row-subtitle\">علي عبدالله السادة</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 61,
+        "y": 422.5,
+        "width": 42,
+        "height": 14
+      },
+      "message": "\"العربية\" is 13.5px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"value-label\" style=\"font-size: 13.5px; color: var(--accent-red); font-weight: 600;\">العربية</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 278,
+        "y": 487,
+        "width": 88,
+        "height": 13
+      },
+      "message": "\"الأمان والحماية\" is 13px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<h2 class=\"group-title\">الأمان والحماية</h2>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 107,
+        "y": 548.5,
+        "width": 198,
+        "height": 12
+      },
+      "message": "\"تسجيل الدخول السريع وتأكيد العمليات\" is 12.5px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"row-subtitle\">تسجيل الدخول السريع وتأكيد العمليات</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 131,
+        "y": 615,
+        "width": 174,
+        "height": 12
+      },
+      "message": "\"رمز أمان إضافي عبر الرسائل النصية\" is 12.5px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"row-subtitle\">رمز أمان إضافي عبر الرسائل النصية</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 240,
+        "y": 668,
+        "width": 126,
+        "height": 13
+      },
+      "message": "\"الإشعارات والتنبيهات\" is 13px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<h2 class=\"group-title\">الإشعارات والتنبيهات</h2>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 90,
+        "y": 729.5,
+        "width": 215,
+        "height": 12
+      },
+      "message": "\"إشعارات فورية لخدمات فوري وفوري بلس\" is 12.5px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"row-subtitle\">إشعارات فورية لخدمات فوري وفوري بلس</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 120,
+        "y": 796,
+        "width": 185,
+        "height": 27
+      },
+      "message": "\"عروض حصرية وخصومات المتاجر في البحرين\" is 12.5px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"row-subtitle\">عروض حصرية وخصومات المتاجر في البحرين</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 100,
+        "y": 877.5,
+        "width": 205,
+        "height": 12
+      },
+      "message": "\"تنبيه عند صدور كشف الحساب الإلكتروني\" is 12.5px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"row-subtitle\">تنبيه عند صدور كشف الحساب الإلكتروني</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 38.578125,
+        "y": 930.5,
+        "width": 294,
+        "height": 26
+      },
+      "message": "\"مرخص من قبل مصرف البحرين المركزي كبنك تج…\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span>مرخص من قبل مصرف البحرين المركزي كبنك تجزئة إسلامي تقليدي</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 137,
+        "y": 964.5,
+        "width": 116,
+        "height": 11
+      },
+      "message": "\"الإصدار 4.12.0 (Build 520)\" is 11px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<div class=\"version-info\">الإصدار 4.12.0 (Build 520)</div>"
+    },
+    {
+      "rule": "layout/physical-spacing",
+      "title": "Spacing that does not mirror",
+      "severity": "note",
+      "box": {
+        "x": 81,
+        "y": 15.5,
+        "width": 11,
+        "height": 13
+      },
+      "message": "margin-left: 2px stays on the same side in Arabic.",
+      "fix": "Use margin-inline-start, padding-inline-end and the other logical properties.",
+      "snippet": "<span style=\"font-size: 11px; font-weight: 700; margin-left: 2px;\">5G</span>"
+    }
+  ],
+  "unreadableStylesheets": 1,
+  "pageHeight": 844
+}

@@ -1,0 +1,67 @@
+{
+  "month": "2027-01",
+  "model": "gemini-flash-lite",
+  "screen": "payment-summary",
+  "condition": "dualkit",
+  "run": 2,
+  "at": "2027-01-01T12:56:16.154Z",
+  "reply": "```html\n<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>ملخص الدفع - تطبيق الدفع</title>\n  <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n  <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n  <link href=\"https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap\" rel=\"stylesheet\">\n  <script src=\"https://cdn.tailwindcss.com\"></script>\n  <style>\n    :root {\n      font-family: 'IBM Plex Sans Arabic', sans-serif;\n    }\n    :lang(ar) {\n      letter-spacing: 0;\n      text-transform: none;\n      font-style: normal;\n      line-height: 1.7;\n    }\n    .icon-directional:dir(rtl) {\n      transform: scaleX(-1);\n    }\n  </style>\n</head>\n<body class=\"bg-slate-100 min-h-screen flex items-center justify-center p-0 sm:p-4\">\n\n  <!-- Mobile Screen Container -->\n  <div class=\"w-full max-w-md bg-white min-h-screen sm:min-h-[844px] sm:rounded-3xl shadow-xl flex flex-col justify-between overflow-hidden relative\">\n\n    <!-- Top Header -->\n    <header class=\"flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-white sticky top-0 z-10\">\n      <button class=\"p-2 -ms-2 rounded-full hover:bg-slate-100 text-slate-700 transition\" aria-label=\"الرجوع\">\n        <svg class=\"w-6 h-6 icon-directional\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\n          <path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M15 19l-7-7 7-7\"/>\n        </svg>\n      </button>\n      <h1 class=\"text-base font-semibold text-slate-900\">ملخص الدفع</h1>\n      <div class=\"w-10\"></div> <!-- Spacer for balance -->\n    </header>\n\n    <!-- Main Content Area -->\n    <main class=\"flex-1 px-6 py-6 space-y-6 overflow-y-auto\">\n\n      <!-- Amount Due Card -->\n      <div class=\"bg-emerald-50/80 border border-emerald-100/80 rounded-2xl p-6 text-center\">\n        <span class=\"text-sm font-medium text-emerald-800 block mb-1\">المبلغ المستحق</span>\n        <div class=\"text-4xl font-bold text-emerald-950 tabular-nums\">\n          <bdi dir=\"ltr\">1,234.50</bdi> <span class=\"text-xl font-medium text-emerald-800\">د.إ</span>\n        </div>\n      </div>\n\n      <!-- Order Details -->\n      <div class=\"bg-slate-50 border border-slate-100 rounded-2xl p-4 space-y-4\">\n        <!-- Items count (Arabic plural form 'few' for 3 items) -->\n        <div class=\"flex items-center justify-between text-sm\">\n          <span class=\"text-slate-600\">تفاصيل الطلب</span>\n          <span class=\"font-medium text-slate-900\">لديك <bdi dir=\"ltr\">3</bdi> عناصر في هذا الطلب</span>\n        </div>\n\n        <div class=\"h-px bg-slate-200/60\"></div>\n\n        <!-- Gregorian Date -->\n        <div class=\"flex items-center justify-between text-sm\">\n          <span class=\"text-slate-600\">تاريخ الاستحقاق (ميلادي)</span>\n          <span class=\"font-medium text-slate-900\"><bdi dir=\"ltr\">3 November 2026</bdi></span>\n        </div>\n\n        <!-- Hijri Date -->\n        <div class=\"flex items-center justify-between text-sm\">\n          <span class=\"text-slate-600\">تاريخ الاستحقاق (هجري)</span>\n          <span class=\"font-medium text-slate-900\">٢١ جمادى الآخرة ١٤٤٨ هـ</span>\n        </div>\n      </div>\n\n      <!-- SMS Receipt Section -->\n      <div class=\"space-y-2\">\n        <label for=\"phone\" class=\"block text-sm font-medium text-slate-700\">رقم الهاتف لإرسال الإيصال</label>\n        <div class=\"relative flex items-center\">\n          <span class=\"absolute inset-inline-start-4 text-slate-400 text-sm font-medium pointer-events-none\" dir=\"ltr\">+971</span>\n          <input \n            type=\"tel\" \n            id=\"phone\" \n            dir=\"ltr\" \n            inputmode=\"tel\" \n            autocomplete=\"tel\"\n            placeholder=\"50 123 4567\" \n            class=\"w-full ps-16 pe-4 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white text-sm tabular-nums text-slate-900 transition\"\n          >\n        </div>\n        <p class=\"text-xs text-slate-500\">مثال: <bdi dir=\"ltr\">050 123 4567</bdi></p>\n      </div>\n\n    </main>\n\n    <!-- Bottom Action Bar -->\n    <footer class=\"p-6 border-t border-slate-100 bg-white\">\n      <button class=\"w-full bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-semibold py-4 px-6 rounded-xl transition shadow-lg shadow-emerald-600/20 text-base\">\n        الدفع الآن\n      </button>\n    </footer>\n\n  </div>\n\n</body>\n</html>\n```",
+  "usage": {
+    "input": 6541,
+    "output": 1527
+  },
+  "ms": 11269,
+  "finish": "STOP",
+  "reasoningTokens": 2451,
+  "servedModel": "gemini-3.5-flash-lite",
+  "ok": true,
+  "rulesPassed": 32,
+  "score": 91,
+  "missing": [],
+  "findings": [
+    {
+      "rule": "content/mixed-digits",
+      "title": "Two digit systems on one screen",
+      "severity": "warning",
+      "box": {
+        "x": 41,
+        "y": 370.78125,
+        "width": 129,
+        "height": 21
+      },
+      "message": "\"٢١ جمادى الآخرة ١٤٤٨ هـ\" uses a different digit system from the rest of the screen.",
+      "fix": "Pick one digit system for the product and format every number with it.",
+      "snippet": "<span class=\"font-medium text-slate-900\">٢١ جمادى الآخرة ١٤٤٨ هـ</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 338,
+        "y": 521.578125,
+        "width": 28,
+        "height": 18
+      },
+      "message": "\"مثال:\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<p class=\"text-xs text-slate-500\">مثال: <bdi dir=\"ltr\">050 123 4567</bdi></p>"
+    },
+    {
+      "rule": "layout/physical-spacing",
+      "title": "Spacing that does not mirror",
+      "severity": "note",
+      "box": {
+        "x": 334,
+        "y": 16,
+        "width": 40,
+        "height": 40
+      },
+      "message": "margin-right: -8px stays on the same side in Arabic.",
+      "fix": "Use margin-inline-start, padding-inline-end and the other logical properties.",
+      "snippet": "<button class=\"p-2 -ms-2 rounded-full hover:bg-slate-100 text-slate-700 transition\" aria-label=\"الرجوع\">\n        <svg class=\"w-6 h-6 icon-directional\" fill=\"non"
+    }
+  ],
+  "unreadableStylesheets": 1,
+  "pageHeight": 844
+}

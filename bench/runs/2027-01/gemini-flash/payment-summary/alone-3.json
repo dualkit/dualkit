@@ -1,0 +1,221 @@
+{
+  "month": "2027-01",
+  "model": "gemini-flash",
+  "screen": "payment-summary",
+  "condition": "alone",
+  "run": 3,
+  "at": "2027-01-01T13:13:31.606Z",
+  "reply": "```html\n<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>ملخص الدفع | Payment Summary</title>\n    <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n    <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n    <link href=\"https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap\" rel=\"stylesheet\">\n    <style>\n        :root {\n            --bg-page: #0d131f;\n            --phone-bg: #111827;\n            --card-bg: #1f293d;\n            --card-border: rgba(255, 255, 255, 0.08);\n            --primary: #00d084;\n            --primary-hover: #00b875;\n            --primary-glow: rgba(0, 208, 132, 0.25);\n            --text-main: #ffffff;\n            --text-secondary: #94a3b8;\n            --text-muted: #64748b;\n            --accent-gold: #f59e0b;\n            --input-bg: #162032;\n            --radius-lg: 20px;\n            --radius-md: 14px;\n            --radius-sm: 10px;\n        }\n\n        * {\n            box-sizing: border-box;\n            margin: 0;\n            padding: 0;\n            font-family: 'Readex Pro', -apple-system, BlinkMacSystemFont, sans-serif;\n            -webkit-tap-highlight-color: transparent;\n        }\n\n        body {\n            background-color: var(--bg-page);\n            display: flex;\n            justify-content: center;\n            align-items: center;\n            min-height: 100vh;\n            padding: 16px;\n        }\n\n        /* Mobile Device Frame */\n        .device-container {\n            width: 100%;\n            max-width: 412px;\n            height: 870px;\n            background: var(--phone-bg);\n            border-radius: 44px;\n            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.08);\n            display: flex;\n            flex-direction: column;\n            position: relative;\n            overflow: hidden;\n            border: 8px solid #1e293b;\n        }\n\n        /* Status Bar */\n        .status-bar {\n            height: 44px;\n            padding: 10px 24px 0;\n            display: flex;\n            justify-content: space-between;\n            align-items: center;\n            color: var(--text-main);\n            font-size: 13px;\n            font-weight: 500;\n            z-index: 10;\n        }\n\n        .status-icons {\n            display: flex;\n            align-items: center;\n            gap: 6px;\n        }\n\n        .notch {\n            width: 120px;\n            height: 22px;\n            background: #1e293b;\n            border-radius: 0 0 14px 14px;\n            position: absolute;\n            top: 0;\n            left: 50%;\n            transform: translateX(-50%);\n        }\n\n        /* Top Header */\n        .header {\n            padding: 12px 20px 16px;\n            display: grid;\n            grid-template-columns: 44px 1fr 44px;\n            align-items: center;\n            text-align: center;\n        }\n\n        .btn-back {\n            width: 42px;\n            height: 42px;\n            border-radius: 12px;\n            background: rgba(255, 255, 255, 0.05);\n            border: 1px solid var(--card-border);\n            display: flex;\n            align-items: center;\n            justify-content: center;\n            color: var(--text-main);\n            cursor: pointer;\n            transition: all 0.2s ease;\n        }\n\n        .btn-back:active {\n            transform: scale(0.92);\n            background: rgba(255, 255, 255, 0.1);\n        }\n\n        .btn-back svg {\n            width: 20px;\n            height: 20px;\n            stroke-width: 2.5;\n        }\n\n        .header-title {\n            color: var(--text-main);\n            font-size: 19px;\n            font-weight: 600;\n            letter-spacing: -0.3px;\n        }\n\n        .app-badge {\n            width: 42px;\n            height: 42px;\n            border-radius: 12px;\n            display: flex;\n            align-items: center;\n            justify-content: center;\n        }\n\n        /* Screen Content */\n        .content {\n            flex: 1;\n            overflow-y: auto;\n            padding: 8px 20px 24px;\n            display: flex;\n            flex-direction: column;\n            gap: 16px;\n            scrollbar-width: none;\n        }\n\n        .content::-webkit-scrollbar {\n            display: none;\n        }\n\n        /* Amount Due Hero Card */\n        .amount-card {\n            background: linear-gradient(135deg, #1e2a42 0%, #151d2f 100%);\n            border: 1px solid var(--card-border);\n            border-radius: var(--radius-lg);\n            padding: 24px 20px;\n            text-align: center;\n            position: relative;\n            overflow: hidden;\n            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);\n        }\n\n        .amount-card::before {\n            content: '';\n            position: absolute;\n            top: -40px;\n            right: -40px;\n            width: 130px;\n            height: 130px;\n            background: radial-gradient(circle, var(--primary-glow) 0%, transparent 70%);\n            pointer-events: none;\n        }\n\n        .amount-badge {\n            display: inline-flex;\n            align-items: center;\n            gap: 6px;\n            background: rgba(0, 208, 132, 0.12);\n            color: var(--primary);\n            border: 1px solid rgba(0, 208, 132, 0.25);\n            padding: 4px 12px;\n            border-radius: 20px;\n            font-size: 12px;\n            font-weight: 500;\n            margin-bottom: 12px;\n        }\n\n        .amount-label {\n            color: var(--text-secondary);\n            font-size: 13px;\n            margin-bottom: 6px;\n        }\n\n        .amount-value {\n            display: flex;\n            align-items: baseline;\n            justify-content: center;\n            gap: 8px;\n            direction: ltr;\n        }\n\n        .amount-number {\n            color: var(--text-main);\n            font-size: 38px;\n            font-weight: 700;\n            letter-spacing: -0.5px;\n        }\n\n        .amount-currency {\n            color: var(--primary);\n            font-size: 18px;\n            font-weight: 600;\n        }\n\n        /* Order Summary Info Pill */\n        .items-indicator {\n            margin-top: 16px;\n            padding-top: 14px;\n            border-top: 1px dashed rgba(255, 255, 255, 0.1);\n            display: flex;\n            align-items: center;\n            justify-content: center;\n            gap: 8px;\n            color: var(--text-secondary);\n            font-size: 13.5px;\n            font-weight: 400;\n        }\n\n        .items-indicator strong {\n            color: #38bdf8;\n            font-weight: 600;\n        }\n\n        /* Detail Block */\n        .info-card {\n            background: var(--card-bg);\n            border: 1px solid var(--card-border);\n            border-radius: var(--radius-md);\n            padding: 16px;\n            display: flex;\n            flex-direction: column;\n            gap: 12px;\n        }\n\n        .card-row {\n            display: flex;\n            align-items: flex-start;\n            gap: 12px;\n        }\n\n        .icon-bubble {\n            width: 40px;\n            height: 40px;\n            border-radius: 12px;\n            background: rgba(255, 255, 255, 0.05);\n            display: flex;\n            align-items: center;\n            justify-content: center;\n            color: #38bdf8;\n            flex-shrink: 0;\n        }\n\n        .icon-bubble.calendar {\n            color: #f59e0b;\n            background: rgba(245, 158, 11, 0.1);\n        }\n\n        .icon-bubble.sms {\n            color: #38bdf8;\n            background: rgba(56, 189, 248, 0.1);\n        }\n\n        .row-text {\n            flex: 1;\n        }\n\n        .row-title {\n            color: var(--text-secondary);\n            font-size: 12px;\n            margin-bottom: 3px;\n        }\n\n        .dates-container {\n            display: flex;\n            flex-direction: column;\n            gap: 3px;\n        }\n\n        .gregorian-date {\n            color: var(--text-main);\n            font-size: 14.5px;\n            font-weight: 600;\n        }\n\n        .hijri-date {\n            color: var(--text-secondary);\n            font-size: 12.5px;\n            display: flex;\n            align-items: center;\n            gap: 5px;\n        }\n\n        .hijri-tag {\n            font-size: 10px;\n            padding: 1px 6px;\n            background: rgba(255, 255, 255, 0.08);\n            border-radius: 4px;\n            color: var(--accent-gold);\n        }\n\n        /* Phone Input Field */\n        .form-section {\n            background: var(--card-bg);\n            border: 1px solid var(--card-border);\n            border-radius: var(--radius-md);\n            padding: 16px;\n        }\n\n        .input-label {\n            display: flex;\n            justify-content: space-between;\n            font-size: 13px;\n            color: var(--text-secondary);\n            margin-bottom: 10px;\n            font-weight: 500;\n        }\n\n        .input-badge {\n            font-size: 11px;\n            color: var(--primary);\n            background: rgba(0, 208, 132, 0.1);\n            padding: 2px 8px;\n            border-radius: 6px;\n        }\n\n        .phone-input-wrapper {\n            display: flex;\n            align-items: center;\n            background: var(--input-bg);\n            border: 1.5px solid rgba(255, 255, 255, 0.1);\n            border-radius: var(--radius-sm);\n            padding: 4px 10px;\n            direction: ltr;\n            transition: all 0.2s ease;\n        }\n\n        .phone-input-wrapper:focus-within {\n            border-color: var(--primary);\n            box-shadow: 0 0 0 3px rgba(0, 208, 132, 0.15);\n        }\n\n        .flag-box {\n            display: flex;\n            align-items: center;\n            gap: 6px;\n            padding: 6px 8px;\n            border-right: 1px solid rgba(255, 255, 255, 0.1);\n        }\n\n        .flag-box img {\n            width: 20px;\n            height: 14px;\n            border-radius: 2px;\n            object-fit: cover;\n        }\n\n        .country-code {\n            color: var(--text-secondary);\n            font-size: 14px;\n            font-weight: 500;\n        }\n\n        .phone-input {\n            flex: 1;\n            background: transparent;\n            border: none;\n            outline: none;\n            padding: 10px 12px;\n            color: var(--text-main);\n            font-size: 15px;\n            font-weight: 500;\n            letter-spacing: 0.5px;\n        }\n\n        .phone-input::placeholder {\n            color: var(--text-muted);\n            letter-spacing: 0.5px;\n        }\n\n        .input-helper {\n            margin-top: 8px;\n            font-size: 11.5px;\n            color: var(--text-muted);\n            display: flex;\n            align-items: center;\n            gap: 5px;\n        }\n\n        /* Order Breakdown Collapsible (Visual Enhancement) */\n        .items-preview {\n            background: rgba(255, 255, 255, 0.02);\n            border: 1px solid rgba(255, 255, 255, 0.05);\n            border-radius: var(--radius-sm);\n            padding: 10px 14px;\n            display: flex;\n            justify-content: space-between;\n            align-items: center;\n            font-size: 12.5px;\n            color: var(--text-secondary);\n        }\n\n        .items-tag {\n            display: inline-flex;\n            align-items: center;\n            gap: 6px;\n        }\n\n        .dot {\n            width: 6px;\n            height: 6px;\n            background-color: var(--primary);\n            border-radius: 50%;\n        }\n\n        /* Sticky Footer / Payment Area */\n        .footer {\n            padding: 16px 20px 24px;\n            background: linear-gradient(180deg, rgba(17, 24, 39, 0.7) 0%, #111827 100%);\n            border-top: 1px solid rgba(255, 255, 255, 0.05);\n            backdrop-filter: blur(8px);\n        }\n\n        .security-badge {\n            display: flex;\n            align-items: center;\n            justify-content: center;\n            gap: 6px;\n            color: var(--text-muted);\n            font-size: 11.5px;\n            margin-bottom: 12px;\n        }\n\n        .security-badge svg {\n            width: 14px;\n            height: 14px;\n            color: var(--primary);\n        }\n\n        .btn-pay {\n            width: 100%;\n            height: 56px;\n            background: var(--primary);\n            color: #052e16;\n            border: none;\n            border-radius: 16px;\n            font-size: 17px;\n            font-weight: 700;\n            display: flex;\n            align-items: center;\n            justify-content: space-between;\n            padding: 0 20px;\n            cursor: pointer;\n            box-shadow: 0 8px 24px var(--primary-glow);\n            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);\n        }\n\n        .btn-pay:hover {\n            background: var(--primary-hover);\n            transform: translateY(-1px);\n            box-shadow: 0 12px 28px rgba(0, 208, 132, 0.35);\n        }\n\n        .btn-pay:active {\n            transform: scale(0.98);\n        }\n\n        .btn-pay-content {\n            display: flex;\n            align-items: center;\n            gap: 10px;\n        }\n\n        .btn-pay-amount {\n            background: rgba(0, 0, 0, 0.14);\n            padding: 6px 12px;\n            border-radius: 10px;\n            font-size: 14px;\n            font-weight: 600;\n            direction: ltr;\n        }\n\n        /* Home Indicator */\n        .home-bar {\n            width: 134px;\n            height: 4px;\n            background: rgba(255, 255, 255, 0.25);\n            border-radius: 2px;\n            margin: 10px auto 0;\n        }\n\n        @media (max-width: 480px) {\n            body {\n                padding: 0;\n                background: var(--phone-bg);\n            }\n            .device-container {\n                height: 100vh;\n                max-width: 100%;\n                border-radius: 0;\n                border: none;\n            }\n        }\n    </style>\n</head>\n<body>\n\n    <main class=\"device-container\">\n        <!-- System Status Bar -->\n        <header class=\"status-bar\">\n            <span>09:41</span>\n            <div class=\"notch\"></div>\n            <div class=\"status-icons\">\n                <svg width=\"16\" height=\"12\" viewBox=\"0 0 16 12\" fill=\"currentColor\">\n                    <path d=\"M1 8.5C1 8.22386 1.22386 8 1.5 8H3.5C3.77614 8 4 8.22386 4 8.5V11.5C4 11.7761 3.77614 12 3.5 12H1.5C1.22386 12 1 11.7761 1 11.5V8.5Z\"/>\n                    <path d=\"M5 6C5 5.72386 5.22386 5.5 5.5 5.5H7.5C7.77614 5.5 8 5.72386 8 6V11.5C8 11.7761 7.77614 12 7.5 12H5.5C5.22386 12 5 11.7761 5 11.5V6Z\"/>\n                    <path d=\"M9 3.5C9 3.22386 9.22386 3 9.5 3H11.5C11.7761 3 12 3.22386 12 3.5V11.5C12 11.7761 11.7761 12 11.5 12H9.5C9.22386 12 9 11.7761 9 11.5V3.5Z\"/>\n                    <path d=\"M13 1C13 0.723858 13.2239 0.5 13.5 0.5H15.5C15.7761 0.5 16 0.723858 16 1V11.5C16 11.7761 15.7761 12 15.5 12H13.5C13.2239 12 13 11.7761 13 11.5V1Z\"/>\n                </svg>\n                <svg width=\"18\" height=\"12\" viewBox=\"0 0 18 12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\">\n                    <rect x=\"0.5\" y=\"0.5\" width=\"14\" height=\"11\" rx=\"2.5\"/>\n                    <path d=\"M16 4V8\" stroke-linecap=\"round\"/>\n                    <rect x=\"2\" y=\"2\" width=\"10\" height=\"8\" rx=\"1.5\" fill=\"currentColor\"/>\n                </svg>\n            </div>\n        </header>\n\n        <!-- Navigation Header -->\n        <nav class=\"header\">\n            <button class=\"btn-back\" aria-label=\"رجوع\">\n                <!-- RTL back chevron points to the right -->\n                <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n                    <polyline points=\"9 18 15 12 9 6\"></polyline>\n                </svg>\n            </button>\n            <h1 class=\"header-title\">ملخص الدفع</h1>\n            <div class=\"app-badge\" aria-hidden=\"true\">\n                <svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n                    <circle cx=\"12\" cy=\"12\" r=\"10\"></circle>\n                    <line x1=\"12\" y1=\"16\" x2=\"12\" y2=\"12\"></line>\n                    <line x1=\"12\" y1=\"8\" x2=\"12.01\" y2=\"8\"></line>\n                </svg>\n            </div>\n        </nav>\n\n        <!-- Scrollable Content -->\n        <div class=\"content\">\n\n            <!-- Amount Hero Card -->\n            <section class=\"amount-card\">\n                <div class=\"amount-badge\">\n                    <svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"currentColor\">\n                        <circle cx=\"12\" cy=\"12\" r=\"10\"/>\n                    </svg>\n                    دفع آمن وسريع\n                </div>\n                <div class=\"amount-label\">المبلغ المستحق للدفع</div>\n                <div class=\"amount-value\">\n                    <span class=\"amount-currency\">د.إ</span>\n                    <span class=\"amount-number\">1,234.50</span>\n                </div>\n                <div class=\"items-indicator\">\n                    <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\">\n                        <path d=\"M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z\"></path>\n                        <line x1=\"3\" y1=\"6\" x2=\"21\" y2=\"6\"></line>\n                        <path d=\"M16 10a4 4 0 0 1-8 0\"></path>\n                    </svg>\n                    <span>لديك <strong>3</strong> عناصر في هذا الطلب</span>\n                </div>\n            </section>\n\n            <!-- Items Quick Glance -->\n            <div class=\"items-preview\">\n                <div class=\"items-tag\">\n                    <span class=\"dot\"></span>\n                    <span>تفاصيل المشتريات المشمولة</span>\n                </div>\n                <span style=\"color: var(--text-main); font-weight: 500;\">3 منتجات</span>\n            </div>\n\n            <!-- Due Date Section -->\n            <section class=\"info-card\">\n                <div class=\"card-row\">\n                    <div class=\"icon-bubble calendar\">\n                        <svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n                            <rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\" ry=\"2\"></rect>\n                            <line x1=\"16\" y1=\"2\" x2=\"16\" y2=\"6\"></line>\n                            <line x1=\"8\" y1=\"2\" x2=\"8\" y2=\"6\"></line>\n                            <line x1=\"3\" y1=\"10\" x2=\"21\" y2=\"10\"></line>\n                        </svg>\n                    </div>\n                    <div class=\"row-text\">\n                        <div class=\"row-title\">تاريخ الاستحقاق</div>\n                        <div class=\"dates-container\">\n                            <div class=\"gregorian-date\">3 نوفمبر 2026 م</div>\n                            <div class=\"hijri-date\">\n                                <span>23 جمادى الأولى 1448 هـ</span>\n                                <span class=\"hijri-tag\">هجري</span>\n                            </div>\n                        </div>\n                    </div>\n                </div>\n            </section>\n\n            <!-- Phone Number for SMS Receipt -->\n            <section class=\"form-section\">\n                <div class=\"input-label\">\n                    <span>رقم الهاتف لإرسال الإيصال (SMS)</span>\n                    <span class=\"input-badge\">إشعار فوري</span>\n                </div>\n                \n                <div class=\"phone-input-wrapper\">\n                    <div class=\"flag-box\" title=\"الإمارات العربية المتحدة\">\n                        <!-- UAE Flag SVG -->\n                        <svg width=\"22\" height=\"15\" viewBox=\"0 0 640 480\">\n                            <rect width=\"640\" height=\"160\" fill=\"#00732f\"/>\n                            <rect y=\"160\" width=\"640\" height=\"160\" fill=\"#ffffff\"/>\n                            <rect y=\"320\" width=\"640\" height=\"160\" fill=\"#000000\"/>\n                            <rect width=\"180\" height=\"480\" fill=\"#ff0000\"/>\n                        </svg>\n                        <span class=\"country-code\">+971</span>\n                    </div>\n                    <input \n                        type=\"tel\" \n                        class=\"phone-input\" \n                        placeholder=\"050 123 4567\" \n                        id=\"phoneInput\"\n                        maxlength=\"12\"\n                        autocomplete=\"tel-national\"\n                    >\n                </div>\n\n                <div class=\"input-helper\">\n                    <svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\">\n                        <path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z\"></path>\n                    </svg>\n                    <span>سيتم إرسال نسخة من الفاتورة ورابط الدفع عبر رسالة نصية</span>\n                </div>\n            </section>\n\n        </div>\n\n        <!-- Sticky Bottom Action Footer -->\n        <footer class=\"footer\">\n            <div class=\"security-badge\">\n                <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n                    <rect x=\"3\" y=\"11\" width=\"18\" height=\"11\" rx=\"2\" ry=\"2\"></rect>\n                    <path d=\"M7 11V7a5 5 0 0 1 10 0v4\"></path>\n                </svg>\n                <span>معاملة مشفرة وآمنة وفق معايير المصرف المركزي</span>\n            </div>\n\n            <button class=\"btn-pay\" id=\"payButton\" type=\"button\">\n                <div class=\"btn-pay-content\">\n                    <svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n                        <path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"></path>\n                    </svg>\n                    <span>ادفع الآن</span>\n                </div>\n                <div class=\"btn-pay-amount\">\n                    1,234.50 د.إ\n                </div>\n            </button>\n\n            <div class=\"home-bar\"></div>\n        </footer>\n    </main>\n\n    <script>\n        // Simple automatic spacing for UAE phone format (e.g. 050 123 4567)\n        const phoneInput = document.getElementById('phoneInput');\n        phoneInput.addEventListener('input', (e) => {\n            let val = e.target.value.replace(/\\D/g, '');\n            if (val.length > 10) val = val.substring(0, 10);\n            \n            let formatted = '';\n            if (val.length > 0) formatted += val.substring(0, 3);\n            if (val.length >= 4) formatted += ' ' + val.substring(3, 6);\n            if (val.length >= 7) formatted += ' ' + val.substring(6, 10);\n            \n            e.target.value = formatted;\n        });\n\n        // Pay action micro-interaction\n        const payButton = document.getElementById('payButton');\n        payButton.addEventListener('click', () => {\n            payButton.style.opacity = '0.85';\n            payButton.querySelector('span').innerText = 'جاري المعالجة...';\n            setTimeout(() => {\n                alert('تم استلام طلب الدفع بنجاح بمبلغ 1,234.50 درهم إماراتي.');\n                payButton.style.opacity = '1';\n                payButton.querySelector('span').innerText = 'ادفع الآن';\n            }, 600);\n        });\n    </script>\n</body>\n</html>\n```",
+  "usage": {
+    "input": 188,
+    "output": 7827
+  },
+  "ms": 213746,
+  "finish": "STOP",
+  "reasoningTokens": 1468,
+  "servedModel": "gemini-3.8-flash",
+  "ok": true,
+  "rulesPassed": 32,
+  "score": 78,
+  "missing": [],
+  "findings": [
+    {
+      "rule": "content/drops-arabic-digits",
+      "title": "A code field that deletes Arabic digits",
+      "severity": "error",
+      "box": {
+        "x": 124,
+        "y": 553,
+        "width": 218,
+        "height": 39
+      },
+      "message": "Typing ١٢ into this phone field kept neither ١٢ nor 12, so Arabic digits are deleted.",
+      "fix": "Accept Arabic-Indic digits and convert them to 0 to 9 before checking or sending the value, instead of stripping them.",
+      "snippet": "<input type=\"tel\" class=\"phone-input\" placeholder=\"050 123 4567\" id=\"phoneInput\" maxlength=\"12\" autocomplete=\"tel-national\">"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 144.5,
+        "y": 152,
+        "width": 83,
+        "height": 15
+      },
+      "message": "\"دفع آمن وسريع\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<div class=\"amount-badge\">\n                    <svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"currentColor\">\n                        <circle cx=\"12\" cy=\""
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 133.5,
+        "y": 184,
+        "width": 123,
+        "height": 16
+      },
+      "message": "\"المبلغ المستحق للدفع\" is 13px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<div class=\"amount-label\">المبلغ المستحق للدفع</div>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 234,
+        "y": 285,
+        "width": 34,
+        "height": 17
+      },
+      "message": "\"لديك\" is 13.5px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span>لديك <strong>3</strong> عناصر في هذا الطلب</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 98,
+        "y": 285,
+        "width": 128,
+        "height": 17
+      },
+      "message": "\"عناصر في هذا الطلب\" is 13.5px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span>لديك <strong>3</strong> عناصر في هذا الطلب</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 182,
+        "y": 354,
+        "width": 161,
+        "height": 16
+      },
+      "message": "\"تفاصيل المشتريات المشمولة\" is 12.5px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span>تفاصيل المشتريات المشمولة</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 35,
+        "y": 354,
+        "width": 54,
+        "height": 16
+      },
+      "message": "\"3 منتجات\" is 12.5px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span style=\"color: var(--text-main); font-weight: 500;\">3 منتجات</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 220,
+        "y": 414,
+        "width": 81,
+        "height": 15
+      },
+      "message": "\"تاريخ الاستحقاق\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<div class=\"row-title\">تاريخ الاستحقاق</div>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 166,
+        "y": 454,
+        "width": 135,
+        "height": 16
+      },
+      "message": "\"23 جمادى الأولى 1448 هـ\" is 12.5px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span>23 جمادى الأولى 1448 هـ</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 128,
+        "y": 455.5,
+        "width": 27,
+        "height": 13
+      },
+      "message": "\"هجري\" is 10px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"hijri-tag\">هجري</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 158,
+        "y": 520,
+        "width": 195,
+        "height": 16
+      },
+      "message": "\"رقم الهاتف لإرسال الإيصال (SMS)\" is 13px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span>رقم الهاتف لإرسال الإيصال (SMS)</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 45,
+        "y": 522,
+        "width": 58,
+        "height": 14
+      },
+      "message": "\"إشعار فوري\" is 11px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"input-badge\">إشعار فوري</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 38,
+        "y": 605,
+        "width": 296,
+        "height": 15
+      },
+      "message": "\"سيتم إرسال نسخة من الفاتورة ورابط الدفع …\" is 11.5px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span>سيتم إرسال نسخة من الفاتورة ورابط الدفع عبر رسالة نصية</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 58,
+        "y": 723,
+        "width": 254,
+        "height": 15
+      },
+      "message": "\"معاملة مشفرة وآمنة وفق معايير المصرف الم…\" is 11.5px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span>معاملة مشفرة وآمنة وفق معايير المصرف المركزي</span>"
+    }
+  ],
+  "unreadableStylesheets": 1,
+  "pageHeight": 844
+}

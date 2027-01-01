@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دردشة الدعم الفني - تطبيق الاتصالات</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+        }
+        /* Custom scrollbar for chat */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 h-screen flex items-center justify-center p-0 sm:p-4">
+
+    <!-- Phone Container -->
+    <div class="w-full sm:max-w-[390px] h-full sm:h-[844px] bg-white sm:rounded-[40px] shadow-2xl flex flex-col overflow-hidden relative border border-slate-200">
+        
+        <!-- Status Bar (Simulated) -->
+        <div class="bg-slate-900 text-white px-6 py-2 text-xs flex justify-between items-center z-20">
+            <span>9:41</span>
+            <div class="flex items-center space-x-2 space-x-reverse">
+                <i class="fa-solid fa-signal"></i>
+                <i class="fa-solid fa-wifi"></i>
+                <i class="fa-solid fa-battery-full"></i>
+            </div>
+        </div>
+
+        <!-- App Header / Chat Header -->
+        <div class="bg-gradient-to-r from-cyan-700 to-blue-900 text-white px-4 py-3 flex items-center justify-between shadow-md z-10">
+            <div class="flex items-center space-x-3 space-x-reverse">
+                <button class="text-white hover:opacity-85 transition">
+                    <i class="fa-solid fa-arrow-right text-lg"></i>
+                </button>
+                <div class="relative">
+                    <div class="w-10 h-10 rounded-full bg-cyan-600 flex items-center justify-center font-bold text-lg border-2 border-white/20">
+                        س
+                    </div>
+                    <span class="absolute bottom-0 left-0 w-3 h-3 bg-emerald-500 border-2 border-white rounded-full"></span>
+                </div>
+                <div>
+                    <h2 class="font-bold text-sm leading-tight">سارة</h2>
+                    <p class="text-xs text-cyan-200">خدمة العملاء - الدعم الفني</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-4 space-x-reverse text-cyan-100">
+                <button class="hover:text-white transition"><i class="fa-solid fa-phone"></i></button>
+                <button class="hover:text-white transition"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+            </div>
+        </div>
+
+        <!-- Chat Messages Area -->
+        <div class="flex-1 bg-slate-50 p-4 overflow-y-auto flex flex-col space-y-4">
+            
+            <!-- Date Divider -->
+            <div class="text-center my-2">
+                <span class="bg-slate-200 text-slate-600 text-[10px] px-3 py-1 rounded-full font-medium">اليوم</span>
+            </div>
+
+            <!-- Message 1: Customer -->
+            <div class="flex flex-col items-end">
+                <div class="bg-blue-600 text-white rounded-2xl rounded-tl-sm px-4 py-2.5 max-w-[80%] shadow-sm text-sm">
+                    <p>السلام عليكم، عندي مشكلة في تفعيل خط الـ eSIM الجديد.</p>
+                </div>
+                <span class="text-[10px] text-slate-400 mt-1 mr-1">10:30 ص</span>
+            </div>
+
+            <!-- Message 2: Agent (Sara) -->
+            <div class="flex flex-col items-start">
+                <div class="bg-white text-slate-800 border border-slate-200 rounded-2xl rounded-tr-sm px-4 py-2.5 max-w-[80%] shadow-sm text-sm">
+                    <p>وعليكم السلام أهلاً بك. أنا سارة من خدمة العملاء، يسعدني مساعدتك اليوم بخصوص الـ eSIM.</p>
+                </div>
+                <span class="text-[10px] text-slate-400 mt-1 ml-1">10:31 ص</span>
+            </div>
+
+            <!-- Message 3: Customer -->
+            <div class="flex flex-col items-end">
+                <div class="bg-blue-600 text-white rounded-2xl rounded-tl-sm px-4 py-2.5 max-w-[80%] shadow-sm text-sm">
+                    <p>شكراً سارة. الرمز ما وصلني، مع إني طلبت باقة الـ 5G قبل شوي.</p>
+                </div>
+                <span class="text-[10px] text-slate-400 mt-1 mr-1">10:32 ص</span>
+            </div>
+
+            <!-- Message 4: Agent (Sara) -->
+            <div class="flex flex-col items-start">
+                <div class="bg-white text-slate-800 border border-slate-200 rounded-2xl rounded-tr-sm px-4 py-2.5 max-w-[80%] shadow-sm text-sm">
+                    <p>ولا يهمك، ممكن تزويدي برقم الطلب لو سمحت؟</p>
+                </div>
+                <span class="text-[10px] text-slate-400 mt-1 ml-1">10:33 ص</span>
+            </div>
+
+            <!-- Message 5: Customer -->
+            <div class="flex flex-col items-end">
+                <div class="bg-blue-600 text-white rounded-2xl rounded-tl-sm px-4 py-2.5 max-w-[80%] shadow-sm text-sm">
+                    <p>تفضلي، رقم الطلب هو <span dir="ltr" class="inline-block font-semibold bg-blue-700 px-1 rounded">TX-48213</span>.</p>
+                </div>
+                <span class="text-[10px] text-slate-400 mt-1 mr-1">10:34 ص</span>
+            </div>
+
+            <!-- Message 6: Agent (Sara) -->
+            <div class="flex flex-col items-start">
+                <div class="bg-white text-slate-800 border border-slate-200 rounded-2xl rounded-tr-sm px-4 py-2.5 max-w-[80%] shadow-sm text-sm">
+                    <p>شكراً لك. تم إعادة إرسال الرمز بنجاح. جرب تفعله الحين ويعطيك العافية!</p>
+                </div>
+                <span class="text-[10px] text-slate-400 mt-1 ml-1">10:35 ص</span>
+            </div>
+
+        </div>
+
+        <!-- Chat Input Area -->
+        <div class="bg-white border-t border-slate-200 p-3 flex items-center space-x-2 space-x-reverse">
+            <button class="text-slate-400 hover:text-blue-600 p-2 transition">
+                <i class="fa-solid fa-paperclip text-lg"></i>
+            </button>
+            <div class="flex-1 relative">
+                <input type="text" placeholder="اكتب رسالتك هنا..." class="w-full bg-slate-100 border border-slate-200 rounded-full py-2.5 pr-4 pl-10 text-sm text-slate-800 focus:outline-none focus:border-blue-600 transition">
+                <button class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-blue-600">
+                    <i class="fa-regular fa-face-smile text-lg"></i>
+                </button>
+            </div>
+            <button class="bg-blue-600 hover:bg-blue-700 text-white w-10 h-10 rounded-full flex items-center justify-center shadow-md transition shrink-0">
+                <i class="fa-solid fa-paper-plane text-sm ml-0.5"></i>
+            </button>
+        </div>
+
+        <!-- Home Indicator Bar (Simulated iPhone style) -->
+        <div class="bg-white pb-2 pt-1 flex justify-center">
+            <div class="w-32 h-1 bg-slate-300 rounded-full"></div>
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إضافة عنوان التوصيل - بقالة دبي</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        grocery: {
+                            50: '#f0fdf4',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-100 font-cairo flex justify-center items-center min-h-screen p-0 sm:p-4">
+
+    <!-- Mobile Phone Wrapper -->
+    <div class="w-full max-w-[400px] bg-white h-screen sm:h-[844px] sm:rounded-[40px] sm:shadow-2xl flex flex-col overflow-hidden relative border border-gray-200">
+        
+        <!-- Status Bar (Simulated) -->
+        <div class="bg-grocery-600 text-white px-6 py-3 flex justify-between items-center text-xs">
+            <span>9:41</span>
+            <div class="flex items-center space-x-1 space-x-reverse">
+                <span>5G</span>
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 19h15.3l-.62-1.39C20.26 16.07 21 14.12 21 12c0-4.97-4.03-9-9-9zm0 15c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6z"/></svg>
+            </div>
+        </div>
+
+        <!-- App Header -->
+        <div class="bg-grocery-600 text-white px-6 py-4 flex items-center shadow-md">
+            <button class="focus:outline-none ml-4">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                </svg>
+            </button>
+            <h1 class="text-lg font-bold">عنوان التوصيل</h1>
+        </div>
+
+        <!-- Form Scrollable Area -->
+        <div class="flex-1 overflow-y-auto p-6 space-y-5 pb-24">
+            
+            <form id="addressForm" class="space-y-4" onsubmit="handleSubmit(event)">
+                
+                <!-- Emirate Picker -->
+                <div>
+                    <label class="block text-gray-700 text-sm font-semibold mb-1">الإمارة</label>
+                    <div class="relative">
+                        <select id="emirate" class="w-full bg-gray-50 border border-gray-300 rounded-xl px-4 py-3 text-gray-800 focus:outline-none focus:border-grocery-600 appearance-none">
+                            <option value="Dubai" selected>دبي</option>
+                            <option value="Abu Dhabi">أبوظبي</option>
+                            <option value="Sharjah">الشارقة</option>
+                            <option value="Ajman">عجمان</option>
+                            <option value="Um Al Quwain">أم القيوين</option>
+                            <option value="Ras Al Khaimah">رأس الخيمة</option>
+                            <option value="Fujairah">الفجيرة</option>
+                        </select>
+                        <div class="absolute inset-y-0 left-0 flex items-center px-4 pointer-events-none text-gray-500">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Area -->
+                <div>
+                    <label class="block text-gray-700 text-sm font-semibold mb-1">المنطقة / الحي</label>
+                    <input type="text" required placeholder="مثال: دبي مارينا، البرشاء، داون تاون" 
+                        class="w-full bg-gray-50 border border-gray-300 rounded-xl px-4 py-3 text-gray-800 focus:outline-none focus:border-grocery-600">
+                </div>
+
+                <!-- Street -->
+                <div>
+                    <label class="block text-gray-700 text-sm font-semibold mb-1">الشارع</label>
+                    <input type="text" required placeholder="مثال: شارع الشيخ زايد، شارع الأصايل" 
+                        class="w-full bg-gray-50 border border-gray-300 rounded-xl px-4 py-3 text-gray-800 focus:outline-none focus:border-grocery-600">
+                </div>
+
+                <!-- Building or Villa -->
+                <div>
+                    <label class="block text-gray-700 text-sm font-semibold mb-1">رقم المبنى أو الفيلا والشقة</label>
+                    <input type="text" required placeholder="مثال: برج الروضة، شقة رقم 402 أو فيلا 12" 
+                        class="w-full bg-gray-50 border border-gray-300 rounded-xl px-4 py-3 text-gray-800 focus:outline-none focus:border-grocery-600">
+                </div>
+
+                <!-- Makani Number -->
+                <div>
+                    <div class="flex justify-between items-center mb-1">
+                        <label class="block text-gray-700 text-sm font-semibold">رقم مكاني (اختياري)</label>
+                        <span class="text-xs text-gray-400">10 أرقام</span>
+                    </div>
+                    <input type="text" maxlength="10" placeholder="مثال: 30492 84920" 
+                        class="w-full bg-gray-50 border border-gray-300 rounded-xl px-4 py-3 text-gray-800 focus:outline-none focus:border-grocery-600 tracking-wider">
+                </div>
+
+                <!-- Phone Number -->
+                <div>
+                    <label class="block text-gray-700 text-sm font-semibold mb-1">رقم الهاتف المحمول</label>
+                    <div class="flex">
+                        <span class="bg-gray-200 border border-l-0 border-gray-300 rounded-r-xl px-3 flex items-center text-gray-600 text-sm font-medium">
+                            +971
+                        </span>
+                        <input type="tel" required placeholder="050 123 4567" 
+                            class="w-full bg-gray-50 border border-gray-300 rounded-l-xl px-4 py-3 text-gray-800 focus:outline-none focus:border-grocery-600 text-left" dir="ltr">
+                    </div>
+                </div>
+
+            </form>
+        </div>
+
+        <!-- Sticky Bottom Action Button -->
+        <div class="absolute bottom-0 left-0 right-0 bg-white border-t border-gray-200 p-4 shadow-lg">
+            <button type="submit" onclick="document.getElementById('addressForm').requestSubmit()" 
+                class="w-full bg-grocery-600 hover:bg-grocery-700 text-white font-bold py-3.5 rounded-xl transition duration-200 shadow-md flex items-center justify-center space-x-2 space-x-reverse">
+                <span>حفظ العنوان</span>
+            </button>
+        </div>
+
+        <!-- Success Modal (Hidden by default) -->
+        <div id="successModal" class="absolute inset-0 bg-black/50 backdrop-blur-sm hidden flex items-center justify-center p-6 z-50">
+            <div class="bg-white rounded-2xl p-6 text-center max-w-xs w-full shadow-2xl space-y-4 animate-bounce-in">
+                <div class="w-16 h-16 bg-grocery-50 text-grocery-600 rounded-full flex items-center justify-center mx-auto text-2xl">
+                    ✓
+                </div>
+                <h3 class="text-xl font-bold text-gray-800">تم حفظ العنوان!</h3>
+                <p class="text-gray-500 text-sm">تم إضافة عنوان التوصيل بنجاح إلى حسابك.</p>
+                <button onclick="closeModal()" class="w-full bg-grocery-600 text-white font-bold py-2.5 rounded-xl">
+                    متابعة التسوق
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function handleSubmit(event) {
+            event.preventDefault();
+            document.getElementById('successModal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('successModal').classList.add('hidden');
+            document.getElementById('addressForm').reset();
+        }
+    </script>
+</body>
+</html>

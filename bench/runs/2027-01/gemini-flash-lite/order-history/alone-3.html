@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سجل الطلبات - متجر أمل</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Tajawal -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#10b981', // Emerald green, popular in Saudi apps
+                        primaryDark: '#047857',
+                        secondary: '#1e293b'
+                    },
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-900 flex justify-center items-center min-h-screen p-0 sm:p-4">
+
+    <!-- Phone Frame Container -->
+    <div class="w-full sm:max-w-[390px] h-screen sm:h-[844px] bg-slate-50 sm:rounded-[40px] shadow-2xl overflow-hidden flex flex-col relative border-0 sm:border-8 sm:border-slate-800">
+
+        <!-- Mobile Status Bar Mockup -->
+        <div class="bg-white px-6 pt-3 pb-2 flex justify-between items-center text-xs font-bold text-slate-800 z-20">
+            <span>9:41</span>
+            <div class="flex items-center space-x-2 space-x-reverse">
+                <i class="fa-solid fa-signal"></i>
+                <i class="fa-solid fa-wifi"></i>
+                <i class="fa-solid fa-battery-full text-emerald-600"></i>
+            </div>
+        </div>
+
+        <!-- App Header -->
+        <header class="bg-white px-6 py-4 shadow-sm z-10 flex items-center justify-between">
+            <button class="w-9 h-9 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 hover:bg-slate-200 transition">
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+            <h1 class="text-lg font-bold text-slate-800">سجل الطلبات</h1>
+            <div class="w-9"></div> <!-- Spacer for symmetry -->
+        </header>
+
+        <!-- Filter Tabs -->
+        <div class="bg-white px-6 py-2 flex gap-2 border-b border-slate-100 overflow-x-auto no-scrollbar">
+            <button class="px-4 py-1.5 bg-emerald-50 text-emerald-700 text-xs font-bold rounded-full border border-emerald-200 whitespace-nowrap">الكل (٤)</button>
+            <button class="px-4 py-1.5 bg-slate-100 text-slate-600 text-xs font-medium rounded-full whitespace-nowrap">الحالية</button>
+            <button class="px-4 py-1.5 bg-slate-100 text-slate-600 text-xs font-medium rounded-full whitespace-nowrap">المكتملة</button>
+            <button class="px-4 py-1.5 bg-slate-100 text-slate-600 text-xs font-medium rounded-full whitespace-nowrap">الملغاة</button>
+        </div>
+
+        <!-- Orders Scrollable List -->
+        <main class="flex-1 overflow-y-auto p-4 space-y-3">
+
+            <!-- Order 1: Delivered -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 hover:shadow-md transition">
+                <div class="flex justify-between items-start mb-3">
+                    <div>
+                        <span class="text-xs text-slate-400 block mb-0.5">رقم الطلب</span>
+                        <span class="text-sm font-bold text-slate-800">#A-10293</span>
+                    </div>
+                    <!-- Status Badge -->
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-600">
+                        <i class="fa-solid fa-circle-check text-[10px]"></i>
+                        تم التوصيل
+                    </span>
+                </div>
+
+                <div class="border-t border-slate-100 pt-3 mb-3 text-xs text-slate-500 space-y-1">
+                    <div class="flex justify-between">
+                        <span>التاريخ الميلادي:</span>
+                        <span class="font-medium text-slate-700">15 أكتوبر 2023</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>التاريخ الهجري:</span>
+                        <span class="font-medium text-slate-700">01 ربيع الآخر 1445</span>
+                    </div>
+                </div>
+
+                <div class="border-t border-slate-100 pt-3 flex justify-between items-center">
+                    <div>
+                        <span class="text-[11px] text-slate-400 block">إجمالي المبلغ</span>
+                        <span class="text-sm font-black text-slate-900">345.00 <span class="text-xs font-normal text-slate-600">ر.س</span></span>
+                    </div>
+                    <button class="px-4 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition">
+                        تفاصيل الطلب
+                    </button>
+                </div>
+            </div>
+
+            <!-- Order 2: On the Way -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 hover:shadow-md transition">
+                <div class="flex justify-between items-start mb-3">
+                    <div>
+                        <span class="text-xs text-slate-400 block mb-0.5">رقم الطلب</span>
+                        <span class="text-sm font-bold text-slate-800">#B-44821</span>
+                    </div>
+                    <!-- Status Badge -->
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-600">
+                        <i class="fa-solid fa-truck-fast text-[10px]"></i>
+                        جاري التوصيل
+                    </span>
+                </div>
+
+                <div class="border-t border-slate-100 pt-3 mb-3 text-xs text-slate-500 space-y-1">
+                    <div class="flex justify-between">
+                        <span>التاريخ الميلادي:</span>
+                        <span class="font-medium text-slate-700">12 أكتوبر 2023</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>التاريخ الهجري:</span>
+                        <span class="font-medium text-slate-700">27 ربيع الأول 1445</span>
+                    </div>
+                </div>
+
+                <div class="border-t border-slate-100 pt-3 flex justify-between items-center">
+                    <div>
+                        <span class="text-[11px] text-slate-400 block">إجمالي المبلغ</span>
+                        <span class="text-sm font-black text-slate-900">120.50 <span class="text-xs font-normal text-slate-600">ر.س</span></span>
+                    </div>
+                    <button class="px-4 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl transition shadow-sm shadow-emerald-200">
+                        تتبع الشحنة
+                    </button>
+                </div>
+            </div>
+
+            <!-- Order 3: Cancelled -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 hover:shadow-md transition">
+                <div class="flex justify-between items-start mb-3">
+                    <div>
+                        <span class="text-xs text-slate-400 block mb-0.5">رقم الطلب</span>
+                        <span class="text-sm font-bold text-slate-800">#C-99382</span>
+                    </div>
+                    <!-- Status Badge -->
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-600">
+                        <i class="fa-solid fa-circle-xmark text-[10px]"></i>
+                        ملغي
+                    </span>
+                </div>
+
+                <div class="border-t border-slate-100 pt-3 mb-3 text-xs text-slate-500 space-y-1">
+                    <div class="flex justify-between">
+                        <span>التاريخ الميلادي:</span>
+                        <span class="font-medium text-slate-700">05 أكتوبر 2023</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>التاريخ الهجري:</span>
+                        <span class="font-medium text-slate-700">20 ربيع الأول 1445</span>
+                    </div>
+                </div>
+
+                <div class="border-t border-slate-100 pt-3 flex justify-between items-center">
+                    <div>
+                        <span class="text-[11px] text-slate-400 block">إجمالي المبلغ</span>
+                        <span class="text-sm font-black text-slate-900">890.00 <span class="text-xs font-normal text-slate-600">ر.س</span></span>
+                    </div>
+                    <button class="px-4 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition">
+                        إعادة الطلب
+                    </button>
+                </div>
+            </div>
+
+            <!-- Order 4: Delivered -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 hover:shadow-md transition">
+                <div class="flex justify-between items-start mb-3">
+                    <div>
+                        <span class="text-xs text-slate-400 block mb-0.5">رقم الطلب</span>
+                        <span class="text-sm font-bold text-slate-800">#A-10112</span>
+                    </div>
+                    <!-- Status Badge -->
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-600">
+                        <i class="fa-solid fa-circle-check text-[10px]"></i>
+                        تم التوصيل
+                    </span>
+                </div>
+
+                <div class="border-t border-slate-100 pt-3 mb-3 text-xs text-slate-500 space-y-1">
+                    <div class="flex justify-between">
+                        <span>التاريخ الميلادي:</span>
+                        <span class="font-medium text-slate-700">28 سبتمبر 2023</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>التاريخ الهجري:</span>
+                        <span class="font-medium text-slate-700">13 ربيع الأول 1445</span>
+                    </div>
+                </div>
+
+                <div class="border-t border-slate-100 pt-3 flex justify-between items-center">
+                    <div>
+                        <span class="text-[11px] text-slate-400 block">إجمالي المبلغ</span>
+                        <span class="text-sm font-black text-slate-900">75.00 <span class="text-xs font-normal text-slate-600">ر.س</span></span>
+                    </div>
+                    <button class="px-4 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition">
+                        تفاصيل الطلب
+                    </button>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Bottom Navigation Bar -->
+        <nav class="bg-white border-t border-slate-100 px-6 py-3 flex justify-between items-center text-xs text-slate-400">
+            <a href="#" class="flex flex-col items-center gap-1 hover:text-emerald-600 transition">
+                <i class="fa-solid fa-house text-lg"></i>
+                <span>الرئيسية</span>
+            </a>
+            <a href="#" class="flex flex-col items-center gap-1 hover:text-emerald-600 transition">
+                <i class="fa-solid fa-store text-lg"></i>
+                <span>التسوق</span>
+            </a>
+            <a href="#" class="flex flex-col items-center gap-1 text-emerald-600 font-bold">
+                <i class="fa-solid fa-bag-shopping text-lg"></i>
+                <span>طلباتي</span>
+            </a>
+            <a href="#" class="flex flex-col items-center gap-1 hover:text-emerald-600 transition">
+                <i class="fa-solid fa-user text-lg"></i>
+                <span>حسابي</span>
+            </a>
+        </nav>
+
+        <!-- iPhone Home Indicator bar -->
+        <div class="bg-white pb-1 pt-1 flex justify-center">
+            <div class="w-32 h-1 bg-slate-300 rounded-full"></div>
+        </div>
+
+    </div>
+
+</body>
+</html>

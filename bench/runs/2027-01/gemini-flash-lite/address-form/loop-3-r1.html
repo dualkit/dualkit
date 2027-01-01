@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>عنوان التوصيل - بقالة دبي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #f8fafc;
+      --card-bg: #ffffff;
+      --primary: #059669;
+      --primary-hover: #047857;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border-color: #cbd5e1;
+      --error-color: #dc2626;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    :lang(ar) {
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    /* Mobile Frame Container */
+    .mobile-frame {
+      max-width: 430px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 25px rgba(0, 0, 0, 0.05);
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      align-items: center;
+      padding: 20px 20px 16px;
+      border-bottom: 1px solid #f1f5f9;
+      position: sticky;
+      top: 0;
+      background: var(--card-bg);
+      z-index: 10;
+    }
+
+    .back-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      margin-inline-end: 12px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .back-btn:hover {
+      background-color: #f1f5f9;
+    }
+
+    .back-btn svg {
+      width: 24px;
+      height: 24px;
+      fill: var(--text-main);
+    }
+
+    .back-btn svg:dir(rtl) {
+      transform: scaleX(-1);
+    }
+
+    h1 {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    /* Form Body */
+    .form-container {
+      padding: 24px 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding-bottom: 100px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    label {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    .optional {
+      color: var(--text-muted);
+      font-weight: 400;
+      font-size: 14px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      font-size: 16px;
+      font-family: inherit;
+      background-color: #ffffff;
+      color: var(--text-main);
+      transition: border-color 0.2s, box-shadow 0.2s;
+      appearance: none;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.1);
+    }
+
+    input:placeholder-shown {
+      direction: rtl;
+      text-align: right;
+    }
+
+    /* Select arrow positioning for RTL */
+    .select-wrapper {
+      position: relative;
+    }
+
+    .select-wrapper::after {
+      content: "";
+      position: absolute;
+      inset-inline-end: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 10px;
+      height: 6px;
+      background-color: var(--text-muted);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      pointer-events: none;
+    }
+
+    .select-wrapper select {
+      padding-inline-end: 40px;
+      cursor: pointer;
+    }
+
+    /* Phone input special styling */
+    .phone-input-wrapper {
+      display: flex;
+      direction: ltr;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      overflow: hidden;
+      background-color: #ffffff;
+    }
+
+    .phone-input-wrapper:focus-within {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.1);
+    }
+
+    .phone-prefix {
+      background-color: #f8fafc;
+      padding: 14px 16px;
+      border-inline-end: 1px solid var(--border-color);
+      font-weight: 500;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 16px;
+    }
+
+    .phone-input-wrapper input {
+      border: none;
+      border-radius: 0;
+      box-shadow: none !important;
+    }
+
+    .hint {
+      font-size: 14px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Footer CTA */
+    .footer-cta {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--card-bg);
+      padding: 16px 20px 24px;
+      border-top: 1px solid #f1f5f9;
+      display: flex;
+      justify-content: center;
+      z-index: 20;
+    }
+
+    .cta-container {
+      width: 100%;
+      max-width: 430px;
+    }
+
+    .save-btn {
+      width: 100%;
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 16px;
+      font-size: 16px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      text-align: center;
+    }
+
+    .save-btn:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .save-btn:active {
+      transform: scale(0.99);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="mobile-frame">
+    <!-- Header -->
+    <header>
+      <button class="back-btn" aria-label="الرجوع">
+        <svg viewBox="0 0 24 24">
+          <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+        </svg>
+      </button>
+      <h1>إضافة عنوان التوصيل</h1>
+    </header>
+
+    <!-- Form Content -->
+    <main>
+      <form class="form-container" onsubmit="event.preventDefault();">
+        
+        <!-- Emirate Picker -->
+        <div class="field-group">
+          <label for="emirate">الإمارة</label>
+          <div class="select-wrapper">
+            <select id="emirate" name="emirate" required>
+              <option value="dubai" selected>دبي</option>
+              <option value="abu-dhabi">أبوظبي</option>
+              <option value="sharjah">الشارقة</option>
+              <option value="ajman">عجمان</option>
+              <option value="umm-al-quwain">أم القيوين</option>
+              <option value="ras-al-khaimah">رأس الخيمة</option>
+              <option value="fujairah">الفجيرة</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Area -->
+        <div class="field-group">
+          <label for="area">المنطقة</label>
+          <input type="text" id="area" name="area" placeholder="مثال: البرشاء 1، مرسى دبي" dir="auto" required>
+        </div>
+
+        <!-- Street -->
+        <div class="field-group">
+          <label for="street">الشارع</label>
+          <input type="text" id="street" name="street" placeholder="مثال: شارع الملك سلمان بن عبد العزيز آل سعود" dir="auto" required>
+        </div>
+
+        <!-- Building or Villa -->
+        <div class="field-group">
+          <label for="building">المبنى أو الفيلا</label>
+          <input type="text" id="building" name="building" placeholder="مثال: برج الماس، شقة 1202 أو فيلا رقم 4" dir="auto" required>
+        </div>
+
+        <!-- Makani Number -->
+        <div class="field-group">
+          <label for="makani">رقم مكاني <span class="optional">(اختياري لتحديد دقيق موقعك)</span></label>
+          <input type="text" id="makani" name="makani" placeholder="30492 85910" inputmode="numeric" dir="ltr" maxlength="11">
+          <span class="hint">رقم مكاني يتكون من 10 أرقام وموجود على مدخل المبنى</span>
+        </div>
+
+        <!-- Phone Number -->
+        <div class="field-group">
+          <label for="phone">رقم الهاتف المتحرك</label>
+          <div class="phone-input-wrapper">
+            <span class="phone-prefix">+971</span>
+            <input type="tel" id="phone" name="phone" inputmode="tel" placeholder="50 123 4567" autocomplete="tel" required>
+          </div>
+          <span class="hint">مثال للاستخدام: <bdi dir="ltr">050 123 4567</bdi></span>
+        </div>
+
+        <!-- Submit CTA Footer -->
+        <div class="footer-cta">
+          <div class="cta-container">
+            <button type="submit" class="save-btn">حفظ العنوان</button>
+          </div>
+        </div>
+
+      </form>
+    </main>
+  </div>
+
+</body>
+</html>

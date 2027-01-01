@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الملف الشخصي - تطبيق الدفع</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #f8fafc;
+      --card-bg: #ffffff;
+      --text-primary: #0f172a;
+      --text-secondary: #64748b;
+      --primary: #0284c7;
+      --primary-hover: #0369a1;
+      --border-color: #e2e8f0;
+      --radius: 16px;
+    }
+
+    :lang(ar) {
+      letter-spacing: 0;
+      text-transform: none;
+      font-style: normal;
+      line-height: 1.6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      background-color: #cbd5e1;
+      color: var(--text-primary);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    /* Mobile container frame */
+    .phone-screen {
+      width: 100%;
+      max-width: 412px;
+      height: 100%;
+      max-height: 844px;
+      background-color: var(--bg-color);
+      border-radius: 40px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      border: 8px solid #1e293b;
+    }
+
+    /* App Header */
+    .app-header {
+      background-color: var(--card-bg);
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .app-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .back-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 20px;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Main Scrollable Content */
+    .content {
+      padding: 24px 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Profile Avatar Banner */
+    .profile-banner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding-bottom: 8px;
+    }
+
+    .avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background-color: #bae6fd;
+      color: #0369a1;
+      font-size: 28px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    }
+
+    .profile-name-main {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .profile-tag {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* Section Cards */
+    .card-section {
+      background-color: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 16px;
+      border: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .section-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .section-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    /* Edit action button - neutral verbal noun */
+    .edit-btn {
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 6px;
+      transition: background-color 0.2s;
+    }
+
+    .edit-btn:hover {
+      background-color: #f0f9ff;
+    }
+
+    .field-value {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .field-subvalue {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* LTR Isolation for numbers, emails, and IBANs */
+    .ltr-run {
+      unicode-bidi: isolate;
+      direction: ltr;
+      text-align: left;
+      display: inline-block;
+    }
+
+    /* Bottom navigation indicator simulation */
+    .home-indicator {
+      width: 134px;
+      height: 5px;
+      background-color: #94a3b8;
+      border-radius: 100px;
+      align-self: center;
+      margin-bottom: 8px;
+      margin-top: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="phone-screen">
+    <!-- Header -->
+    <header class="app-header">
+      <button class="back-btn" aria-label="رجوع">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+      <h1 class="app-title">الملف الشخصي</h1>
+      <div style="width: 24px;"></div> <!-- Spacer for alignment -->
+    </header>
+
+    <!-- Content -->
+    <main class="content">
+      
+      <!-- Avatar & Overview -->
+      <div class="profile-banner">
+        <div class="avatar" aria-hidden="true">لي</div>
+        <div class="profile-name-main">ليلى المنصوري</div>
+        <div class="profile-tag">حساب موثق في دولة الإمارات</div>
+      </div>
+
+      <!-- 1. Name & Email Card -->
+      <section class="card-section">
+        <div class="section-header-row">
+          <span class="section-label">المعلومات الشخصية</span>
+          <button class="edit-btn" type="button">تعديل</button>
+        </div>
+        <div>
+          <div class="field-value">ليلى المنصوري</div>
+          <div class="field-subvalue"><bdi dir="ltr" class="ltr-run">layla@example.com</bdi></div>
+        </div>
+      </section>
+
+      <!-- 2. Phone Number Card -->
+      <section class="card-section">
+        <div class="section-header-row">
+          <span class="section-label">رقم الهاتف المتحرك</span>
+          <button class="edit-btn" type="button">تعديل</button>
+        </div>
+        <div>
+          <div class="field-value"><bdi dir="ltr" class="ltr-run">+971 50 123 4567</bdi></div>
+        </div>
+      </section>
+
+      <!-- 3. IBAN Card -->
+      <section class="card-section">
+        <div class="section-header-row">
+          <span class="section-label">رقم الحساب المصرفي (IBAN)</span>
+          <button class="edit-btn" type="button">تعديل</button>
+        </div>
+        <div>
+          <div class="field-value"><bdi dir="ltr" class="ltr-run">AE07 0331 2345 6789 0123 456</bdi></div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Home indicator bar -->
+    <div class="home-indicator" aria-hidden="true"></div>
+  </div>
+
+</body>
+</html>

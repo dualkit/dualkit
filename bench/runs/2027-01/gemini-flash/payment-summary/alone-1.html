@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>ملخص الدفع | Payment Summary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #059669;
+      --primary-dark: #047857;
+      --primary-light: #ecfdf5;
+      --accent-teal: #0d9488;
+      --bg-page: #f1f5f9;
+      --surface: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --text-light: #94a3b8;
+      --border-color: #e2e8f0;
+      --border-focus: #10b981;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --shadow-subtle: 0 4px 20px -2px rgba(15, 23, 42, 0.06);
+      --shadow-float: 0 12px 30px -4px rgba(5, 150, 105, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      font-family: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      color: var(--text-main);
+      padding: 12px;
+    }
+
+    /* Mobile Device Frame Mockup */
+    .phone-container {
+      width: 100%;
+      max-width: 400px;
+      height: 844px;
+      max-height: 94vh;
+      background: var(--surface);
+      border-radius: 40px;
+      box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25), 0 0 0 1px rgba(0, 0, 0, 0.05);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      border: 8px solid #0f172a;
+    }
+
+    /* Status Bar */
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 24px 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+      z-index: 10;
+    }
+
+    .status-icons {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Header */
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 16px 14px;
+      border-bottom: 1px solid var(--border-color);
+      position: relative;
+    }
+
+    .btn-back {
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      color: var(--text-main);
+    }
+
+    .btn-back:active {
+      transform: scale(0.92);
+      background: #e2e8f0;
+    }
+
+    .header-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-main);
+      flex: 1;
+      text-align: center;
+      margin-left: -40px; /* Offset to center title correctly with back button */
+    }
+
+    /* Scrollable Content */
+    .content-area {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      scrollbar-width: none;
+    }
+
+    .content-area::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Main Amount Due Card */
+    .amount-card {
+      background: linear-gradient(145deg, #064e3b 0%, #065f46 60%, #047857 100%);
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      color: #ffffff;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 25px -5px rgba(6, 78, 59, 0.35);
+    }
+
+    .amount-card::before {
+      content: '';
+      position: absolute;
+      width: 140px;
+      height: 140px;
+      background: radial-gradient(circle, rgba(255,255,255,0.12) 0%, transparent 70%);
+      top: -30px;
+      left: -30px;
+      border-radius: 50%;
+    }
+
+    .amount-card::after {
+      content: '';
+      position: absolute;
+      width: 100px;
+      height: 100px;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.3) 0%, transparent 70%);
+      bottom: -20px;
+      right: -20px;
+      border-radius: 50%;
+    }
+
+    .amount-label {
+      font-size: 13px;
+      color: #a7f3d0;
+      font-weight: 500;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .amount-value {
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      direction: ltr;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+      justify-content: center;
+    }
+
+    .currency-tag {
+      font-size: 18px;
+      font-weight: 600;
+      color: #d1fae5;
+    }
+
+    .tag-chip {
+      margin-top: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
+      padding: 5px 14px;
+      border-radius: 100px;
+      font-size: 12px;
+      color: #f0fdf4;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    /* Info Cards */
+    .info-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-subtle);
+    }
+
+    /* Due Date Section */
+    .date-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      background: var(--primary-light);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .date-details {
+      flex: 1;
+    }
+
+    .date-title {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+
+    .gregorian-date {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .hijri-date {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent-teal);
+      margin-top: 2px;
+    }
+
+    /* Items Count Line */
+    .items-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .items-content {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .items-icon {
+      color: var(--primary-dark);
+      background: #e2e8f0;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+
+    .items-text {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .items-badge {
+      font-size: 12px;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+
+    /* SMS Receipt Section */
+    .sms-section {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-subtle);
+    }
+
+    .sms-header {
+      margin-bottom: 10px;
+    }
+
+    .sms-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .sms-subtext {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .phone-input-group {
+      display: flex;
+      align-items: center;
+      background: #f8fafc;
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      margin-top: 10px;
+      transition: all 0.2s ease;
+      direction: ltr;
+    }
+
+    .phone-input-group:focus-within {
+      border-color: var(--border-focus);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+    }
+
+    .country-code-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 12px;
+      background: #f1f5f9;
+      border-right: 1px solid var(--border-color);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+      user-select: none;
+    }
+
+    .flag-icon {
+      font-size: 16px;
+      line-height: 1;
+    }
+
+    .phone-input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 12px 14px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-main);
+      outline: none;
+      letter-spacing: 0.5px;
+    }
+
+    .phone-input::placeholder {
+      color: var(--text-light);
+      font-weight: 400;
+      letter-spacing: normal;
+    }
+
+    .sms-badge-secure {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Fixed Bottom Footer */
+    .app-footer {
+      padding: 16px 20px 24px;
+      background: #ffffff;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn-pay {
+      width: 100%;
+      height: 52px;
+      background: linear-gradient(135deg, #059669 0%, #047857 100%);
+      border: none;
+      border-radius: var(--radius-md);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: var(--shadow-float);
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .btn-pay:hover {
+      background: linear-gradient(135deg, #047857 0%, #065f46 100%);
+    }
+
+    .btn-pay:active {
+      transform: scale(0.98);
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3);
+    }
+
+    .footer-secure-notice {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* Custom checkmark/lock SVG helpers */
+    svg {
+      display: inline-block;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="phone-container">
+    <!-- iOS / Phone Status Bar -->
+    <div class="status-bar">
+      <span>9:41</span>
+      <div class="status-icons">
+        <svg width="15" height="11" viewBox="0 0 15 11" fill="none">
+          <path d="M1 9.5H2.5M4.5 7.5H6M8 5H9.5M11.5 2H13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <svg width="15" height="11" viewBox="0 0 16 12" fill="currentColor">
+          <path d="M8 2.5C10.5 2.5 12.8 3.5 14.5 5.2L16 3.6C13.9 1.4 11.1 0 8 0C4.9 0 2.1 1.4 0 3.6L1.5 5.2C3.2 3.5 5.5 2.5 8 2.5ZM8 6.5C9.7 6.5 11.2 7.2 12.3 8.3L13.8 6.8C12.3 5.3 10.3 4.3 8 4.3C5.7 4.3 3.7 5.3 2.2 6.8L3.7 8.3C4.8 7.2 6.3 6.5 8 6.5ZM8 10.5C8.8 10.5 9.5 11.2 9.5 12H6.5C6.5 11.2 7.2 10.5 8 10.5Z"/>
+        </svg>
+        <svg width="22" height="11" viewBox="0 0 24 12" fill="none">
+          <rect x="0.75" y="0.75" width="20.5" height="10.5" rx="3.25" stroke="currentColor" stroke-width="1.5"/>
+          <rect x="2.5" y="2.5" width="15" height="7" rx="2" fill="currentColor"/>
+          <path d="M23 4.5V7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Header Navigation -->
+    <header class="app-header">
+      <button class="btn-back" aria-label="رجوع" onclick="history.back()">
+        <!-- Right Arrow for RTL back button -->
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m9 18 6-6-6-6"/>
+        </svg>
+      </button>
+      <h1 class="header-title">ملخص الدفع</h1>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="content-area">
+      
+      <!-- Amount Due Card -->
+      <section class="amount-card">
+        <div class="amount-label">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M12 6v6l4 2"></path>
+          </svg>
+          المبلغ الإجمالي المستحق
+        </div>
+        <div class="amount-value">
+          <span>1,234.50</span>
+          <span class="currency-tag">د.إ</span>
+        </div>
+        <div>
+          <span class="tag-chip">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15-5-5 1.41-1.41L11 14.17l7.59-7.59L20 8l-9 9z"/>
+            </svg>
+            جاهز للدفع الفوري
+          </span>
+        </div>
+      </section>
+
+      <!-- Due Date Card (Gregorian & Hijri) -->
+      <section class="info-card">
+        <div class="date-row">
+          <div class="icon-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="18" height="18" x="3" y="4" rx="2" ry="2"/>
+              <line x1="16" x2="16" y1="2" y2="6"/>
+              <line x1="8" x2="8" y1="2" y2="6"/>
+              <line x1="3" x2="21" y1="10" y2="10"/>
+              <path d="M8 14h.01"/>
+              <path d="M12 14h.01"/>
+              <path d="M16 14h.01"/>
+              <path d="M8 18h.01"/>
+              <path d="M12 18h.01"/>
+            </svg>
+          </div>
+          <div class="date-details">
+            <div class="date-title">تاريخ الاستحقاق</div>
+            <div class="gregorian-date">٣ نوفمبر ٢٠٢٦ م</div>
+            <div class="hijri-date">٢٣ جمادى الأولى ١٤٤٨ هـ</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Items Count Notice -->
+      <section class="items-banner">
+        <div class="items-content">
+          <div class="items-icon">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="m7.5 4.27 9 5.15"/>
+              <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+              <path d="m3.3 7 8.7 5 8.7-5"/>
+              <path d="M12 22V12"/>
+            </svg>
+          </div>
+          <span class="items-text">لديك ٣ عناصر في هذا الطلب</span>
+        </div>
+        <span class="items-badge">تفاصيل</span>
+      </section>
+
+      <!-- SMS Receipt Section -->
+      <section class="sms-section">
+        <div class="sms-header">
+          <label for="phone-input" class="sms-label">إرسال الإيصال عبر رسالة نصية (SMS)</label>
+          <p class="sms-subtext">أدخل رقم هاتفك المتحرك في دولة الإمارات لتلقي تأكيد الدفع</p>
+        </div>
+
+        <div class="phone-input-group">
+          <div class="country-code-pill">
+            <span class="flag-icon">🇦🇪</span>
+            <span>+971</span>
+          </div>
+          <input 
+            type="tel" 
+            id="phone-input"
+            class="phone-input" 
+            placeholder="050 123 4567"
+            autocomplete="tel-national"
+            maxlength="12"
+          >
+        </div>
+
+        <div class="sms-badge-secure">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          <span>لن يتم مشاركة رقم هاتفك مع أي أطراف أخرى.</span>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Action Sheet -->
+    <footer class="app-footer">
+      <button class="btn-pay" onclick="handlePayment()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+        <span>ادفع الآن • 1,234.50 د.إ</span>
+      </button>
+
+      <div class="footer-secure-notice">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        <span>معاملة آمنة ومشفّرة بمعايير مصرف الإمارات المركزي</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Format UAE phone number on input
+    const phoneInput = document.getElementById('phone-input');
+    
+    phoneInput.addEventListener('input', (e) => {
+      let value = e.target.value.replace(/\D/g, '');
+      if (value.startsWith('971')) {
+        value = value.substring(3);
+      }
+      
+      let formatted = '';
+      if (value.length > 0) {
+        formatted = value.substring(0, 3);
+      }
+      if (value.length > 3) {
+        formatted += ' ' + value.substring(3, 6);
+      }
+      if (value.length > 6) {
+        formatted += ' ' + value.substring(6, 10);
+      }
+      e.target.value = formatted;
+    });
+
+    function handlePayment() {
+      const btn = document.querySelector('.btn-pay');
+      const originalText = btn.innerHTML;
+      btn.style.opacity = '0.85';
+      btn.style.pointerEvents = 'none';
+      btn.innerHTML = `
+        <svg class="animate-spin" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <circle cx="12" cy="12" r="10" stroke-opacity="0.3"></circle>
+          <path d="M12 2a10 10 0 0 1 10 10" stroke-linecap="round"></path>
+        </svg>
+        <span>جاري المعالجة...</span>
+      `;
+
+      setTimeout(() => {
+        btn.innerHTML = `
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+            <path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>تم الدفع بنجاح!</span>
+        `;
+        btn.style.background = '#047857';
+
+        setTimeout(() => {
+          btn.innerHTML = originalText;
+          btn.style.opacity = '1';
+          btn.style.pointerEvents = 'auto';
+          btn.style.background = '';
+        }, 2500);
+      }, 1500);
+    }
+  </script>
+</body>
+</html>
