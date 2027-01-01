@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ملخص الدفع - تطبيق Fintech</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: #0f172a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #1e293b;
+        }
+
+        /* Phone Container */
+        .phone-container {
+            width: 100%;
+            max-width: 390px;
+            height: 844px;
+            background-color: #f8fafc;
+            border-radius: 40px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+            border: 8px solid #1e293b;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            align-items: center;
+            padding: 20px 24px;
+            background-color: #ffffff;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .back-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: #f1f5f9;
+            color: #334155;
+            transition: background-color 0.2s;
+        }
+
+        .back-btn:hover {
+            background-color: #e2e8f0;
+        }
+
+        .header-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-right: 16px;
+        }
+
+        /* Content Area */
+        .content {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            justify-content: space-between;
+        }
+
+        .top-section {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Amount Card */
+        .amount-card {
+            background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+            border-radius: 20px;
+            padding: 24px;
+            color: white;
+            text-align: center;
+            box-shadow: 0 10px 15px -3px rgba(13, 148, 136, 0.2);
+        }
+
+        .amount-label {
+            font-size: 14px;
+            font-weight: 500;
+            color: #99f6e4;
+            margin-bottom: 8px;
+        }
+
+        .amount-value {
+            font-size: 32px;
+            font-weight: 700;
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .amount-currency {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        /* Details Card */
+        .details-card {
+            background-color: #ffffff;
+            border-radius: 16px;
+            padding: 20px;
+            border: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .detail-label {
+            font-size: 14px;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .detail-value {
+            font-size: 14px;
+            color: #0f172a;
+            font-weight: 600;
+            text-align: left;
+        }
+
+        .hijri-date {
+            font-size: 12px;
+            color: #94a3b8;
+            margin-top: 2px;
+        }
+
+        .divider {
+            height: 1px;
+            background-color: #f1f5f9;
+            width: 100%;
+        }
+
+        /* SMS Input Section */
+        .sms-section {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .sms-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #334155;
+        }
+
+        .phone-input-container {
+            display: flex;
+            align-items: center;
+            background-color: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: border-color 0.2s;
+        }
+
+        .phone-input-container:focus-within {
+            border-color: #0d9488;
+            box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.1);
+        }
+
+        .country-code {
+            padding: 12px 14px;
+            background-color: #f8fafc;
+            border-left: 1px solid #e2e8f0;
+            font-size: 14px;
+            font-weight: 600;
+            color: #475569;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .phone-input {
+            flex: 1;
+            border: none;
+            padding: 12px 16px;
+            font-size: 15px;
+            outline: none;
+            color: #0f172a;
+            direction: ltr;
+            text-align: right;
+        }
+
+        .phone-input::placeholder {
+            color: #94a3b8;
+        }
+
+        /* Footer / Button */
+        .footer {
+            padding-bottom: 10px;
+        }
+
+        .pay-btn {
+            width: 100%;
+            background-color: #0d9488;
+            color: white;
+            border: none;
+            border-radius: 14px;
+            padding: 16px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+            box-shadow: 0 4px 6px -1px rgba(13, 148, 136, 0.3);
+        }
+
+        .pay-btn:hover {
+            background-color: #0f766e;
+        }
+
+        .pay-btn:active {
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="phone-container">
+        <!-- Header -->
+        <div class="header">
+            <button class="back-btn" aria-label="رجوع">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 18l6-6-6-6"/>
+                </svg>
+            </button>
+            <h1 class="header-title">ملخص الدفع</h1>
+        </div>
+
+        <!-- Content -->
+        <div class="content">
+            <div class="top-section">
+                <!-- Amount Card -->
+                <div class="amount-card">
+                    <div class="amount-label">المبلغ المستحق</div>
+                    <div class="amount-value">
+                        1,234.50
+                        <span class="amount-currency">درهم إماراتي</span>
+                    </div>
+                </div>
+
+                <!-- Details Card -->
+                <div class="details-card">
+                    <div class="detail-row">
+                        <span class="detail-label">تاريخ الاستحقاق</span>
+                        <div style="text-align: left;">
+                            <div class="detail-value">3 نوفمبر 2026</div>
+                            <div class="hijri-date">22 جمادى الأولى 1448 هـ</div>
+                        </div>
+                    </div>
+                    
+                    <div class="divider"></div>
+
+                    <div class="detail-row">
+                        <span class="detail-label">تفاصيل الطلب</span>
+                        <span class="detail-value">لديك 3 عناصر في هذا الطلب</span>
+                    </div>
+                </div>
+
+                <!-- SMS Section -->
+                <div class="sms-section">
+                    <label class="sms-label" for="phone">إرسال الإيصال عبر الرسائل النصية</label>
+                    <div class="phone-input-container">
+                        <input type="tel" id="phone" class="phone-input" placeholder="050 123 4567" value="050 123 4567">
+                        <div class="country-code">
+                            <span>🇦🇪</span>
+                            <span>+971</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pay Button Footer -->
+            <div class="footer">
+                <button class="pay-btn">ادفع الآن</button>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

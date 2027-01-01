@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ملخص الدفع - Payment Summary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #047857;
+      --primary-hover: #065f46;
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --radius: 16px;
+    }
+
+    /* Arabic typography & rules per dualkit */
+    :lang(ar) {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      letter-spacing: 0;
+      line-height: 1.7;
+    }
+
+    /* English typography when switched */
+    :lang(en) {
+      font-family: 'IBM Plex Sans', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    }
+
+    /* Phone container */
+    .phone-frame {
+      width: 100%;
+      max-width: 414px;
+      height: 100vh;
+      max-height: 896px;
+      background-color: var(--bg-card);
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.15);
+      position: relative;
+      overflow-y: auto;
+    }
+
+    @media (min-width: 480px) {
+      .phone-frame {
+        height: 844px;
+        border-radius: 40px;
+        border: 10px solid #1e293b;
+      }
+    }
+
+    /* App Header */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border-color);
+      background: #ffffff;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .header-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .icon-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-main);
+      transition: background-color 0.2s;
+    }
+
+    .icon-btn:hover {
+      background-color: #f1f5f9;
+    }
+
+    /* Mirror directional icons in RTL */
+    :dir(rtl) .icon-directional {
+      transform: scaleX(-1);
+    }
+
+    /* Main Content Area */
+    .content {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      flex: 1;
+    }
+
+    /* Amount Card */
+    .amount-card {
+      background: linear-gradient(135deg, #064e3b 0%, #065f46 100%);
+      color: #ffffff;
+      padding: 28px 24px;
+      border-radius: var(--radius);
+      text-align: center;
+      box-shadow: 0 10px 15px -3px rgba(6, 78, 59, 0.2);
+    }
+
+    .amount-label {
+      font-size: 14px;
+      opacity: 0.9;
+      margin-bottom: 8px;
+    }
+
+    .amount-value {
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    /* Summary Details Section */
+    .details-section {
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+    }
+
+    .detail-label {
+      color: var(--text-muted);
+    }
+
+    .detail-value {
+      font-weight: 500;
+      color: var(--text-main);
+      text-align: end;
+    }
+
+    .divider {
+      height: 1px;
+      background-color: var(--border-color);
+      width: 100%;
+    }
+
+    /* Form Group */
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    .phone-input-wrapper {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      background: #ffffff;
+      overflow: hidden;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .phone-input-wrapper:focus-within {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.15);
+    }
+
+    .country-code {
+      padding: 0 12px;
+      background: #f1f5f9;
+      color: var(--text-muted);
+      font-size: 15px;
+      font-weight: 500;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      border-inline-end: 1px solid var(--border-color);
+    }
+
+    .phone-input {
+      flex: 1;
+      border: none;
+      padding: 14px 16px;
+      font-size: 16px;
+      color: var(--text-main);
+      outline: none;
+      background: transparent;
+      direction: ltr; /* Phone numbers always LTR */
+      text-align: left;
+    }
+
+    .phone-input::placeholder {
+      color: #94a3b8;
+    }
+
+    .hint-text {
+      font-size: 14px; /* Fixed: Computed size meets 14px Arabic UI text floor */
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Footer Action */
+    .footer {
+      padding: 20px 24px 32px;
+      background: #ffffff;
+      border-top: 1px solid var(--border-color);
+      margin-top: auto;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background-color: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 14px;
+      padding: 16px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.1s;
+      box-shadow: 0 4px 6px -1px rgba(4, 120, 87, 0.2);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.99);
+    }
+
+    /* Language Switcher Button (for testing bilingual capabilities) */
+    .lang-switch {
+      background: none;
+      border: 1px solid var(--border-color);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 14px; /* Fixed: Meets 14px floor */
+      font-weight: 500;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+    .lang-switch:hover {
+      background-color: #f1f5f9;
+      color: var(--text-main);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="phone-frame">
+    <!-- Header -->
+    <header>
+      <button class="icon-btn" aria-label="رجوع">
+        <svg class="icon-directional" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 12H5M12 19l-7-7 7-7"/>
+        </svg>
+      </button>
+      <h1 class="header-title" id="lbl-title">ملخص الدفع</h1>
+      <button class="lang-switch" onclick="toggleLanguage()" id="lang-btn">English</button>
+    </header>
+
+    <!-- Content -->
+    <div class="content">
+      
+      <!-- Amount Due Card -->
+      <div class="amount-card">
+        <div class="amount-label" id="lbl-amount-title">المبلغ المستحق</div>
+        <div class="amount-value"><bdi>1,234.50 AED</bdi></div>
+      </div>
+
+      <!-- Details Section -->
+      <div class="details-section">
+        <div class="detail-row">
+          <span class="detail-label" id="lbl-due-date">تاريخ الاستحقاق</span>
+          <span class="detail-value"><bdi>3 نوفمبر 2026 / 21 جمادى الآخرة 1448 هـ</bdi></span>
+        </div>
+        <div class="divider"></div>
+        <div class="detail-row">
+          <span class="detail-label" id="lbl-order-items">عناصر الطلب</span>
+          <!-- Dynamic pluralization compliant with Arabic 6 plural forms -->
+          <span class="detail-value" id="items-count-text">لديك 3 عناصر في هذا الطلب</span>
+        </div>
+      </div>
+
+      <!-- Phone Number Form Group -->
+      <div class="form-group">
+        <label class="form-label" for="phone-input" id="lbl-phone-label">رقم الجوال لإرسال الإيصال</label>
+        <div class="phone-input-wrapper" dir="ltr">
+          <span class="country-code">+971</span>
+          <input 
+            type="tel" 
+            id="phone-input" 
+            class="phone-input" 
+            inputmode="tel" 
+            autocomplete="tel" 
+            value="50 123 4567"
+            placeholder="50 123 4567"
+          >
+        </div>
+        <div class="hint-text" id="lbl-phone-hint">
+          مثال: <bdi dir="ltr">050 123 4567</bdi>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Footer Action -->
+    <div class="footer">
+      <button class="btn-primary" id="btn-pay">الدفع الآن</button>
+    </div>
+  </div>
+
+  <script>
+    // Robust Arabic Pluralization demonstration following Intl.PluralRules (all 6 forms)
+    function updateItemCount(count) {
+      const pluralRules = new Intl.PluralRules('ar');
+      const numberFormat = new Intl.NumberFormat('ar-AE-u-nu-latn');
+      const formattedCount = numberFormat.format(count);
+
+      const arabicPlurals = {
+        zero: 'لا توجد عناصر في هذا الطلب',
+        one: 'لديك عنصر واحد في هذا الطلب',
+        two: 'لديك عنصران في هذا الطلب',
+        few: `لديك ${formattedCount} عناصر في هذا الطلب`,
+        many: `لديك ${formattedCount} عنصرًا في هذا الطلب`,
+        other: `لديك ${formattedCount} عنصر في هذا الطلب`,
+      };
+
+      const form = pluralRules.select(count);
+      const el = document.getElementById('items-count-text');
+      if (el) {
+        el.textContent = arabicPlurals[form];
+      }
+    }
+
+    // Initialize with 3 items as requested
+    updateItemCount(3);
+
+    // Simple language toggle to demonstrate bilingual architecture support
+    let currentLang = 'ar';
+    function toggleLanguage() {
+      const html = document.documentElement;
+      const langBtn = document.getElementById('lang-btn');
+      
+      if (currentLang === 'ar') {
+        currentLang = 'en';
+        html.lang = 'en';
+        html.dir = 'ltr';
+        langBtn.textContent = 'العربية';
+        document.getElementById('lbl-title').textContent = 'Payment summary';
+        document.getElementById('lbl-amount-title').textContent = 'Amount due';
+        document.getElementById('lbl-due-date').textContent = 'Due date';
+        document.getElementById('lbl-order-items').textContent = 'Order items';
+        document.getElementById('items-count-text').textContent = 'You have 3 items in this order';
+        document.getElementById('lbl-phone-label').textContent = 'Mobile number for receipt';
+        document.getElementById('lbl-phone-hint').innerHTML = 'Example: <bdi dir="ltr">050 123 4567</bdi>';
+        document.getElementById('btn-pay').textContent = 'Pay now';
+      } else {
+        currentLang = 'ar';
+        html.lang = 'ar';
+        html.dir = 'rtl';
+        langBtn.textContent = 'English';
+        document.getElementById('lbl-title').textContent = 'ملخص الدفع';
+        document.getElementById('lbl-amount-title').textContent = 'المبلغ المستحق';
+        document.getElementById('lbl-due-date').textContent = 'تاريخ الاستحقاق';
+        document.getElementById('lbl-order-items').textContent = 'عناصر الطلب';
+        updateItemCount(3);
+        document.getElementById('lbl-phone-label').textContent = 'رقم الجوال لإرسال الإيصال';
+        document.getElementById('lbl-phone-hint').innerHTML = 'مثال: <bdi dir="ltr">050 123 4567</bdi>';
+        document.getElementById('btn-pay').textContent = 'الدفع الآن';
+      }
+    }
+  </script>
+</body>
+</html>

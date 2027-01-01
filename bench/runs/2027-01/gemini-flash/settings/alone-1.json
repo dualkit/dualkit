@@ -1,0 +1,459 @@
+{
+  "month": "2027-01",
+  "model": "gemini-flash",
+  "screen": "settings",
+  "condition": "alone",
+  "run": 1,
+  "at": "2027-01-01T16:13:36.722Z",
+  "reply": "```html\n<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no\">\n    <title>إعدادات الحساب المصرفي</title>\n    <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n    <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n    <link href=\"https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap\" rel=\"stylesheet\">\n    <style>\n        :root {\n            --primary-red: #A6192E; /* Bahrain Crimson */\n            --primary-dark: #7A0F20;\n            --primary-light: #FDF2F4;\n            --accent-gold: #C29B38;\n            --bg-color: #F4F6F9;\n            --card-bg: #FFFFFF;\n            --text-main: #1A1F2C;\n            --text-muted: #737B8C;\n            --text-secondary: #4A5568;\n            --border-subtle: #EDF1F7;\n            --divider: #F0F2F5;\n            --success-color: #0E9F6E;\n        }\n\n        * {\n            box-sizing: border-box;\n            margin: 0;\n            padding: 0;\n            -webkit-tap-highlight-color: transparent;\n            font-family: 'Tajawal', -apple-system, BlinkMacSystemFont, sans-serif;\n        }\n\n        body {\n            background-color: #0F172A;\n            min-height: 100vh;\n            display: flex;\n            justify-content: center;\n            align-items: center;\n            padding: 20px 0;\n        }\n\n        /* Mobile Frame */\n        .phone-wrapper {\n            width: 100%;\n            max-width: 412px;\n            height: 890px;\n            background: var(--bg-color);\n            border-radius: 46px;\n            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4), 0 0 0 10px #1e293b, 0 0 0 12px #334155;\n            display: flex;\n            flex-direction: column;\n            overflow: hidden;\n            position: relative;\n        }\n\n        /* Responsive on real small devices */\n        @media (max-width: 450px) {\n            body {\n                padding: 0;\n                background-color: var(--bg-color);\n            }\n            .phone-wrapper {\n                height: 100vh;\n                max-width: 100%;\n                border-radius: 0;\n                box-shadow: none;\n            }\n        }\n\n        /* Phone Top Status Bar */\n        .status-bar {\n            height: 48px;\n            padding: 12px 24px 0 24px;\n            display: flex;\n            justify-content: space-between;\n            align-items: center;\n            font-size: 13px;\n            font-weight: 700;\n            color: var(--text-main);\n            z-index: 10;\n        }\n\n        .carrier-indicator {\n            display: flex;\n            align-items: center;\n            gap: 6px;\n            font-size: 11px;\n            color: var(--text-muted);\n            font-weight: 500;\n        }\n\n        .notch-placeholder {\n            width: 120px;\n            height: 22px;\n            background-color: #000000;\n            border-radius: 20px;\n            position: absolute;\n            left: 50%;\n            top: 10px;\n            transform: translateX(-50%);\n        }\n\n        .system-icons {\n            display: flex;\n            align-items: center;\n            gap: 6px;\n        }\n\n        .system-icons svg {\n            width: 15px;\n            height: 15px;\n            fill: currentColor;\n        }\n\n        /* Navigation Header */\n        .header {\n            padding: 12px 20px 16px 20px;\n            display: flex;\n            align-items: center;\n            justify-content: space-between;\n            background: var(--bg-color);\n            position: sticky;\n            top: 0;\n            z-index: 10;\n        }\n\n        .back-btn {\n            width: 40px;\n            height: 40px;\n            border-radius: 12px;\n            background: white;\n            border: 1px solid var(--border-subtle);\n            display: flex;\n            align-items: center;\n            justify-content: center;\n            color: var(--text-main);\n            cursor: pointer;\n            box-shadow: 0 2px 6px rgba(0,0,0,0.03);\n            transition: all 0.2s;\n        }\n\n        .back-btn:active {\n            transform: scale(0.94);\n            background-color: var(--border-subtle);\n        }\n\n        .header-title-container {\n            text-align: center;\n        }\n\n        .header-title {\n            font-size: 19px;\n            font-weight: 800;\n            color: var(--text-main);\n        }\n\n        .header-subtitle {\n            font-size: 11px;\n            color: var(--primary-red);\n            font-weight: 700;\n            letter-spacing: 0.3px;\n        }\n\n        .header-spacer {\n            width: 40px;\n        }\n\n        /* Scrollable Content */\n        .content {\n            flex: 1;\n            overflow-y: auto;\n            padding: 6px 18px 30px 18px;\n            scrollbar-width: none;\n        }\n\n        .content::-webkit-scrollbar {\n            display: none;\n        }\n\n        /* Bahraini Bank Branding Banner */\n        .brand-badge-card {\n            background: linear-gradient(135deg, var(--primary-red) 0%, var(--primary-dark) 100%);\n            border-radius: 20px;\n            padding: 16px 18px;\n            color: white;\n            display: flex;\n            align-items: center;\n            justify-content: space-between;\n            margin-bottom: 22px;\n            box-shadow: 0 8px 20px rgba(166, 25, 46, 0.25);\n            position: relative;\n            overflow: hidden;\n        }\n\n        .brand-badge-card::after {\n            content: '';\n            position: absolute;\n            left: -20px;\n            bottom: -30px;\n            width: 110px;\n            height: 110px;\n            background: rgba(255, 255, 255, 0.08);\n            border-radius: 50%;\n        }\n\n        .brand-meta {\n            display: flex;\n            align-items: center;\n            gap: 12px;\n            z-index: 1;\n        }\n\n        .bank-symbol {\n            width: 42px;\n            height: 42px;\n            border-radius: 12px;\n            background: rgba(255, 255, 255, 0.15);\n            backdrop-filter: blur(5px);\n            display: flex;\n            align-items: center;\n            justify-content: center;\n        }\n\n        .brand-texts h3 {\n            font-size: 15px;\n            font-weight: 700;\n        }\n\n        .brand-texts p {\n            font-size: 11px;\n            opacity: 0.85;\n            margin-top: 2px;\n        }\n\n        .verified-tag {\n            background: rgba(255, 255, 255, 0.2);\n            font-size: 11px;\n            font-weight: 700;\n            padding: 4px 10px;\n            border-radius: 30px;\n            display: flex;\n            align-items: center;\n            gap: 4px;\n            z-index: 1;\n        }\n\n        /* Settings Groups */\n        .settings-section {\n            margin-bottom: 22px;\n        }\n\n        .section-header {\n            font-size: 13px;\n            font-weight: 700;\n            color: var(--text-muted);\n            margin-bottom: 8px;\n            padding-right: 6px;\n            letter-spacing: 0.2px;\n            display: flex;\n            align-items: center;\n            gap: 6px;\n        }\n\n        .settings-group {\n            background: var(--card-bg);\n            border-radius: 18px;\n            border: 1px solid var(--border-subtle);\n            overflow: hidden;\n            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.02);\n        }\n\n        .settings-item {\n            display: flex;\n            align-items: center;\n            justify-content: space-between;\n            padding: 15px 16px;\n            position: relative;\n            text-decoration: none;\n            transition: background-color 0.15s ease;\n        }\n\n        .settings-item:not(:last-child)::after {\n            content: '';\n            position: absolute;\n            bottom: 0;\n            right: 56px;\n            left: 16px;\n            height: 1px;\n            background-color: var(--divider);\n        }\n\n        .settings-item.clickable {\n            cursor: pointer;\n        }\n\n        .settings-item.clickable:active {\n            background-color: #F8FAFC;\n        }\n\n        .item-start {\n            display: flex;\n            align-items: center;\n            gap: 14px;\n            flex: 1;\n            min-width: 0;\n        }\n\n        .item-icon-wrap {\n            width: 38px;\n            height: 38px;\n            border-radius: 11px;\n            display: flex;\n            align-items: center;\n            justify-content: center;\n            flex-shrink: 0;\n        }\n\n        .item-icon-wrap svg {\n            width: 20px;\n            height: 20px;\n        }\n\n        /* Color variations for category icons */\n        .icon-red {\n            background-color: var(--primary-light);\n            color: var(--primary-red);\n        }\n\n        .icon-gold {\n            background-color: #FEF8E7;\n            color: var(--accent-gold);\n        }\n\n        .icon-blue {\n            background-color: #EFF6FF;\n            color: #2563EB;\n        }\n\n        .icon-green {\n            background-color: #ECFDF5;\n            color: #059669;\n        }\n\n        .icon-purple {\n            background-color: #F5F3FF;\n            color: #7C3AED;\n        }\n\n        .item-text {\n            display: flex;\n            flex-direction: column;\n            gap: 2px;\n            overflow: hidden;\n        }\n\n        .item-title {\n            font-size: 14.5px;\n            font-weight: 700;\n            color: var(--text-main);\n            white-space: nowrap;\n            overflow: hidden;\n            text-overflow: ellipsis;\n        }\n\n        .item-description {\n            font-size: 11.5px;\n            color: var(--text-muted);\n            white-space: nowrap;\n            overflow: hidden;\n            text-overflow: ellipsis;\n        }\n\n        .item-end {\n            display: flex;\n            align-items: center;\n            gap: 8px;\n            margin-right: 8px;\n            flex-shrink: 0;\n        }\n\n        .item-value {\n            font-size: 13.5px;\n            font-weight: 500;\n            color: var(--text-muted);\n            direction: ltr;\n            text-align: right;\n        }\n\n        .chevron-icon {\n            width: 18px;\n            height: 18px;\n            color: #A0AEC0;\n            display: flex;\n            align-items: center;\n            justify-content: center;\n            transform: scaleX(1); /* RTL arrow points left naturally when designed as left chevron */\n        }\n\n        .chevron-icon svg {\n            width: 100%;\n            height: 100%;\n            fill: none;\n            stroke: currentColor;\n            stroke-width: 2.2;\n            stroke-linecap: round;\n            stroke-linejoin: round;\n        }\n\n        /* Modern Toggle Switch */\n        .toggle-switch {\n            position: relative;\n            display: inline-block;\n            width: 48px;\n            height: 28px;\n            flex-shrink: 0;\n        }\n\n        .toggle-switch input {\n            opacity: 0;\n            width: 0;\n            height: 0;\n        }\n\n        .slider {\n            position: absolute;\n            cursor: pointer;\n            top: 0;\n            left: 0;\n            right: 0;\n            bottom: 0;\n            background-color: #E2E8F0;\n            transition: .3s cubic-bezier(0.4, 0, 0.2, 1);\n            border-radius: 34px;\n        }\n\n        .slider:before {\n            position: absolute;\n            content: \"\";\n            height: 22px;\n            width: 22px;\n            left: 3px;\n            bottom: 3px;\n            background-color: white;\n            transition: .3s cubic-bezier(0.4, 0, 0.2, 1);\n            border-radius: 50%;\n            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);\n        }\n\n        input:checked + .slider {\n            background-color: var(--primary-red);\n        }\n\n        input:checked + .slider:before {\n            transform: translateX(20px);\n        }\n\n        /* Footer Note */\n        .app-version-footer {\n            text-align: center;\n            padding: 12px 0 16px;\n            color: #94A3B8;\n            font-size: 11px;\n            line-height: 1.6;\n        }\n\n        .app-version-footer .cbb-license {\n            color: #64748B;\n            font-size: 10px;\n            font-weight: 500;\n        }\n\n        /* Toast Feedback */\n        .toast-notification {\n            position: absolute;\n            bottom: 24px;\n            left: 50%;\n            transform: translateX(-50%) translateY(70px);\n            background: rgba(26, 31, 44, 0.95);\n            backdrop-filter: blur(10px);\n            color: white;\n            padding: 10px 18px;\n            border-radius: 25px;\n            font-size: 12.5px;\n            font-weight: 500;\n            display: flex;\n            align-items: center;\n            gap: 8px;\n            box-shadow: 0 10px 25px rgba(0,0,0,0.25);\n            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s;\n            opacity: 0;\n            pointer-events: none;\n            z-index: 100;\n            white-space: nowrap;\n        }\n\n        .toast-notification.active {\n            transform: translateX(-50%) translateY(0);\n            opacity: 1;\n        }\n\n        .toast-icon {\n            width: 8px;\n            height: 8px;\n            border-radius: 50%;\n            background: #10B981;\n        }\n    </style>\n</head>\n<body>\n\n    <div class=\"phone-wrapper\">\n        <!-- Status Bar -->\n        <div class=\"status-bar\">\n            <span style=\"direction: ltr; font-weight: 700;\">9:41</span>\n            <div class=\"notch-placeholder\"></div>\n            <div class=\"carrier-indicator\">\n                <span>stc BH</span>\n                <div class=\"system-icons\">\n                    <!-- Wifi -->\n                    <svg viewBox=\"0 0 24 24\"><path d=\"M12 4C7.31 4 3.07 5.9 0 8.98L12 21 24 8.98A16.88 16.88 0 0012 4zm0 4c3.48 0 6.64 1.36 9 3.56L12 19.3 3 11.56A11.9 11.9 0 0112 8z\"/></svg>\n                    <!-- Battery -->\n                    <svg viewBox=\"0 0 24 24\"><path d=\"M16 4h-2V2h-4v2H8C6.9 4 6 4.9 6 6v14c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H8V6h8v14z\"/></svg>\n                </div>\n            </div>\n        </div>\n\n        <!-- Header -->\n        <header class=\"header\">\n            <button class=\"back-btn\" onclick=\"showFeedback('العودة للرئيسية')\" aria-label=\"الرجوع\">\n                <svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n                    <polyline points=\"9 18 15 12 9 6\"></polyline>\n                </svg>\n            </button>\n            <div class=\"header-title-container\">\n                <h1 class=\"header-title\">الإعدادات</h1>\n                <span class=\"header-subtitle\">الخدمات المصرفية الرقمية</span>\n            </div>\n            <div class=\"header-spacer\"></div>\n        </header>\n\n        <!-- Main Content -->\n        <main class=\"content\">\n\n            <!-- Bank Identity Card -->\n            <div class=\"brand-badge-card\">\n                <div class=\"brand-meta\">\n                    <div class=\"bank-symbol\">\n                        <svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"white\">\n                            <path d=\"M12 2L2 7v3h20V7L12 2zm-8 7V17h3V9H4zm6 0V17h3V9h-3zm6 0V17h3V9h-3zM2 19v3h20v-3H2z\"/>\n                        </svg>\n                    </div>\n                    <div class=\"brand-texts\">\n                        <h3>بنك البحرين الرقمي</h3>\n                        <p>الحساب الجاري المميّز • بلاتينيوم</p>\n                    </div>\n                </div>\n                <div class=\"verified-tag\">\n                    <svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"currentColor\">\n                        <path d=\"M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z\"/>\n                    </svg>\n                    <span>موثّق</span>\n                </div>\n            </div>\n\n            <!-- المجموعة 1: الحساب -->\n            <section class=\"settings-section\">\n                <h2 class=\"section-header\">\n                    <span>بيانات الحساب والملف الشخصي</span>\n                </h2>\n                <div class=\"settings-group\">\n                    \n                    <!-- الاسم -->\n                    <div class=\"settings-item clickable\" onclick=\"showFeedback('فتح تعديل الاسم')\">\n                        <div class=\"item-start\">\n                            <div class=\"item-icon-wrap icon-red\">\n                                <svg viewBox=\"0 0 24 24\" fill=\"currentColor\">\n                                    <path d=\"M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z\"/>\n                                </svg>\n                            </div>\n                            <div class=\"item-text\">\n                                <span class=\"item-title\">الاسم الكامل</span>\n                                <span class=\"item-description\">الاسم المعتمد في السجلات البنكية</span>\n                            </div>\n                        </div>\n                        <div class=\"item-end\">\n                            <span class=\"item-value\" style=\"direction: rtl; font-weight: 700; color: var(--text-main);\">سلمان أحمد الزياني</span>\n                            <div class=\"chevron-icon\">\n                                <svg viewBox=\"0 0 24 24\"><polyline points=\"15 18 9 12 15 6\"></polyline></svg>\n                            </div>\n                        </div>\n                    </div>\n\n                    <!-- رقم الهاتف -->\n                    <div class=\"settings-item clickable\" onclick=\"showFeedback('فتح تعديل رقم الهاتف')\">\n                        <div class=\"item-start\">\n                            <div class=\"item-icon-wrap icon-blue\">\n                                <svg viewBox=\"0 0 24 24\" fill=\"currentColor\">\n                                    <path d=\"M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z\"/>\n                                </svg>\n                            </div>\n                            <div class=\"item-text\">\n                                <span class=\"item-title\">رقم الهاتف النقال</span>\n                                <span class=\"item-description\">مربوط بنظام فوري وتطبيق BenefitPay</span>\n                            </div>\n                        </div>\n                        <div class=\"item-end\">\n                            <span class=\"item-value\" style=\"direction: ltr; font-weight: 600; color: var(--text-main);\">+973 3600 1234</span>\n                            <div class=\"chevron-icon\">\n                                <svg viewBox=\"0 0 24 24\"><polyline points=\"15 18 9 12 15 6\"></polyline></svg>\n                            </div>\n                        </div>\n                    </div>\n\n                    <!-- اللغة -->\n                    <div class=\"settings-item clickable\" onclick=\"showFeedback('فتح قائمة اللغات')\">\n                        <div class=\"item-start\">\n                            <div class=\"item-icon-wrap icon-gold\">\n                                <svg viewBox=\"0 0 24 24\" fill=\"currentColor\">\n                                    <path d=\"M12.87 15.07l-2.54-2.51.03-.03A17.52 17.52 0 0014.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z\"/>\n                                </svg>\n                            </div>\n                            <div class=\"item-text\">\n                                <span class=\"item-title\">لغة التطبيق</span>\n                                <span class=\"item-description\">Language Preferences</span>\n                            </div>\n                        </div>\n                        <div class=\"item-end\">\n                            <span class=\"item-value\" style=\"font-weight: 600; color: var(--primary-red);\">العربية (البحرين)</span>\n                            <div class=\"chevron-icon\">\n                                <svg viewBox=\"0 0 24 24\"><polyline points=\"15 18 9 12 15 6\"></polyline></svg>\n                            </div>\n                        </div>\n                    </div>\n\n                </div>\n            </section>\n\n            <!-- المجموعة 2: الأمان -->\n            <section class=\"settings-section\">\n                <h2 class=\"section-header\">\n                    <span>الأمان والدخول السريع</span>\n                </h2>\n                <div class=\"settings-group\">\n\n                    <!-- Face ID -->\n                    <div class=\"settings-item\">\n                        <div class=\"item-start\">\n                            <div class=\"item-icon-wrap icon-purple\">\n                                <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n                                    <path d=\"M4 7V4h3M17 4h3v3M4 17v3h3M20 17v3h-3\"/>\n                                    <circle cx=\"9\" cy=\"10\" r=\"1\" fill=\"currentColor\"/>\n                                    <circle cx=\"15\" cy=\"10\" r=\"1\" fill=\"currentColor\"/>\n                                    <path d=\"M9.5 15a3.5 3.5 0 0 0 5 0\"/>\n                                </svg>\n                            </div>\n                            <div class=\"item-text\">\n                                <span class=\"item-title\">التعرف على الوجه (Face ID)</span>\n                                <span class=\"item-description\">تسجيل الدخول الذاتي عبر القياسات الحيوية</span>\n                            </div>\n                        </div>\n                        <div class=\"item-end\">\n                            <label class=\"toggle-switch\">\n                                <input type=\"checkbox\" checked onchange=\"toggleState(this, 'Face ID')\">\n                                <span class=\"slider\"></span>\n                            </label>\n                        </div>\n                    </div>\n\n                    <!-- التحقق بخطوتين -->\n                    <div class=\"settings-item\">\n                        <div class=\"item-start\">\n                            <div class=\"item-icon-wrap icon-green\">\n                                <svg viewBox=\"0 0 24 24\" fill=\"currentColor\">\n                                    <path d=\"M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z\"/>\n                                </svg>\n                            </div>\n                            <div class=\"item-text\">\n                                <span class=\"item-title\">الدخول الثنائي بخطوتين</span>\n                                <span class=\"item-description\">رمز إضافي عبر الرسائل النصية القصيرة (OTP)</span>\n                            </div>\n                        </div>\n                        <div class=\"item-end\">\n                            <label class=\"toggle-switch\">\n                                <input type=\"checkbox\" checked onchange=\"toggleState(this, 'الدخول الثنائي')\">\n                                <span class=\"slider\"></span>\n                            </label>\n                        </div>\n                    </div>\n\n                </div>\n            </section>\n\n            <!-- المجموعة 3: الإشعارات -->\n            <section class=\"settings-section\">\n                <h2 class=\"section-header\">\n                    <span>تفضيلات التنبيهات والإشعارات</span>\n                </h2>\n                <div class=\"settings-group\">\n\n                    <!-- الحوالات -->\n                    <div class=\"settings-item\">\n                        <div class=\"item-start\">\n                            <div class=\"item-icon-wrap icon-red\">\n                                <svg viewBox=\"0 0 24 24\" fill=\"currentColor\">\n                                    <path d=\"M11 17h2v-4h-2v4zm1-15C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 14h-2v-2h2v2zm0-4h-2V7h2v5z\"/>\n                                </svg>\n                            </div>\n                            <div class=\"item-text\">\n                                <span class=\"item-title\">إشعارات الحوالات والمدفوعات</span>\n                                <span class=\"item-description\">فوري، فوري بلس، والخصم المباشر</span>\n                            </div>\n                        </div>\n                        <div class=\"item-end\">\n                            <label class=\"toggle-switch\">\n                                <input type=\"checkbox\" checked onchange=\"toggleState(this, 'إشعارات الحوالات')\">\n                                <span class=\"slider\"></span>\n                            </label>\n                        </div>\n                    </div>\n\n                    <!-- العروض -->\n                    <div class=\"settings-item\">\n                        <div class=\"item-start\">\n                            <div class=\"item-icon-wrap icon-gold\">\n                                <svg viewBox=\"0 0 24 24\" fill=\"currentColor\">\n                                    <path d=\"M21.41 11.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.1 0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58.55 0 1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41 0-.55-.23-1.06-.59-1.42zM5.5 7C4.67 7 4 6.33 4 5.5S4.67 4 5.5 4 7 4.67 7 5.5 6.33 7 5.5 7z\"/>\n                                </svg>\n                            </div>\n                            <div class=\"item-text\">\n                                <span class=\"item-title\">العروض والخصومات</span>\n                                <span class=\"item-description\">خصومات المتاجر في البحرين ومكافآت البطاقات</span>\n                            </div>\n                        </div>\n                        <div class=\"item-end\">\n                            <label class=\"toggle-switch\">\n                                <input type=\"checkbox\" onchange=\"toggleState(this, 'عروض التوفير والخصومات')\">\n                                <span class=\"slider\"></span>\n                            </label>\n                        </div>\n                    </div>\n\n                    <!-- كشوف الحساب -->\n                    <div class=\"settings-item\">\n                        <div class=\"item-start\">\n                            <div class=\"item-icon-wrap icon-blue\">\n                                <svg viewBox=\"0 0 24 24\" fill=\"currentColor\">\n                                    <path d=\"M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z\"/>\n                                </svg>\n                            </div>\n                            <div class=\"item-text\">\n                                <span class=\"item-title\">كشوف الحساب الشهرية</span>\n                                <span class=\"item-description\">تنبيه عند صدور كشف الحساب والبطاقة الائتمانية</span>\n                            </div>\n                        </div>\n                        <div class=\"item-end\">\n                            <label class=\"toggle-switch\">\n                                <input type=\"checkbox\" checked onchange=\"toggleState(this, 'كشوفات الحساب')\">\n                                <span class=\"slider\"></span>\n                            </label>\n                        </div>\n                    </div>\n\n                </div>\n            </section>\n\n            <!-- Bottom Disclaimer / Regulatory Info -->\n            <div class=\"app-version-footer\">\n                <div>تطبيق بنك البحرين الرقمي • النسخة 4.12.0</div>\n                <div class=\"cbb-license\">مرخص وخاضع لرقابة مصرف البحرين المركزي كبنك تجزئة إسلامي تقليدي</div>\n            </div>\n\n        </main>\n\n        <!-- Feedback Toast Component -->\n        <div id=\"toast\" class=\"toast-notification\">\n            <span class=\"toast-icon\"></span>\n            <span id=\"toast-message\">تم تحديث الإعدادات</span>\n        </div>\n\n    </div>\n\n    <script>\n        let toastTimeout;\n\n        function showFeedback(text) {\n            const toast = document.getElementById('toast');\n            const toastMsg = document.getElementById('toast-message');\n            \n            toastMsg.textContent = text;\n            toast.classList.add('active');\n\n            clearTimeout(toastTimeout);\n            toastTimeout = setTimeout(() => {\n                toast.classList.remove('active');\n            }, 2300);\n        }\n\n        function toggleState(checkbox, featureName) {\n            const status = checkbox.checked ? 'تم تفعيل' : 'تم إيقاف';\n            showFeedback(`${status} ${featureName}`);\n        }\n    </script>\n</body>\n</html>\n```",
+  "usage": {
+    "input": 147,
+    "output": 8678
+  },
+  "ms": 456597,
+  "finish": "STOP",
+  "reasoningTokens": 1503,
+  "servedModel": "gemini-3.8-flash",
+  "ok": true,
+  "rulesPassed": 31,
+  "score": 71,
+  "missing": [],
+  "findings": [
+    {
+      "rule": "type/arabic-tracking",
+      "title": "Letter-spacing on Arabic",
+      "severity": "error",
+      "box": {
+        "x": 132,
+        "y": 87,
+        "width": 126,
+        "height": 11
+      },
+      "message": "0.3px letter-spacing on \"الخدمات المصرفية الرقمية\".",
+      "fix": "Set letter-spacing: 0 on Arabic, for example :lang(ar) { letter-spacing: 0 }.",
+      "snippet": "<span class=\"header-subtitle\">الخدمات المصرفية الرقمية</span>"
+    },
+    {
+      "rule": "bidi/punctuation-flip",
+      "title": "Punctuation at the wrong end",
+      "severity": "warning",
+      "box": {
+        "x": 61,
+        "y": 407.5,
+        "width": 97,
+        "height": 14
+      },
+      "message": "\"العربية (البحرين)\" runs left to right, so its last mark moves to the start.",
+      "fix": "Give the block the direction of its own text, with dir=\"ltr\", dir=\"rtl\" or dir=\"auto\".",
+      "snippet": "<span class=\"item-value\" style=\"font-weight: 600; color: var(--primary-red);\">العربية (البحرين)</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 132,
+        "y": 87,
+        "width": 126,
+        "height": 11
+      },
+      "message": "\"الخدمات المصرفية الرقمية\" is 11px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"header-subtitle\">الخدمات المصرفية الرقمية</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 155,
+        "y": 165.5,
+        "width": 145,
+        "height": 11
+      },
+      "message": "\"الحساب الجاري المميّز • بلاتينيوم\" is 11px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<p>الحساب الجاري المميّز • بلاتينيوم</p>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 46,
+        "y": 155.5,
+        "width": 25,
+        "height": 11
+      },
+      "message": "\"موثّق\" is 11px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span>موثّق</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 176,
+        "y": 221,
+        "width": 190,
+        "height": 13
+      },
+      "message": "\"بيانات الحساب والملف الشخصي\" is 13px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span>بيانات الحساب والملف الشخصي</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 139,
+        "y": 283,
+        "width": 164,
+        "height": 11
+      },
+      "message": "\"الاسم المعتمد في السجلات البنكية\" is 11.5px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"item-description\">الاسم المعتمد في السجلات البنكية</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 61,
+        "y": 271.5,
+        "width": 115,
+        "height": 14
+      },
+      "message": "\"سلمان أحمد الزياني\" is 13.5px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"item-value\" style=\"direction: rtl; font-weight: 700; color: var(--text-main);\">سلمان أحمد الزياني</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 121,
+        "y": 351,
+        "width": 182,
+        "height": 11
+      },
+      "message": "\"مربوط بنظام فوري وتطبيق BenefitPay\" is 11.5px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"item-description\">مربوط بنظام فوري وتطبيق BenefitPay</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 61,
+        "y": 407.5,
+        "width": 97,
+        "height": 14
+      },
+      "message": "\"العربية (البحرين)\" is 13.5px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"item-value\" style=\"font-weight: 600; color: var(--primary-red);\">العربية (البحرين)</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 237,
+        "y": 473,
+        "width": 129,
+        "height": 13
+      },
+      "message": "\"الأمان والدخول السريع\" is 13px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span>الأمان والدخول السريع</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 108,
+        "y": 535,
+        "width": 195,
+        "height": 11
+      },
+      "message": "\"تسجيل الدخول الذاتي عبر القياسات الحيوية\" is 11.5px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"item-description\">تسجيل الدخول الذاتي عبر القياسات الحيوية</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 95,
+        "y": 603,
+        "width": 208,
+        "height": 11
+      },
+      "message": "\"رمز إضافي عبر الرسائل النصية القصيرة (OT…\" is 11.5px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"item-description\">رمز إضافي عبر الرسائل النصية القصيرة (OTP)</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 184,
+        "y": 657,
+        "width": 182,
+        "height": 13
+      },
+      "message": "\"تفضيلات التنبيهات والإشعارات\" is 13px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span>تفضيلات التنبيهات والإشعارات</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 139,
+        "y": 719,
+        "width": 164,
+        "height": 11
+      },
+      "message": "\"فوري، فوري بلس، والخصم المباشر\" is 11.5px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"item-description\">فوري، فوري بلس، والخصم المباشر</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 87,
+        "y": 787,
+        "width": 216,
+        "height": 11
+      },
+      "message": "\"خصومات المتاجر في البحرين ومكافآت البطاق…\" is 11.5px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"item-description\">خصومات المتاجر في البحرين ومكافآت البطاقات</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 74,
+        "y": 855,
+        "width": 229,
+        "height": 11
+      },
+      "message": "\"تنبيه عند صدور كشف الحساب والبطاقة الائت…\" is 11.5px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"item-description\">تنبيه عند صدور كشف الحساب والبطاقة الائتمانية</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 99.5,
+        "y": 923,
+        "width": 191,
+        "height": 11
+      },
+      "message": "\"تطبيق بنك البحرين الرقمي • النسخة 4.12.0\" is 11px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<div>تطبيق بنك البحرين الرقمي • النسخة 4.12.0</div>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 44,
+        "y": 940.59375,
+        "width": 302,
+        "height": 10
+      },
+      "message": "\"مرخص وخاضع لرقابة مصرف البحرين المركزي ك…\" is 10px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<div class=\"cbb-license\">مرخص وخاضع لرقابة مصرف البحرين المركزي كبنك تجزئة إسلامي تقليدي</div>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 137,
+        "y": 866,
+        "width": 100,
+        "height": 12
+      },
+      "message": "\"تم تحديث الإعدادات\" is 12.5px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span id=\"toast-message\">تم تحديث الإعدادات</span>"
+    },
+    {
+      "rule": "layout/physical-spacing",
+      "title": "Spacing that does not mirror",
+      "severity": "note",
+      "box": {
+        "x": 18,
+        "y": 220,
+        "width": 354,
+        "height": 16
+      },
+      "message": "padding-right: 6px stays on the same side in Arabic.",
+      "fix": "Use margin-inline-start, padding-inline-end and the other logical properties.",
+      "snippet": "<h2 class=\"section-header\">\n                    <span>بيانات الحساب والملف الشخصي</span>\n                </h2>"
+    },
+    {
+      "rule": "layout/physical-spacing",
+      "title": "Spacing that does not mirror",
+      "severity": "note",
+      "box": {
+        "x": 35,
+        "y": 270,
+        "width": 141,
+        "height": 18
+      },
+      "message": "margin-right: 8px stays on the same side in Arabic.",
+      "fix": "Use margin-inline-start, padding-inline-end and the other logical properties.",
+      "snippet": "<div class=\"item-end\">\n                            <span class=\"item-value\" style=\"direction: rtl; font-weight: 700; color: var(--text-main);\">سلمان أحمد الزيان"
+    },
+    {
+      "rule": "layout/physical-spacing",
+      "title": "Spacing that does not mirror",
+      "severity": "note",
+      "box": {
+        "x": 35,
+        "y": 338,
+        "width": 115,
+        "height": 18
+      },
+      "message": "margin-right: 8px stays on the same side in Arabic.",
+      "fix": "Use margin-inline-start, padding-inline-end and the other logical properties.",
+      "snippet": "<div class=\"item-end\">\n                            <span class=\"item-value\" style=\"direction: ltr; font-weight: 600; color: var(--text-main);\">+973 3600 1234</s"
+    },
+    {
+      "rule": "layout/physical-spacing",
+      "title": "Spacing that does not mirror",
+      "severity": "note",
+      "box": {
+        "x": 35,
+        "y": 406,
+        "width": 123,
+        "height": 18
+      },
+      "message": "margin-right: 8px stays on the same side in Arabic.",
+      "fix": "Use margin-inline-start, padding-inline-end and the other logical properties.",
+      "snippet": "<div class=\"item-end\">\n                            <span class=\"item-value\" style=\"font-weight: 600; color: var(--primary-red);\">العربية (البحرين)</span>\n      "
+    },
+    {
+      "rule": "layout/physical-spacing",
+      "title": "Spacing that does not mirror",
+      "severity": "note",
+      "box": {
+        "x": 18,
+        "y": 472,
+        "width": 354,
+        "height": 16
+      },
+      "message": "padding-right: 6px stays on the same side in Arabic.",
+      "fix": "Use margin-inline-start, padding-inline-end and the other logical properties.",
+      "snippet": "<h2 class=\"section-header\">\n                    <span>الأمان والدخول السريع</span>\n                </h2>"
+    },
+    {
+      "rule": "layout/physical-spacing",
+      "title": "Spacing that does not mirror",
+      "severity": "note",
+      "box": {
+        "x": 35,
+        "y": 517,
+        "width": 48,
+        "height": 28
+      },
+      "message": "margin-right: 8px stays on the same side in Arabic.",
+      "fix": "Use margin-inline-start, padding-inline-end and the other logical properties.",
+      "snippet": "<div class=\"item-end\">\n                            <label class=\"toggle-switch\">\n                                <input type=\"checkbox\" checked=\"\" onchange=\"tog"
+    },
+    {
+      "rule": "layout/physical-spacing",
+      "title": "Spacing that does not mirror",
+      "severity": "note",
+      "box": {
+        "x": 35,
+        "y": 585,
+        "width": 48,
+        "height": 28
+      },
+      "message": "margin-right: 8px stays on the same side in Arabic.",
+      "fix": "Use margin-inline-start, padding-inline-end and the other logical properties.",
+      "snippet": "<div class=\"item-end\">\n                            <label class=\"toggle-switch\">\n                                <input type=\"checkbox\" checked=\"\" onchange=\"tog"
+    },
+    {
+      "rule": "layout/physical-spacing",
+      "title": "Spacing that does not mirror",
+      "severity": "note",
+      "box": {
+        "x": 18,
+        "y": 656,
+        "width": 354,
+        "height": 16
+      },
+      "message": "padding-right: 6px stays on the same side in Arabic.",
+      "fix": "Use margin-inline-start, padding-inline-end and the other logical properties.",
+      "snippet": "<h2 class=\"section-header\">\n                    <span>تفضيلات التنبيهات والإشعارات</span>\n                </h2>"
+    },
+    {
+      "rule": "layout/physical-spacing",
+      "title": "Spacing that does not mirror",
+      "severity": "note",
+      "box": {
+        "x": 35,
+        "y": 701,
+        "width": 48,
+        "height": 28
+      },
+      "message": "margin-right: 8px stays on the same side in Arabic.",
+      "fix": "Use margin-inline-start, padding-inline-end and the other logical properties.",
+      "snippet": "<div class=\"item-end\">\n                            <label class=\"toggle-switch\">\n                                <input type=\"checkbox\" checked=\"\" onchange=\"tog"
+    },
+    {
+      "rule": "layout/physical-spacing",
+      "title": "Spacing that does not mirror",
+      "severity": "note",
+      "box": {
+        "x": 35,
+        "y": 769,
+        "width": 48,
+        "height": 28
+      },
+      "message": "margin-right: 8px stays on the same side in Arabic.",
+      "fix": "Use margin-inline-start, padding-inline-end and the other logical properties.",
+      "snippet": "<div class=\"item-end\">\n                            <label class=\"toggle-switch\">\n                                <input type=\"checkbox\" onchange=\"toggleState(th"
+    },
+    {
+      "rule": "layout/physical-spacing",
+      "title": "Spacing that does not mirror",
+      "severity": "note",
+      "box": {
+        "x": 35,
+        "y": 837,
+        "width": 48,
+        "height": 28
+      },
+      "message": "margin-right: 8px stays on the same side in Arabic.",
+      "fix": "Use margin-inline-start, padding-inline-end and the other logical properties.",
+      "snippet": "<div class=\"item-end\">\n                            <label class=\"toggle-switch\">\n                                <input type=\"checkbox\" checked=\"\" onchange=\"tog"
+    }
+  ],
+  "unreadableStylesheets": 1,
+  "pageHeight": 844
+}

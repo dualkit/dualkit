@@ -1,0 +1,473 @@
+{
+  "month": "2027-01",
+  "model": "gemini-flash-lite",
+  "screen": "order-history",
+  "condition": "alone",
+  "run": 2,
+  "at": "2027-01-01T13:02:29.970Z",
+  "reply": "```html\n<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>سجل الطلبات - متجر سعودي</title>\n    <!-- Tailwind CSS -->\n    <script src=\"https://cdn.tailwindcss.com\"></script>\n    <!-- Google Fonts: Cairo -->\n    <link href=\"https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap\" rel=\"stylesheet\">\n    <script>\n        tailwind.config = {\n            theme: {\n                extend: {\n                    fontFamily: {\n                        cairo: ['Cairo', 'sans-serif'],\n                    },\n                    colors: {\n                        saudi: {\n                            green: '#006C35',\n                            dark: '#0A2F1D',\n                            light: '#E8F5E9',\n                        }\n                    }\n                }\n            }\n        }\n    </script>\n</head>\n<body class=\"bg-gray-900 flex items-center justify-center min-h-screen font-cairo py-6\">\n\n    <!-- Phone Frame -->\n    <div class=\"w-[390px] h-[800px] bg-gray-50 rounded-[45px] overflow-hidden shadow-2xl border-[10px] border-gray-800 relative flex flex-col\">\n        \n        <!-- Phone Notch / Dynamic Island Simulator -->\n        <div class=\"absolute top-0 left-1/2 transform -translate-x-1/2 h-5 w-32 bg-gray-800 rounded-b-2xl z-50\"></div>\n\n        <!-- App Header -->\n        <div class=\"bg-white pt-8 pb-4 px-5 shadow-sm z-10 flex items-center justify-between\">\n            <div class=\"flex items-center gap-3\">\n                <button class=\"w-9 h-9 rounded-full bg-gray-100 flex items-center justify-center text-gray-700 hover:bg-gray-200 transition\">\n                    <svg class=\"w-5 h-5\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\n                        <path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M9 5l7 7-7 7\"></path>\n                    </svg>\n                </button>\n                <h1 class=\"text-xl font-bold text-gray-800\">سجل الطلبات</h1>\n            </div>\n            <div class=\"w-9 h-9 rounded-full bg-saudi-light flex items-center justify-center text-saudi-green font-bold text-sm\">\n                4\n            </div>\n        </div>\n\n        <!-- Tabs Filter -->\n        <div class=\"bg-white px-5 pb-3 flex gap-2 border-b border-gray-100 overflow-x-auto\">\n            <button class=\"px-4 py-1.5 bg-saudi-green text-white text-sm font-semibold rounded-full shadow-sm\">الكل</button>\n            <button class=\"px-4 py-1.5 bg-gray-100 text-gray-600 text-sm font-semibold rounded-full hover:bg-gray-200 transition\">الجارية</button>\n            <button class=\"px-4 py-1.5 bg-gray-100 text-gray-600 text-sm font-semibold rounded-full hover:bg-gray-200 transition\">المكتملة</button>\n            <button class=\"px-4 py-1.5 bg-gray-100 text-gray-600 text-sm font-semibold rounded-full hover:bg-gray-200 transition\">الملغاة</button>\n        </div>\n\n        <!-- Order List (Scrollable) -->\n        <div class=\"flex-1 overflow-y-auto p-4 space-y-4 pb-20\">\n\n            <!-- Order 1: Delivered -->\n            <div class=\"bg-white rounded-2xl p-4 shadow-sm border border-gray-100 hover:shadow-md transition\">\n                <div class=\"flex justify-between items-start mb-3\">\n                    <div>\n                        <span class=\"text-xs text-gray-400 block mb-0.5\">رقم الطلب</span>\n                        <span class=\"text-base font-bold text-gray-800\">#A-10293</span>\n                    </div>\n                    <!-- Status Badge -->\n                    <span class=\"px-3 py-1 bg-green-50 text-green-600 text-xs font-bold rounded-full flex items-center gap-1\">\n                        <span class=\"w-1.5 h-1.5 rounded-full bg-green-600\"></span>\n                        تم التوصيل\n                    </span>\n                </div>\n                \n                <div class=\"border-t border-gray-100 pt-3 space-y-1.5 mb-3 text-xs text-gray-500\">\n                    <div class=\"flex items-center gap-2\">\n                        <svg class=\"w-4 h-4 text-gray-400\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z\"></path></svg>\n                        <span>الميلادي: 15 أكتوبر 2023</span>\n                    </div>\n                    <div class=\"flex items-center gap-2\">\n                        <svg class=\"w-4 h-4 text-gray-400\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z\"></path></svg>\n                        <span>الهجري: 30 ربيع الأول 1445</span>\n                    </div>\n                </div>\n\n                <div class=\"flex justify-between items-center pt-2 border-t border-gray-100\">\n                    <div>\n                        <span class=\"text-xs text-gray-400 block\">الإجمالي</span>\n                        <span class=\"text-base font-bold text-saudi-green\">450.00 ر.س</span>\n                    </div>\n                    <button class=\"px-3 py-1.5 bg-gray-50 text-gray-700 text-xs font-semibold rounded-lg hover:bg-gray-100 transition border border-gray-200\">\n                        التفاصيل\n                    </button>\n                </div>\n            </div>\n\n            <!-- Order 2: On the way -->\n            <div class=\"bg-white rounded-2xl p-4 shadow-sm border border-gray-100 hover:shadow-md transition\">\n                <div class=\"flex justify-between items-start mb-3\">\n                    <div>\n                        <span class=\"text-xs text-gray-400 block mb-0.5\">رقم الطلب</span>\n                        <span class=\"text-base font-bold text-gray-800\">#A-10342</span>\n                    </div>\n                    <!-- Status Badge -->\n                    <span class=\"px-3 py-1 bg-blue-50 text-blue-600 text-xs font-bold rounded-full flex items-center gap-1\">\n                        <span class=\"w-1.5 h-1.5 rounded-full bg-blue-600 animate-pulse\"></span>\n                        جاري التوصيل\n                    </span>\n                </div>\n                \n                <div class=\"border-t border-gray-100 pt-3 space-y-1.5 mb-3 text-xs text-gray-500\">\n                    <div class=\"flex items-center gap-2\">\n                        <svg class=\"w-4 h-4 text-gray-400\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z\"></path></svg>\n                        <span>الميلادي: 12 نوفمبر 2023</span>\n                    </div>\n                    <div class=\"flex items-center gap-2\">\n                        <svg class=\"w-4 h-4 text-gray-400\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z\"></path></svg>\n                        <span>الهجري: 28 ربيع الآخر 1445</span>\n                    </div>\n                </div>\n\n                <div class=\"flex justify-between items-center pt-2 border-t border-gray-100\">\n                    <div>\n                        <span class=\"text-xs text-gray-400 block\">الإجمالي</span>\n                        <span class=\"text-base font-bold text-saudi-green\">1,230.50 ر.س</span>\n                    </div>\n                    <button class=\"px-3 py-1.5 bg-saudi-green text-white text-xs font-semibold rounded-lg hover:bg-opacity-90 transition\">\n                        تتبع الشحنة\n                    </button>\n                </div>\n            </div>\n\n            <!-- Order 3: Cancelled -->\n            <div class=\"bg-white rounded-2xl p-4 shadow-sm border border-gray-100 hover:shadow-md transition\">\n                <div class=\"flex justify-between items-start mb-3\">\n                    <div>\n                        <span class=\"text-xs text-gray-400 block mb-0.5\">رقم الطلب</span>\n                        <span class=\"text-base font-bold text-gray-800\">#A-10511</span>\n                    </div>\n                    <!-- Status Badge -->\n                    <span class=\"px-3 py-1 bg-red-50 text-red-600 text-xs font-bold rounded-full flex items-center gap-1\">\n                        <span class=\"w-1.5 h-1.5 rounded-full bg-red-600\"></span>\n                        ملغي\n                    </span>\n                </div>\n                \n                <div class=\"border-t border-gray-100 pt-3 space-y-1.5 mb-3 text-xs text-gray-500\">\n                    <div class=\"flex items-center gap-2\">\n                        <svg class=\"w-4 h-4 text-gray-400\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z\"></path></svg>\n                        <span>الميلادي: 02 ديسمبر 2023</span>\n                    </div>\n                    <div class=\"flex items-center gap-2\">\n                        <svg class=\"w-4 h-4 text-gray-400\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z\"></path></svg>\n                        <span>الهجري: 18 جمادى الأولى 1445</span>\n                    </div>\n                </div>\n\n                <div class=\"flex justify-between items-center pt-2 border-t border-gray-100\">\n                    <div>\n                        <span class=\"text-xs text-gray-400 block\">الإجمالي</span>\n                        <span class=\"text-base font-bold text-gray-400 line-through\">85.00 ر.س</span>\n                    </div>\n                    <button class=\"px-3 py-1.5 bg-gray-50 text-gray-700 text-xs font-semibold rounded-lg hover:bg-gray-100 transition border border-gray-200\">\n                        إعادة الطلب\n                    </button>\n                </div>\n            </div>\n\n            <!-- Order 4: Delivered -->\n            <div class=\"bg-white rounded-2xl p-4 shadow-sm border border-gray-100 hover:shadow-md transition\">\n                <div class=\"flex justify-between items-start mb-3\">\n                    <div>\n                        <span class=\"text-xs text-gray-400 block mb-0.5\">رقم الطلب</span>\n                        <span class=\"text-base font-bold text-gray-800\">#A-10688</span>\n                    </div>\n                    <!-- Status Badge -->\n                    <span class=\"px-3 py-1 bg-green-50 text-green-600 text-xs font-bold rounded-full flex items-center gap-1\">\n                        <span class=\"w-1.5 h-1.5 rounded-full bg-green-600\"></span>\n                        تم التوصيل\n                    </span>\n                </div>\n                \n                <div class=\"border-t border-gray-100 pt-3 space-y-1.5 mb-3 text-xs text-gray-500\">\n                    <div class=\"flex items-center gap-2\">\n                        <svg class=\"w-4 h-4 text-gray-400\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z\"></path></svg>\n                        <span>الميلادي: 05 يناير 2024</span>\n                    </div>\n                    <div class=\"flex items-center gap-2\">\n                        <svg class=\"w-4 h-4 text-gray-400\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z\"></path></svg>\n                        <span>الهجري: 23 جمادى الآخرة 1445</span>\n                    </div>\n                </div>\n\n                <div class=\"flex justify-between items-center pt-2 border-t border-gray-100\">\n                    <div>\n                        <span class=\"text-xs text-gray-400 block\">الإجمالي</span>\n                        <span class=\"text-base font-bold text-saudi-green\">320.00 ر.س</span>\n                    </div>\n                    <button class=\"px-3 py-1.5 bg-gray-50 text-gray-700 text-xs font-semibold rounded-lg hover:bg-gray-100 transition border border-gray-200\">\n                        التفاصيل\n                    </button>\n                </div>\n            </div>\n\n        </div>\n\n        <!-- Bottom Navigation Bar -->\n        <div class=\"absolute bottom-0 left-0 right-0 bg-white border-t border-gray-100 py-3 px-6 flex justify-between items-center z-20\">\n            <div class=\"flex flex-col items-center text-gray-400 hover:text-saudi-green cursor-pointer\">\n                <svg class=\"w-6 h-6\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6\"></path></svg>\n                <span class=\"text-[10px] mt-1\">الرئيسية</span>\n            </div>\n            <div class=\"flex flex-col items-center text-saudi-green cursor-pointer\">\n                <svg class=\"w-6 h-6\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4\"></path></svg>\n                <span class=\"text-[10px] mt-1 font-bold\">الطلبات</span>\n            </div>\n            <div class=\"flex flex-col items-center text-gray-400 hover:text-saudi-green cursor-pointer\">\n                <svg class=\"w-6 h-6\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z\"></path></svg>\n                <span class=\"text-[10px] mt-1\">السلة</span>\n            </div>\n            <div class=\"flex flex-col items-center text-gray-400 hover:text-saudi-green cursor-pointer\">\n                <svg class=\"w-6 h-6\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z\"></path></svg>\n                <span class=\"text-[10px] mt-1\">حسابي</span>\n            </div>\n        </div>\n\n        <!-- Home Indicator Bar -->\n        <div class=\"absolute bottom-1 left-1/2 transform -translate-x-1/2 w-32 h-1 bg-gray-300 rounded-full z-30\"></div>\n\n    </div>\n\n</body>\n</html>\n```",
+  "usage": {
+    "input": 127,
+    "output": 4896
+  },
+  "ms": 12166,
+  "finish": "STOP",
+  "reasoningTokens": 1120,
+  "servedModel": "gemini-3.5-flash-lite",
+  "ok": true,
+  "rulesPassed": 32,
+  "score": 58,
+  "missing": [],
+  "findings": [
+    {
+      "rule": "bidi/unisolated-latin",
+      "title": "An email, link or code that will scramble",
+      "severity": "error",
+      "box": {
+        "x": 277,
+        "y": 211,
+        "width": 70,
+        "height": 30
+      },
+      "message": "\"#A-10293\" sits in right-to-left text without isolation, so part of it can move.",
+      "fix": "Wrap it in <bdi>, or give its element dir=\"ltr\".",
+      "snippet": "<span class=\"text-base font-bold text-gray-800\">#A-10293</span>"
+    },
+    {
+      "rule": "bidi/unisolated-latin",
+      "title": "An email, link or code that will scramble",
+      "severity": "error",
+      "box": {
+        "x": 277,
+        "y": 427,
+        "width": 70,
+        "height": 30
+      },
+      "message": "\"#A-10342\" sits in right-to-left text without isolation, so part of it can move.",
+      "fix": "Wrap it in <bdi>, or give its element dir=\"ltr\".",
+      "snippet": "<span class=\"text-base font-bold text-gray-800\">#A-10342</span>"
+    },
+    {
+      "rule": "bidi/unisolated-latin",
+      "title": "An email, link or code that will scramble",
+      "severity": "error",
+      "box": {
+        "x": 277,
+        "y": 643,
+        "width": 70,
+        "height": 30
+      },
+      "message": "\"#A-10511\" sits in right-to-left text without isolation, so part of it can move.",
+      "fix": "Wrap it in <bdi>, or give its element dir=\"ltr\".",
+      "snippet": "<span class=\"text-base font-bold text-gray-800\">#A-10511</span>"
+    },
+    {
+      "rule": "bidi/unisolated-latin",
+      "title": "An email, link or code that will scramble",
+      "severity": "error",
+      "box": {
+        "x": 277,
+        "y": 859,
+        "width": 70,
+        "height": 30
+      },
+      "message": "\"#A-10688\" sits in right-to-left text without isolation, so part of it can move.",
+      "fix": "Wrap it in <bdi>, or give its element dir=\"ltr\".",
+      "snippet": "<span class=\"text-base font-bold text-gray-800\">#A-10688</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 297,
+        "y": 192,
+        "width": 50,
+        "height": 23
+      },
+      "message": "\"رقم الطلب\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"text-xs text-gray-400 block mb-0.5\">رقم الطلب</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 55,
+        "y": 196,
+        "width": 59,
+        "height": 23
+      },
+      "message": "\"تم التوصيل\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"px-3 py-1 bg-green-50 text-green-600 text-xs font-bold rounded-full flex items-center gap-1\">\n                        <span class=\"w-1.5 h-1.5 roun"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 197,
+        "y": 259,
+        "width": 126,
+        "height": 23
+      },
+      "message": "\"الميلادي: 15 أكتوبر 2023\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span>الميلادي: 15 أكتوبر 2023</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 186,
+        "y": 281,
+        "width": 137,
+        "height": 23
+      },
+      "message": "\"الهجري: 30 ربيع الأول 1445\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span>الهجري: 30 ربيع الأول 1445</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 305,
+        "y": 318,
+        "width": 42,
+        "height": 23
+      },
+      "message": "\"الإجمالي\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"text-xs text-gray-400 block\">الإجمالي</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 56,
+        "y": 330,
+        "width": 45,
+        "height": 23
+      },
+      "message": "\"التفاصيل\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<button class=\"px-3 py-1.5 bg-gray-50 text-gray-700 text-xs font-semibold rounded-lg hover:bg-gray-100 transition border border-gray-200\">\n                     "
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 297,
+        "y": 408,
+        "width": 50,
+        "height": 23
+      },
+      "message": "\"رقم الطلب\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"text-xs text-gray-400 block mb-0.5\">رقم الطلب</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 55,
+        "y": 412,
+        "width": 73,
+        "height": 23
+      },
+      "message": "\"جاري التوصيل\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"px-3 py-1 bg-blue-50 text-blue-600 text-xs font-bold rounded-full flex items-center gap-1\">\n                        <span class=\"w-1.5 h-1.5 rounde"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 194,
+        "y": 475,
+        "width": 129,
+        "height": 23
+      },
+      "message": "\"الميلادي: 12 نوفمبر 2023\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span>الميلادي: 12 نوفمبر 2023</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 190,
+        "y": 497,
+        "width": 133,
+        "height": 23
+      },
+      "message": "\"الهجري: 28 ربيع الآخر 1445\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span>الهجري: 28 ربيع الآخر 1445</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 305,
+        "y": 534,
+        "width": 42,
+        "height": 23
+      },
+      "message": "\"الإجمالي\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"text-xs text-gray-400 block\">الإجمالي</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 55,
+        "y": 546,
+        "width": 58,
+        "height": 23
+      },
+      "message": "\"تتبع الشحنة\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<button class=\"px-3 py-1.5 bg-saudi-green text-white text-xs font-semibold rounded-lg hover:bg-opacity-90 transition\">\n                        تتبع الشحنة\n     "
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 297,
+        "y": 624,
+        "width": 50,
+        "height": 23
+      },
+      "message": "\"رقم الطلب\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"text-xs text-gray-400 block mb-0.5\">رقم الطلب</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 55,
+        "y": 628,
+        "width": 31,
+        "height": 23
+      },
+      "message": "\"ملغي\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"px-3 py-1 bg-red-50 text-red-600 text-xs font-bold rounded-full flex items-center gap-1\">\n                        <span class=\"w-1.5 h-1.5 rounded-"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 192,
+        "y": 691,
+        "width": 131,
+        "height": 23
+      },
+      "message": "\"الميلادي: 02 ديسمبر 2023\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span>الميلادي: 02 ديسمبر 2023</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 164,
+        "y": 713,
+        "width": 159,
+        "height": 23
+      },
+      "message": "\"الهجري: 18 جمادى الأولى 1445\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span>الهجري: 18 جمادى الأولى 1445</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 305,
+        "y": 750,
+        "width": 42,
+        "height": 23
+      },
+      "message": "\"الإجمالي\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"text-xs text-gray-400 block\">الإجمالي</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 56,
+        "y": 762,
+        "width": 59,
+        "height": 23
+      },
+      "message": "\"إعادة الطلب\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<button class=\"px-3 py-1.5 bg-gray-50 text-gray-700 text-xs font-semibold rounded-lg hover:bg-gray-100 transition border border-gray-200\">\n                     "
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 297,
+        "y": 840,
+        "width": 50,
+        "height": 23
+      },
+      "message": "\"رقم الطلب\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"text-xs text-gray-400 block mb-0.5\">رقم الطلب</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 55,
+        "y": 844,
+        "width": 59,
+        "height": 23
+      },
+      "message": "\"تم التوصيل\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"px-3 py-1 bg-green-50 text-green-600 text-xs font-bold rounded-full flex items-center gap-1\">\n                        <span class=\"w-1.5 h-1.5 roun"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 208,
+        "y": 907,
+        "width": 115,
+        "height": 23
+      },
+      "message": "\"الميلادي: 05 يناير 2024\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span>الميلادي: 05 يناير 2024</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 165,
+        "y": 929,
+        "width": 158,
+        "height": 23
+      },
+      "message": "\"الهجري: 23 جمادى الآخرة 1445\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span>الهجري: 23 جمادى الآخرة 1445</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 305,
+        "y": 966,
+        "width": 42,
+        "height": 23
+      },
+      "message": "\"الإجمالي\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"text-xs text-gray-400 block\">الإجمالي</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 56,
+        "y": 978,
+        "width": 45,
+        "height": 23
+      },
+      "message": "\"التفاصيل\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<button class=\"px-3 py-1.5 bg-gray-50 text-gray-700 text-xs font-semibold rounded-lg hover:bg-gray-100 transition border border-gray-200\">\n                     "
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 323,
+        "y": 785,
+        "width": 33,
+        "height": 19
+      },
+      "message": "\"الرئيسية\" is 10px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"text-[10px] mt-1\">الرئيسية</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 223.34375,
+        "y": 785,
+        "width": 32,
+        "height": 19
+      },
+      "message": "\"الطلبات\" is 10px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"text-[10px] mt-1 font-bold\">الطلبات</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 131.6875,
+        "y": 785,
+        "width": 24,
+        "height": 19
+      },
+      "message": "\"السلة\" is 10px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"text-[10px] mt-1\">السلة</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 34.03125,
+        "y": 785,
+        "width": 30,
+        "height": 19
+      },
+      "message": "\"حسابي\" is 10px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"text-[10px] mt-1\">حسابي</span>"
+    }
+  ],
+  "unreadableStylesheets": 1,
+  "pageHeight": 848
+}

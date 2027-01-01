@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الإعدادات - التطبيق المصرفي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #f1f5f9;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --primary: #1e3a8a;
+      --border-color: #e2e8f0;
+      --switch-bg: #cbd5e1;
+      --switch-active: #0284c7;
+    }
+
+    :lang(ar) {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      letter-spacing: 0;
+      text-transform: none;
+      line-height: 1.6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #0f172a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      font-size: 16px;
+      padding: 12px;
+    }
+
+    .phone-frame {
+      width: 100%;
+      max-width: 390px;
+      height: 844px;
+      background-color: var(--bg-color);
+      border-radius: 40px;
+      overflow-y: auto;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-direction: column;
+      border: 8px solid #334155;
+    }
+
+    /* Scrollbar styling */
+    .phone-frame::-webkit-scrollbar {
+      width: 6px;
+    }
+    .phone-frame::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .phone-frame::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 3px;
+    }
+
+    /* Header */
+    .app-header {
+      background-color: var(--card-bg);
+      padding: 20px 20px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .app-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .back-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      padding: 4px;
+      border-radius: 50%;
+    }
+
+    /* Content Area */
+    .content {
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .section-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding-inline-start: 12px;
+    }
+
+    .section-card {
+      background-color: var(--card-bg);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      border: 1px solid var(--border-color);
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px;
+      text-decoration: none;
+      color: var(--text-main);
+      border-bottom: 1px solid var(--border-color);
+      background: transparent;
+      width: 100%;
+      border-top: none;
+      border-inline: none;
+      font-family: inherit;
+      font-size: 15px;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+      text-align: start;
+    }
+
+    .row:last-child {
+      border-bottom: none;
+    }
+
+    .row:hover {
+      background-color: #f8fafc;
+    }
+
+    .row-start {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .row-label {
+      font-weight: 500;
+      color: var(--text-main);
+      font-size: 15px;
+    }
+
+    .row-end {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    /* Toggle Switch */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 48px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0; 
+      left: 0; 
+      right: 0; 
+      bottom: 0;
+      background-color: var(--switch-bg);
+      transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      border-radius: 28px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 22px;
+      width: 22px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      border-radius: 50%;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+    }
+
+    input:checked + .slider {
+      background-color: var(--switch-active);
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(-20px);
+    }
+
+    :dir(rtl) input:checked + .slider:before {
+      transform: translateX(-20px);
+    }
+
+    /* Chevron / Icons */
+    .chevron {
+      width: 18px;
+      height: 18px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .chevron:dir(rtl) {
+      transform: scaleX(-1);
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <!-- Header -->
+    <header class="app-header">
+      <button class="back-btn" aria-label="الرجوع">
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M15 18l-6-6 6-6"/>
+        </svg>
+      </button>
+      <h1 class="app-title">الإعدادات</h1>
+      <div style="width: 18px;"></div>
+    </header>
+
+    <!-- Main Settings Groups -->
+    <main class="content">
+      
+      <!-- Group 1: Account -->
+      <div class="section-group">
+        <h2 class="section-title">الحساب</h2>
+        <div class="section-card">
+          <button class="row">
+            <div class="row-start">
+              <span class="row-label">الاسم الشخصي</span>
+            </div>
+            <div class="row-end">
+              <span>محمد راشد الدوسري</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 18l6-6-6-6"/>
+              </svg>
+            </div>
+          </button>
+          
+          <button class="row">
+            <div class="row-start">
+              <span class="row-label">رقم الهاتف</span>
+            </div>
+            <div class="row-end">
+              <bdi dir="ltr">+973 3600 1234</bdi>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 18l6-6-6-6"/>
+              </svg>
+            </div>
+          </button>
+
+          <button class="row">
+            <div class="row-start">
+              <span class="row-label">لغة التطبيق</span>
+            </div>
+            <div class="row-end">
+              <span lang="ar">العربية</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 18l6-6-6-6"/>
+              </svg>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Group 2: Security -->
+      <div class="section-group">
+        <h2 class="section-title">الأمان</h2>
+        <div class="section-card">
+          <div class="row">
+            <div class="row-start">
+              <span class="row-label">بصمة الوجه</span>
+            </div>
+            <div class="row-end">
+              <label class="switch">
+                <input type="checkbox" checked aria-label="تفعيل بصمة الوجه">
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="row-start">
+              <span class="row-label">تسجيل الدخول بخطوتين</span>
+            </div>
+            <div class="row-end">
+              <label class="switch">
+                <input type="checkbox" checked aria-label="تفعيل تسجيل الدخول بخطوتين">
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Group 3: Notifications -->
+      <div class="section-group">
+        <h2 class="section-title">الإشعارات</h2>
+        <div class="section-card">
+          <div class="row">
+            <div class="row-start">
+              <span class="row-label">إشعارات الحوالات</span>
+            </div>
+            <div class="row-end">
+              <label class="switch">
+                <input type="checkbox" checked aria-label="تفعيل إشعارات الحوالات">
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="row-start">
+              <span class="row-label">العروض الترويجية</span>
+            </div>
+            <div class="row-end">
+              <label class="switch">
+                <input type="checkbox" aria-label="تفعيل العروض الترويجية">
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="row-start">
+              <span class="row-label">كشوفات الحساب الشهرية</span>
+            </div>
+            <div class="row-end">
+              <label class="switch">
+                <input type="checkbox" checked aria-label="تفعيل كشوفات الحساب الشهرية">
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</body>
+</html>

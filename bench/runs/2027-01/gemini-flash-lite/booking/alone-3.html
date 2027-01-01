@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حجز موعد - عيادات قطر الطبية</title>
+    <!-- Google Fonts: Cairo -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        qatar: {
+                            DEFAULT: '#8A1538', // Qatari Maroon
+                            dark: '#6A102B',
+                            light: '#F8F1F3',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+        }
+        /* Hide scrollbar for clean UI */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 flex items-center justify-center min-h-screen p-0 sm:p-4">
+
+    <!-- Phone Frame Container -->
+    <div class="w-full sm:w-[390px] h-screen sm:h-[844px] bg-white sm:rounded-[40px] shadow-2xl overflow-hidden flex flex-col relative border-0 sm:border-[10px] border-slate-900">
+        
+        <!-- Mobile Status Bar Mockup -->
+        <div class="bg-white pt-3 px-6 flex justify-between items-center text-xs font-semibold text-slate-800 shrink-0">
+            <span>٩:٤١</span>
+            <div class="w-20 h-4 bg-slate-900 rounded-full mx-auto absolute left-1/2 -translate-x-1/2 top-2 hidden sm:block"></div>
+            <div class="flex items-center gap-1">
+                <span>٥G</span>
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 19.35c-.39.39-.39 1.02 0 1.41.39.39 1.02.39 1.41 0l1.62-1.62C9.07 19.63 10.5 20 12 20c4.97 0 9-4.03 9-9s-4.03-9-9-9zm0 15c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6z"/></svg>
+            </div>
+        </div>
+
+        <!-- App Bar -->
+        <div class="px-6 py-4 flex items-center justify-between border-b border-slate-100 shrink-0">
+            <button class="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center text-slate-700 hover:bg-slate-100 transition">
+                <svg class="w-5 h-5 rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
+            <h1 class="text-lg font-bold text-slate-900">حجز موعد جديد</h1>
+            <div class="w-10"></div> <!-- Spacer -->
+        </div>
+
+        <!-- Scrollable Content -->
+        <div class="flex-1 overflow-y-auto no-scrollbar px-6 py-4 space-y-6">
+
+            <!-- Doctor Card -->
+            <div class="bg-qatar-light rounded-2xl p-4 flex items-center gap-4 border border-qatar/10">
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&q=80&w=200" alt="د. خالد المهندي" class="w-16 h-16 rounded-full object-cover border-2 border-qatar">
+                    <span class="absolute bottom-0 right-0 w-4 h-4 bg-emerald-500 border-2 border-white rounded-full"></span>
+                </div>
+                <div>
+                    <span class="text-xs font-semibold text-qatar bg-white px-2.5 py-0.5 rounded-full inline-block mb-1 shadow-sm">أمراض الباطنة والقلب</span>
+                    <h2 class="font-bold text-slate-900 text-base">د. خالد المهندي</h2>
+                    <p class="text-xs text-slate-500">استشاري أمراض القلب والأوعية الدموية</p>
+                </div>
+            </div>
+
+            <!-- Month Calendar Section -->
+            <div class="bg-white rounded-2xl border border-slate-100 shadow-sm p-4">
+                <!-- Month Header & Navigation -->
+                <div class="flex items-center justify-between mb-4">
+                    <h3 id="current-month-year" class="font-bold text-slate-800 text-base">أكتوبر ٢٠٢٣</h3>
+                    <div class="flex items-center gap-1">
+                        <button id="prev-month" class="p-2 rounded-lg hover:bg-slate-100 text-slate-600 transition">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+                        <button id="next-month" class="p-2 rounded-lg hover:bg-slate-100 text-slate-600 transition">
+                            <svg class="w-4 h-4 rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Week Days Header (Starting on Saturday - السبت) -->
+                <div class="grid grid-cols-7 text-center text-xs font-bold text-slate-400 mb-2">
+                    <span>سبت</span>
+                    <span>أحد</span>
+                    <span>إثنين</span>
+                    <span>ثلاثاء</span>
+                    <span>أربعاء</span>
+                    <span>خميس</span>
+                    <span>جمعة</span>
+                </div>
+
+                <!-- Days Grid -->
+                <div id="calendar-grid" class="grid grid-cols-7 gap-y-2 text-center text-sm font-semibold text-slate-700">
+                    <!-- Dynamically populated by JS -->
+                </div>
+            </div>
+
+            <!-- Time Slots Section -->
+            <div>
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="font-bold text-slate-800 text-base">الأوقات المتاحة</h3>
+                    <span class="text-xs text-slate-400">صباحاً</span>
+                </div>
+                
+                <!-- Time Slots Row (9:00 to 12:00 every 30 mins) -->
+                <div id="time-slots-container" class="grid grid-cols-3 gap-2.5">
+                    <!-- Slot: 09:00 -->
+                    <button class="time-slot py-2.5 px-3 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 hover:border-qatar hover:text-qatar transition text-center">
+                        ٠٩:٠٠ ص
+                    </button>
+                    <!-- Slot: 09:30 -->
+                    <button class="time-slot py-2.5 px-3 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 hover:border-qatar hover:text-qatar transition text-center">
+                        ٠٩:٣٠ ص
+                    </button>
+                    <!-- Slot: 10:00 (Selected example) -->
+                    <button class="time-slot active bg-qatar text-white py-2.5 px-3 rounded-xl border border-qatar text-xs font-bold shadow-md shadow-qatar/20 transition text-center">
+                        ١٠:٠٠ ص
+                    </button>
+                    <!-- Slot: 10:30 -->
+                    <button class="time-slot py-2.5 px-3 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 hover:border-qatar hover:text-qatar transition text-center">
+                        ١٠:٣٠ ص
+                    </button>
+                    <!-- Slot: 11:00 -->
+                    <button class="time-slot py-2.5 px-3 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 hover:border-qatar hover:text-qatar transition text-center">
+                        ١١:٠٠ ص
+                    </button>
+                    <!-- Slot: 11:30 -->
+                    <button class="time-slot py-2.5 px-3 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 hover:border-qatar hover:text-qatar transition text-center">
+                        ١١:٣٠ ص
+                    </button>
+                    <!-- Slot: 12:00 -->
+                    <button class="time-slot py-2.5 px-3 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 hover:border-qatar hover:text-qatar transition text-center">
+                        ١٢:٠٠ م
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Sticky Bottom Action Button -->
+        <div class="p-4 bg-white border-t border-slate-100 shrink-0">
+            <button onclick="alert('تم حجز الموعد بنجاح!')" class="w-full bg-qatar hover:bg-qatar-dark text-white font-bold py-3.5 rounded-2xl shadow-lg shadow-qatar/30 transition text-base">
+                تأكيد الحجز
+            </button>
+        </div>
+
+    </div>
+
+    <!-- Simple Interactivity Script -->
+    <script>
+        // Simple script to render dummy calendar grid with Saturday start
+        const calendarGrid = document.getElementById('calendar-grid');
+        
+        // October 2023 layout example (Starts on Tuesday, but let's just make an active interactive mock)
+        // Week starts Saturday. 
+        // Let's generate 31 days.
+        const todayDate = 18; // Marked today
+
+        function renderCalendar() {
+            calendarGrid.innerHTML = '';
+            // Add blank spaces for alignment if needed, let's start directly for simplicity:
+            // Assuming 1st starts on Sunday (1 blank space for Saturday if 1st is Sunday, etc.)
+            // For simplicity in this mockup, let's put 31 days where day 1 starts on Sunday (1 offset)
+            
+            // Offset for Saturday start:
+            // Saturday = 0 offset, Sunday = 1, Monday = 2, etc.
+            // Let's say 1st of October 2023 started on Sunday -> 1 empty slot before 1.
+            const emptySlots = 1; 
+            for(let i=0; i<emptySlots; i++) {
+                calendarGrid.innerHTML += `<div></div>`;
+            }
+
+            for(let day = 1; day <= 31; day++) {
+                let isToday = (day === todayDate);
+                let isSelected = (day === 18); // Default selected today
+
+                let baseClasses = "h-9 w-9 mx-auto flex items-center justify-center rounded-xl text-xs font-bold transition cursor-pointer";
+                let stateClasses = "";
+
+                if (isSelected) {
+                    stateClasses = "bg-qatar text-white shadow-md shadow-qatar/30";
+                } else if (isToday) {
+                    stateClasses = "border-2 border-qatar text-qatar bg-qatar-light";
+                } else {
+                    stateClasses = "hover:bg-slate-100 text-slate-700";
+                }
+
+                calendarGrid.innerHTML += `<div class="${baseClasses} ${stateClasses}">${day}</div>`;
+            }
+        }
+
+        renderCalendar();
+
+        // Handle time slot selection visually
+        const slots = document.querySelectorAll('.time-slot');
+        slots.forEach(slot => {
+            slot.addEventListener('click', () => {
+                slots.forEach(s => {
+                    s.classList.remove('bg-qatar', 'text-white', 'border-qatar', 'shadow-md', 'shadow-qatar/20');
+                    s.classList.add('border-slate-200', 'text-slate-700');
+                });
+                slot.classList.remove('border-slate-200', 'text-slate-700');
+                slot.classList.add('bg-qatar', 'text-white', 'border-qatar', 'shadow-md', 'shadow-qatar/20');
+            });
+        });
+    </script>
+</body>
+</html>

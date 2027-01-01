@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حجز موعد - عيادة الدوحة التخصصية</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts - Cairo -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        qatar: {
+                            DEFAULT: '#8A1538',
+                            dark: '#650F29',
+                            light: '#FDF2F4',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-100 font-cairo flex items-center justify-center min-h-screen p-0 sm:p-4">
+
+    <!-- Phone Frame -->
+    <div class="w-full sm:w-[390px] h-screen sm:h-[812px] bg-white sm:rounded-[40px] shadow-2xl overflow-hidden flex flex-col relative border border-slate-200">
+        
+        <!-- Status Bar (Simulated) -->
+        <div class="bg-qatar text-white px-6 py-3 flex justify-between items-center text-sm">
+            <span class="font-bold">٩:٤١</span>
+            <div class="flex items-center gap-1.5 text-xs">
+                <span>5G</span>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 19h15.3l-.62-1.39C20.26 16.07 21 14.12 21 12c0-4.97-4.03-9-9-9z"/></svg>
+            </div>
+        </div>
+
+        <!-- App Header -->
+        <div class="bg-qatar text-white px-6 pb-4 pt-2 flex items-center justify-between shadow-md">
+            <button class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition">
+                <svg class="w-5 h-5 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+            <h1 class="text-lg font-bold">حجز موعد جديد</h1>
+            <div class="w-9"></div> <!-- Spacer -->
+        </div>
+
+        <!-- Main Scrollable Content -->
+        <div class="flex-1 overflow-y-auto p-5 space-y-6 pb-24">
+
+            <!-- Doctor Card -->
+            <div class="bg-qatar-light border border-qatar/10 rounded-2xl p-4 flex items-center gap-4">
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&q=80&w=200" alt="د. أحمد المري" class="w-16 h-16 rounded-full object-cover border-2 border-qatar">
+                    <span class="absolute bottom-0 left-0 w-4 h-4 bg-emerald-500 border-2 border-white rounded-full"></span>
+                </div>
+                <div>
+                    <span class="text-xs bg-qatar text-white px-2 py-0.5 rounded-md font-semibold">باطنة عامة</span>
+                    <h2 class="font-bold text-gray-800 text-lg mt-1">د. أحمد المري</h2>
+                    <p class="text-xs text-gray-500">استشاري الأمراض الباطنية - مستشفى ولفرهامبتون</p>
+                </div>
+            </div>
+
+            <!-- Calendar Section -->
+            <div class="bg-white rounded-2xl border border-slate-100 shadow-sm p-4">
+                <!-- Month & Navigation -->
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="font-bold text-gray-800 text-base" id="month-year-display">أكتوبر ٢٠٢٣</h3>
+                    <div class="flex gap-1">
+                        <button onclick="changeMonth(-1)" class="w-8 h-8 rounded-lg bg-slate-50 hover:bg-slate-100 flex items-center justify-center text-gray-600 transition">
+                            <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                        </button>
+                        <button onclick="changeMonth(1)" class="w-8 h-8 rounded-lg bg-slate-50 hover:bg-slate-100 flex items-center justify-center text-gray-600 transition">
+                            <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Weekdays Header (Saturday Start) -->
+                <div class="grid grid-cols-7 gap-1 text-center mb-2">
+                    <span class="text-xs font-bold text-qatar">سبت</span>
+                    <span class="text-xs font-bold text-gray-400">أحد</span>
+                    <span class="text-xs font-bold text-gray-400">إثنين</span>
+                    <span class="text-xs font-bold text-gray-400">ثلاثاء</span>
+                    <span class="text-xs font-bold text-gray-400">أربعاء</span>
+                    <span class="text-xs font-bold text-gray-400">خميس</span>
+                    <span class="text-xs font-bold text-gray-400">جمعة</span>
+                </div>
+
+                <!-- Days Grid (Saturday Start for October 2023 mock) -->
+                <div class="grid grid-cols-7 gap-1 text-center text-sm" id="calendar-days">
+                    <!-- Padding for 1st of Oct starting Sunday if Saturday is col 1 -->
+                    <!-- Let's render mock days for October where Oct 1 is Sunday -->
+                    <div class="py-2 text-gray-300"></div>
+                    <div onclick="selectDate(this, 1)" class="py-2 rounded-xl hover:bg-slate-50 cursor-pointer text-gray-700">١</div>
+                    <div onclick="selectDate(this, 2)" class="py-2 rounded-xl hover:bg-slate-50 cursor-pointer text-gray-700">٢</div>
+                    <div onclick="selectDate(this, 3)" class="py-2 rounded-xl hover:bg-slate-50 cursor-pointer text-gray-700">٣</div>
+                    <div onclick="selectDate(this, 4)" class="py-2 rounded-xl hover:bg-slate-50 cursor-pointer text-gray-700">٤</div>
+                    <div onclick="selectDate(this, 5)" class="py-2 rounded-xl hover:bg-slate-50 cursor-pointer text-gray-700">٥</div>
+                    <div onclick="selectDate(this, 6)" class="py-2 rounded-xl hover:bg-slate-50 cursor-pointer text-gray-700">٦</div>
+                    
+                    <div onclick="selectDate(this, 7)" class="py-2 rounded-xl hover:bg-slate-50 cursor-pointer text-gray-700">٧</div>
+                    <div onclick="selectDate(this, 8)" class="py-2 rounded-xl hover:bg-slate-50 cursor-pointer text-gray-700">٨</div>
+                    <div onclick="selectDate(this, 9)" class="py-2 rounded-xl hover:bg-slate-50 cursor-pointer text-gray-700">٩</div>
+                    <div onclick="selectDate(this, 10)" class="py-2 rounded-xl hover:bg-slate-50 cursor-pointer text-gray-700">١٠</div>
+                    <div onclick="selectDate(this, 11)" class="py-2 rounded-xl hover:bg-slate-50 cursor-pointer text-gray-700">١١</div>
+                    <div onclick="selectDate(this, 12)" class="py-2 rounded-xl hover:bg-slate-50 cursor-pointer text-gray-700">١٢</div>
+                    <div onclick="selectDate(this, 13)" class="py-2 rounded-xl hover:bg-slate-50 cursor-pointer text-gray-700">١٣</div>
+
+                    <div onclick="selectDate(this, 14)" class="py-2 rounded-xl hover:bg-slate-50 cursor-pointer text-gray-700">١٤</div>
+                    <!-- Today Marked -->
+                    <div onclick="selectDate(this, 15)" class="py-2 rounded-xl bg-qatar text-white font-bold cursor-pointer shadow-md shadow-qatar/20 relative">
+                        ١٥
+                        <span class="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-1 h-1 bg-white rounded-full"></span>
+                    </div>
+                    <div onclick="selectDate(this, 16)" class="py-2 rounded-xl hover:bg-slate-50 cursor-pointer text-gray-700">١٦</div>
+                    <div onclick="selectDate(this, 17)" class="py-2 rounded-xl hover:bg-slate-50 cursor-pointer text-gray-700">١٧</div>
+                    <div onclick="selectDate(this, 18)" class="py-2 rounded-xl hover:bg-slate-50 cursor-pointer text-gray-700">١٨</div>
+                    <div onclick="selectDate(this, 19)" class="py-2 rounded-xl hover:bg-slate-50 cursor-pointer text-gray-700">١٩</div>
+                    <div onclick="selectDate(this, 20)" class="py-2 rounded-xl hover:bg-slate-50 cursor-pointer text-gray-700">٢٠</div>
+
+                    <div onclick="selectDate(this, 21)" class="py-2 rounded-xl hover:bg-slate-50 cursor-pointer text-gray-700">٢١</div>
+                    <div onclick="selectDate(this, 22)" class="py-2 rounded-xl hover:bg-slate-50 cursor-pointer text-gray-700">٢٢</div>
+                    <div onclick="selectDate(this, 23)" class="py-2 rounded-xl hover:bg-slate-50 cursor-pointer text-gray-700">٢٣</div>
+                    <div onclick="selectDate(this, 24)" class="py-2 rounded-xl hover:bg-slate-50 cursor-pointer text-gray-700">٢٤</div>
+                    <div onclick="selectDate(this, 25)" class="py-2 rounded-xl hover:bg-slate-50 cursor-pointer text-gray-700">٢٥</div>
+                    <div onclick="selectDate(this, 26)" class="py-2 rounded-xl hover:bg-slate-50 cursor-pointer text-gray-700">٢٦</div>
+                    <div onclick="selectDate(this, 27)" class="py-2 rounded-xl hover:bg-slate-50 cursor-pointer text-gray-700">٢٧</div>
+
+                    <div onclick="selectDate(this, 28)" class="py-2 rounded-xl hover:bg-slate-50 cursor-pointer text-gray-700">٢٨</div>
+                    <div onclick="selectDate(this, 29)" class="py-2 rounded-xl hover:bg-slate-50 cursor-pointer text-gray-700">٢٩</div>
+                    <div onclick="selectDate(this, 30)" class="py-2 rounded-xl hover:bg-slate-50 cursor-pointer text-gray-700">٣٠</div>
+                    <div onclick="selectDate(this, 31)" class="py-2 rounded-xl hover:bg-slate-50 cursor-pointer text-gray-700">٣١</div>
+                    <div class="py-2 text-gray-300"></div>
+                    <div class="py-2 text-gray-300"></div>
+                    <div class="py-2 text-gray-300"></div>
+                </div>
+            </div>
+
+            <!-- Time Slots Section (9:00 to 12:00 every 30 mins) -->
+            <div>
+                <h3 class="font-bold text-gray-800 text-base mb-3 flex items-center justify-between">
+                    <span>الأوقات المتاحة</span>
+                    <span class="text-xs font-normal text-gray-400">صباحاً</span>
+                </h3>
+                
+                <div class="grid grid-cols-3 gap-2.5" id="time-slots">
+                    <button onclick="selectTime(this)" class="py-2.5 px-3 rounded-xl border border-slate-200 text-sm font-semibold text-gray-700 hover:border-qatar hover:text-qatar transition text-center">٠٩:٠٠ ص</button>
+                    <button onclick="selectTime(this)" class="py-2.5 px-3 rounded-xl border border-qatar bg-qatar text-white text-sm font-semibold transition text-center shadow-sm shadow-qatar/20">٠٩:٣٠ ص</button>
+                    <button onclick="selectTime(this)" class="py-2.5 px-3 rounded-xl border border-slate-200 text-sm font-semibold text-gray-700 hover:border-qatar hover:text-qatar transition text-center">١٠:٠٠ ص</button>
+                    <button onclick="selectTime(this)" class="py-2.5 px-3 rounded-xl border border-slate-200 text-sm font-semibold text-gray-700 hover:border-qatar hover:text-qatar transition text-center">١٠:٣٠ ص</button>
+                    <button onclick="selectTime(this)" class="py-2.5 px-3 rounded-xl border border-slate-200 text-sm font-semibold text-gray-700 hover:border-qatar hover:text-qatar transition text-center">١١:٠٠ ص</button>
+                    <button onclick="selectTime(this)" class="py-2.5 px-3 rounded-xl border border-slate-200 text-sm font-semibold text-gray-700 hover:border-qatar hover:text-qatar transition text-center">١١:٣٠ ص</button>
+                    <button onclick="selectTime(this)" class="py-2.5 px-3 rounded-xl border border-slate-200 text-sm font-semibold text-gray-700 hover:border-qatar hover:text-qatar transition text-center">١٢:٠٠ م</button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Fixed Bottom Action Bar -->
+        <div class="absolute bottom-0 left-0 right-0 bg-white/90 backdrop-blur-md border-t border-slate-100 p-4 shadow-lg">
+            <button onclick="confirmBooking()" class="w-full bg-qatar hover:bg-qatar-dark text-white font-bold py-3.5 rounded-2xl shadow-lg shadow-qatar/30 transition flex items-center justify-center gap-2">
+                <span>تأكيد الحجز</span>
+                <svg class="w-5 h-5 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </button>
+        </div>
+
+    </div>
+
+    <!-- Script for interactive mock behavior -->
+    <script>
+        function selectDate(element, dayNum) {
+            // Remove selection from all days
+            const days = document.querySelectorAll('#calendar-days > div');
+            days.forEach(d => {
+                d.classList.remove('bg-qatar', 'text-white', 'font-bold', 'shadow-md', 'shadow-qatar/20');
+                if(!d.classList.contains('text-gray-300')) {
+                    d.classList.add('hover:bg-slate-50', 'text-gray-700');
+                }
+            });
+            // Add selection to clicked day
+            element.classList.remove('hover:bg-slate-50', 'text-gray-700');
+            element.classList.add('bg-qatar', 'text-white', 'font-bold', 'shadow-md', 'shadow-qatar/20');
+        }
+
+        function selectTime(button) {
+            // Remove selection from all time buttons
+            const timeBtns = document.querySelectorAll('#time-slots button');
+            timeBtns.forEach(btn => {
+                btn.classList.remove('border-qatar', 'bg-qatar', 'text-white', 'shadow-sm', 'shadow-qatar/20');
+                btn.classList.add('border-slate-200', 'text-gray-700');
+            });
+            // Add selection to clicked button
+            button.classList.remove('border-slate-200', 'text-gray-700');
+            button.classList.add('border-qatar', 'bg-qatar', 'text-white', 'shadow-sm', 'shadow-qatar/20');
+        }
+
+        let months = ["سبتمبر ٢٠٢٣", "أكتوبر ٢٠٢٣", "نوفمبر ٢٠٢٣"];
+        let currentMonthIdx = 1;
+
+        function changeMonth(direction) {
+            currentMonthIdx += direction;
+            if (currentMonthIdx < 0) currentMonthIdx = 0;
+            if (currentMonthIdx >= months.length) currentMonthIdx = months.length - 1;
+            document.getElementById('month-year-display').innerText = months[currentMonthIdx];
+        }
+
+        function confirmBooking() {
+            alert('تم تأكيد حجز موعدك بنجاح مع د. أحمد المري!');
+        }
+    </script>
+</body>
+</html>

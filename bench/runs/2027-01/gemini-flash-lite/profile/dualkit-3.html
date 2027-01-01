@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الملف الشخصي - تطبيق الدفع</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --primary: #0284c7;
+            --primary-hover: #0369a1;
+            --border-color: #e2e8f0;
+        }
+
+        :lang(ar) {
+            font-family: 'IBM Plex Sans Arabic', sans-serif;
+            letter-spacing: 0;
+            text-transform: none;
+            font-style: normal;
+            line-height: 1.7;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-size: 16px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .phone-frame {
+            width: 100%;
+            max-width: 410px;
+            height: 100vh;
+            max-height: 844px;
+            background-color: var(--bg-color);
+            box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.15);
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            position: relative;
+            border-radius: 0;
+        }
+
+        @media (min-width: 450px) {
+            .phone-frame {
+                border-radius: 40px;
+                border: 10px solid #1e293b;
+                height: 844px;
+            }
+        }
+
+        /* App Header */
+        .app-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 24px;
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .back-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            transition: background-color 0.2s;
+        }
+
+        .back-btn:hover {
+            background-color: var(--bg-color);
+        }
+
+        .back-btn svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        :dir(rtl) .back-btn svg {
+            transform: scaleX(-1);
+        }
+
+        .header-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        /* Profile Hero */
+        .profile-hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 32px 24px 24px;
+            background-color: var(--card-bg);
+            margin-bottom: 16px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .avatar-container {
+            position: relative;
+            margin-bottom: 16px;
+        }
+
+        .avatar {
+            width: 88px;
+            height: 88px;
+            border-radius: 50%;
+            background: linear-gradient(135sdeg, #0284c7, #0369a1);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: 700;
+            box-shadow: 0 10px 15px -3px rgba(2, 132, 199, 0.25);
+        }
+
+        .hero-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+
+        .hero-subtitle {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* Sections Container */
+        .section-container {
+            padding: 0 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            flex: 1;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 16px 20px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.02);
+        }
+
+        .card-content {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            overflow: hidden;
+        }
+
+        .card-label {
+            font-size: 14px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .card-value {
+            font-size: 15px;
+            color: var(--text-main);
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .card-value-sub {
+            font-size: 14px;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .edit-btn {
+            background-color: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--primary);
+            font-family: 'IBM Plex Sans Arabic', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+            margin-inline-start: 12px;
+        }
+
+        .edit-btn:hover {
+            background-color: #f0f9ff;
+            border-color: #bae6fd;
+            color: var(--primary-hover);
+        }
+
+        /* LTR isolation utility for numbers, emails, IBANs */
+        .ltr-isolate {
+            unicode-bidi: isolate;
+            direction: ltr;
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="phone-frame">
+        
+        <!-- App Header -->
+        <header class="app-header">
+            <button class="back-btn" aria-label="الرجوع">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+                </svg>
+            </button>
+            <h1 class="header-title">الملف الشخصي</h1>
+            <div style="width: 36px;"></div> <!-- Spacer for balance -->
+        </header>
+
+        <!-- Profile Hero Info -->
+        <div class="profile-hero">
+            <div class="avatar-container">
+                <div class="avatar">ل</div>
+            </div>
+            <div class="hero-name">ليلى المنصوري</div>
+            <div class="hero-subtitle">الإمارات العربية المتحدة</div>
+        </div>
+
+        <!-- Details List (Each with an Edit action) -->
+        <div class="section-container">
+            
+            <!-- 1. Name & Email Card -->
+            <div class="card">
+                <div class="card-content">
+                    <span class="card-label">الاسم والبريد الإلكتروني</span>
+                    <span class="card-value">ليلى المنصوري</span>
+                    <span class="card-value-sub"><bdi dir="ltr" class="ltr-isolate">layla@example.com</bdi></span>
+                </div>
+                <button class="edit-btn" type="button">تعديل</button>
+            </div>
+
+            <!-- 2. Phone Number Card -->
+            <div class="card">
+                <div class="card-content">
+                    <span class="card-label">رقم الهاتف المتحرك</span>
+                    <span class="card-value"><bdi dir="ltr" class="ltr-isolate">+971 50 123 4567</bdi></span>
+                </div>
+                <button class="edit-btn" type="button">تعديل</button>
+            </div>
+
+            <!-- 3. IBAN Card -->
+            <div class="card">
+                <div class="card-content">
+                    <span class="card-label">رقم الحساب المصرفي الدولي (IBAN)</span>
+                    <span class="card-value"><bdi dir="ltr" class="ltr-isolate">AE07 0331 2345 6789 0123 456</bdi></span>
+                </div>
+                <button class="edit-btn" type="button">تعديل</button>
+            </div>
+
+        </div>
+
+        <div style="height: 32px;"></div>
+    </div>
+
+</body>
+</html>

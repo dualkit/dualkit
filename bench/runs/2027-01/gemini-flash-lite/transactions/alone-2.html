@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محفظتي - المعاملات</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts - Tajawal for clean Arabic typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        tajawal: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#0F4C5C',
+                        secondary: '#E36414',
+                        accent: '#FB8B24',
+                        omdark: '#1D3557',
+                        omlight: '#F8F9FA'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-100 font-tajawal flex justify-center items-center min-h-screen p-0 sm:p-4">
+
+    <!-- Phone Frame Container -->
+    <div class="w-full max-w-sm bg-white sm:rounded-[40px] shadow-2xl overflow-hidden flex flex-col h-screen sm:h-[844px] relative border-0 sm:border-8 sm:border-gray-800">
+        
+        <!-- Status Bar -->
+        <div class="bg-primary text-white px-6 pt-3 pb-2 flex justify-between items-center text-sm">
+            <span>٩:٤١</span>
+            <div class="flex items-center space-x-2 space-x-reverse">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M2 11a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1v-5zM8 7a1 1 0 011-1h2a1 1 0 011 1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V7zM14 4a1 1 0 011-1h2a1 1 0 011 1v12a1 1 0 01-1 1h-2a1 1 0 01-1-1V4z"/></svg>
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M17.778 8.222c-4.296-4.296-11.26-4.296-15.556 0A1 1 0 01.808 6.808c5.076-5.076 13.308-5.076 18.384 0a1 1 0 01-1.414 1.414zM14.95 11.05a7 7 0 00-9.9 0 1 1 0 01-1.414-1.414 9 9 0 0112.728 0 1 1 0 01-1.414 1.414zM12.121 13.879a3 3 0 10-4.242 0 3 3 0 004.242 0z" clip-rule="evenodd"/></svg>
+                <div class="w-5 h-2.5 border border-white rounded-sm p-0.5 flex items-center">
+                    <div class="h-full w-full bg-white rounded-2xs"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- App Header -->
+        <div class="bg-primary text-white px-6 pb-6 pt-2 rounded-b-3xl shadow-md">
+            <div class="flex justify-between items-center mb-4">
+                <button class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                </button>
+                <h1 class="text-lg font-bold">سجل المعاملات</h1>
+                <button class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                </button>
+            </div>
+
+            <!-- Balance Card -->
+            <div class="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/10 flex justify-between items-center">
+                <div>
+                    <p class="text-xs text-gray-200 mb-1">الرصيد المتاح</p>
+                    <h2 class="text-2xl font-bold tracking-tight">١٢٥٫٧٥٠ <span class="text-sm font-normal">ر.ع.</span></h2>
+                </div>
+                <div class="bg-accent/20 text-accent px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1 border border-accent/30">
+                    <span>عمان</span>
+                    <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filters Section -->
+        <div class="px-6 pt-5 pb-2">
+            <div class="flex justify-between items-center mb-3">
+                <h3 class="font-bold text-gray-800 text-sm">العمليات الأخيرة</h3>
+                <div class="flex items-center gap-1 text-xs text-primary bg-primary/5 px-3 py-1.5 rounded-xl font-medium cursor-pointer">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707v4.172a1 1 0 01-1.414.707l-2-2A1 1 0 019 18.414v-4.172a1 1 0 00-.293-.707L2.293 7.293A1 1 0 012 6.586V4z"/></svg>
+                    <span>هذا الشهر (أكتوبر)</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Transactions List (Scrollable) -->
+        <div class="flex-1 overflow-y-auto px-6 pb-6 space-y-3">
+
+            <!-- Transaction 1 -->
+            <div class="bg-gray-50 hover:bg-gray-100/80 transition p-3.5 rounded-2xl flex items-center justify-between border border-gray-100">
+                <div class="flex items-center space-x-3 space-x-reverse">
+                    <div class="w-11 h-11 rounded-xl bg-red-50 text-red-500 flex items-center justify-center font-bold text-lg">
+                        🛒
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-bold text-gray-800">Lulu Hypermarket</h4>
+                        <p class="text-xs text-gray-400 mt-0.5">٢٤ أكتوبر ٢٠٢٣</p>
+                    </div>
+                </div>
+                <div class="text-left">
+                    <span class="text-sm font-bold text-red-600 block">-١٥٫٢٠٠ ر.ع.</span>
+                    <span class="text-[10px] text-gray-400">مشتريات</span>
+                </div>
+            </div>
+
+            <!-- Transaction 2 -->
+            <div class="bg-gray-50 hover:bg-gray-100/80 transition p-3.5 rounded-2xl flex items-center justify-between border border-gray-100">
+                <div class="flex items-center space-x-3 space-x-reverse">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-lg">
+                        💰
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-bold text-gray-800">راتب شهر أكتوبر</h4>
+                        <p class="text-xs text-gray-400 mt-0.5">٢٠ أكتوبر ٢٠٢٣</p>
+                    </div>
+                </div>
+                <div class="text-left">
+                    <span class="text-sm font-bold text-emerald-600 block">+٣٥٠٫٠٠٠ ر.ع.</span>
+                    <span class="text-[10px] text-gray-400">إيداع</span>
+                </div>
+            </div>
+
+            <!-- Transaction 3 -->
+            <div class="bg-gray-50 hover:bg-gray-100/80 transition p-3.5 rounded-2xl flex items-center justify-between border border-gray-100">
+                <div class="flex items-center space-x-3 space-x-reverse">
+                    <div class="w-11 h-11 rounded-xl bg-red-50 text-red-500 flex items-center justify-center font-bold text-lg">
+                        🎬
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-bold text-gray-800">Netflix</h4>
+                        <p class="text-xs text-gray-400 mt-0.5">١٨ أكتوبر ٢٠٢٣</p>
+                    </div>
+                </div>
+                <div class="text-left">
+                    <span class="text-sm font-bold text-red-600 block">-٤٫٥٠٠ ر.ع.</span>
+                    <span class="text-[10px] text-gray-400">ترفيه</span>
+                </div>
+            </div>
+
+            <!-- Transaction 4 -->
+            <div class="bg-gray-50 hover:bg-gray-100/80 transition p-3.5 rounded-2xl flex items-center justify-between border border-gray-100">
+                <div class="flex items-center space-x-3 space-x-reverse">
+                    <div class="w-11 h-11 rounded-xl bg-red-50 text-red-500 flex items-center justify-center font-bold text-lg">
+                        📱
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-bold text-gray-800">Omantel</h4>
+                        <p class="text-xs text-gray-400 mt-0.5">١٥ أكتوبر ٢٠٢٣</p>
+                    </div>
+                </div>
+                <div class="text-left">
+                    <span class="text-sm font-bold text-red-600 block">-٩٫٠٠٠ ر.ع.</span>
+                    <span class="text-[10px] text-gray-400">فواتير</span>
+                </div>
+            </div>
+
+            <!-- Transaction 5 -->
+            <div class="bg-gray-50 hover:bg-gray-100/80 transition p-3.5 rounded-2xl flex items-center justify-between border border-gray-100">
+                <div class="flex items-center space-x-3 space-x-reverse">
+                    <div class="w-11 h-11 rounded-xl bg-red-50 text-red-500 flex items-center justify-center font-bold text-lg">
+                        ☕
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-bold text-gray-800">Starbucks</h4>
+                        <p class="text-xs text-gray-400 mt-0.5">١٢ أكتوبر ٢٠٢٣</p>
+                    </div>
+                </div>
+                <div class="text-left">
+                    <span class="text-sm font-bold text-red-600 block">-٢٫٧٥٠ ر.ع.</span>
+                    <span class="text-[10px] text-gray-400">مأكولات</span>
+                </div>
+            </div>
+
+            <!-- Transaction 6 -->
+            <div class="bg-gray-50 hover:bg-gray-100/80 transition p-3.5 rounded-2xl flex items-center justify-between border border-gray-100">
+                <div class="flex items-center space-x-3 space-x-reverse">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-lg">
+                        🔄
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-bold text-gray-800">تحويل من أحمد البلوشي</h4>
+                        <p class="text-xs text-gray-400 mt-0.5">١٠ أكتوبر ٢٠٢٣</p>
+                    </div>
+                </div>
+                <div class="text-left">
+                    <span class="text-sm font-bold text-emerald-600 block">+٥٠٫٠٠٠ ر.ع.</span>
+                    <span class="text-[10px] text-gray-400">تحويل وارد</span>
+                </div>
+            </div>
+
+            <!-- Transaction 7 -->
+            <div class="bg-gray-50 hover:bg-gray-100/80 transition p-3.5 rounded-2xl flex items-center justify-between border border-gray-100">
+                <div class="flex items-center space-x-3 space-x-reverse">
+                    <div class="w-11 h-11 rounded-xl bg-red-50 text-red-500 flex items-center justify-center font-bold text-lg">
+                        🛍️
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-bold text-gray-800">Carrefour</h4>
+                        <p class="text-xs text-gray-400 mt-0.5">٠٥ أكتوبر ٢٠٢٣</p>
+                    </div>
+                </div>
+                <div class="text-left">
+                    <span class="text-sm font-bold text-red-600 block">-٢٢٫١٥٠ ر.ع.</span>
+                    <span class="text-[10px] text-gray-400">مشتريات</span>
+                </div>
+            </div>
+
+            <!-- Transaction 8 -->
+            <div class="bg-gray-50 hover:bg-gray-100/80 transition p-3.5 rounded-2xl flex items-center justify-between border border-gray-100">
+                <div class="flex items-center space-x-3 space-x-reverse">
+                    <div class="w-11 h-11 rounded-xl bg-red-50 text-red-500 flex items-center justify-center font-bold text-lg">
+                        🍏
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-bold text-gray-800">Apple Store</h4>
+                        <p class="text-xs text-gray-400 mt-0.5">٠٢ أكتوبر ٢٠٢٣</p>
+                    </div>
+                </div>
+                <div class="text-left">
+                    <span class="text-sm font-bold text-red-600 block">-٢٩٫٩٠٠ ر.ع.</span>
+                    <span class="text-[10px] text-gray-400">إلكترونيات</span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Bottom Navigation Bar -->
+        <div class="bg-white border-t border-gray-200 py-2.5 px-6 flex justify-around items-center">
+            <button class="flex flex-col items-center text-gray-400 hover:text-primary transition">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                <span class="text-[10px] mt-1">الرئيسية</span>
+            </button>
+            <button class="flex flex-col items-center text-primary font-bold">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+                <span class="text-[10px] mt-1">المعاملات</span>
+            </button>
+            <button class="flex flex-col items-center text-gray-400 hover:text-primary transition">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span class="text-[10px] mt-1">التحويل</span>
+            </button>
+            <button class="flex flex-col items-center text-gray-400 hover:text-primary transition">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                <span class="text-[10px] mt-1">حسابي</span>
+            </button>
+        </div>
+
+    </div>
+
+</body>
+</html>

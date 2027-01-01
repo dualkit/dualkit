@@ -1,0 +1,193 @@
+{
+  "month": "2027-01",
+  "model": "gemini-flash-lite",
+  "screen": "support-chat",
+  "condition": "dualkit",
+  "run": 1,
+  "at": "2027-01-01T13:05:52.106Z",
+  "reply": "```html\n<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>خدمة العملاء - الدعم الفني</title>\n  <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n  <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n  <link href=\"https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap\" rel=\"stylesheet\">\n  <style>\n    :root {\n      --bg-page: #f0f2f5;\n      --bg-app: #ffffff;\n      --primary: #004b23; /* Deep telecom green */\n      --primary-light: #e8f5e9;\n      --text-main: #1a1a1a;\n      --text-muted: #666666;\n      --bubble-customer: #004b23;\n      --bubble-customer-text: #ffffff;\n      --bubble-agent: #f1f3f5;\n      --bubble-agent-text: #1a1a1a;\n      \n      --type-label-size: 14px;\n      --type-caption-size: 12px;\n      --type-body-size: 15px;\n    }\n\n    * {\n      box-sizing: border-box;\n      margin: 0;\n      padding: 0;\n    }\n\n    body {\n      font-family: 'IBM Plex Sans Arabic', sans-serif;\n      background-color: var(--bg-page);\n      color: var(--text-main);\n      display: flex;\n      justify-content: center;\n      align-items: center;\n      min-height: 100vh;\n      direction: rtl;\n    }\n\n    :lang(ar) {\n      letter-spacing: 0;\n      text-transform: none;\n      font-style: normal;\n      line-height: 1.6;\n    }\n\n    /* Phone container simulation */\n    .phone-frame {\n      width: 100%;\n      max-width: 410px;\n      height: 100vh;\n      max-height: 844px;\n      background-color: var(--bg-app);\n      display: flex;\n      flex-direction: column;\n      box-shadow: 0 10px 30px rgba(0,0,0,0.1);\n      position: relative;\n      overflow: hidden;\n    }\n\n    @media (min-width: 450px) {\n      .phone-frame {\n        border-radius: 40px;\n        height: 844px;\n        border: 12px solid #1f1f1f;\n      }\n    }\n\n    /* Chat Header */\n    .chat-header {\n      background-color: #ffffff;\n      padding: 16px 20px;\n      display: flex;\n      align-items: center;\n      justify-content: space-between;\n      border-bottom: 1px solid #eaeaea;\n      z-index: 10;\n    }\n\n    .agent-info {\n      display: flex;\n      align-items: center;\n      gap: 12px;\n    }\n\n    .agent-avatar {\n      width: 44px;\n      height: 44px;\n      border-radius: 50%;\n      background-color: var(--primary-light);\n      color: var(--primary);\n      display: flex;\n      align-items: center;\n      justify-content: center;\n      font-weight: 700;\n      font-size: 18px;\n      position: relative;\n    }\n\n    .status-dot {\n      width: 11px;\n      height: 11px;\n      background-color: #2ecc71;\n      border: 2px solid #ffffff;\n      border-radius: 50%;\n      position: absolute;\n      bottom: 0;\n      inset-inline-start: 0;\n    }\n\n    .agent-details h1 {\n      font-size: 16px;\n      font-weight: 600;\n      color: var(--text-main);\n    }\n\n    .agent-details p {\n      font-size: 12px;\n      color: var(--text-muted);\n    }\n\n    .header-actions {\n      display: flex;\n      gap: 16px;\n      color: var(--primary);\n    }\n\n    .header-actions svg {\n      width: 24px;\n      height: 24px;\n      cursor: pointer;\n    }\n\n    /* Chat Body / Messages */\n    .chat-body {\n      flex: 1;\n      overflow-y: auto;\n      padding: 20px;\n      display: flex;\n      flex-direction: column;\n      gap: 16px;\n      background-color: #f8f9fa;\n    }\n\n    .date-divider {\n      text-align: center;\n      font-size: 12px;\n      color: var(--text-muted);\n      margin: 8px 0;\n      position: relative;\n    }\n\n    .message-group {\n      display: flex;\n      flex-direction: column;\n      max-width: 80%;\n    }\n\n    .message-group.customer {\n      align-self: flex-end;\n    }\n\n    .message-group.agent {\n      align-self: flex-start;\n    }\n\n    .bubble {\n      padding: 12px 16px;\n      border-radius: 18px;\n      font-size: var(--type-body-size);\n      position: relative;\n      word-break: break-word;\n    }\n\n    .customer .bubble {\n      background-color: var(--bubble-customer);\n      color: var(--bubble-customer-text);\n      border-bottom-end-radius: 4px;\n    }\n\n    .agent .bubble {\n      background-color: var(--bubble-agent);\n      color: var(--bubble-agent-text);\n      border-bottom-start-radius: 4px;\n    }\n\n    .message-meta {\n      font-size: 11px;\n      color: var(--text-muted);\n      margin-top: 4px;\n      display: flex;\n      align-items: center;\n      gap: 4px;\n    }\n\n    .customer .message-meta {\n      justify-content: flex-end;\n    }\n\n    /* Chat Footer / Input */\n    .chat-footer {\n      padding: 12px 16px;\n      background-color: #ffffff;\n      border-top: 1px solid #eaeaea;\n      display: flex;\n      align-items: center;\n      gap: 10px;\n    }\n\n    .input-wrapper {\n      flex: 1;\n      background-color: #f1f3f5;\n      border-radius: 24px;\n      display: flex;\n      align-items: center;\n      padding: 0 16px;\n    }\n\n    .chat-input {\n      flex: 1;\n      border: none;\n      background: transparent;\n      padding: 12px 0;\n      font-family: 'IBM Plex Sans Arabic', sans-serif;\n      font-size: 14px;\n      color: var(--text-main);\n      outline: none;\n    }\n\n    .chat-input::placeholder {\n      color: var(--text-muted);\n    }\n\n    .send-btn {\n      background-color: var(--primary);\n      color: #ffffff;\n      border: none;\n      width: 44px;\n      height: 44px;\n      border-radius: 50%;\n      display: flex;\n      align-items: center;\n      justify-content: center;\n      cursor: pointer;\n      transition: background 0.2s;\n    }\n\n    .send-btn:hover {\n      background-color: #003819;\n    }\n\n    .send-btn svg {\n      width: 20px;\n      height: 20px;\n      transform: scaleX(-1); /* Flips arrow for RTL send action */\n    }\n\n    /* Utility for LTR isolates */\n    bdi {\n      unicode-bidi: isolate;\n    }\n  </style>\n</head>\n<body>\n\n  <div class=\"phone-frame\">\n    <!-- Header -->\n    <header class=\"chat-header\">\n      <div class=\"agent-info\">\n        <div class=\"agent-avatar\">\n          س\n          <div class=\"status-dot\"></div>\n        </div>\n        <div class=\"agent-details\">\n          <h1>سارة (Sara)</h1>\n          <p>خدمة العملاء - متاح الآن</p>\n        </div>\n      </div>\n      <div class=\"header-actions\">\n        <svg xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" viewBox=\"0 0 24 24\" stroke-width=\"1.5\" stroke=\"currentColor\">\n          <path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z\" />\n        </svg>\n      </div>\n    </header>\n\n    <!-- Messages Body -->\n    <div class=\"chat-body\">\n      <div class=\"date-divider\">اليوم، ١٠:٣٠ صباحاً</div>\n\n      <!-- Message 1 (Customer) -->\n      <div class=\"message-group customer\">\n        <div class=\"bubble\">\n          السلام عليكم، أريد الاستفسار عن باقة <bdi dir=\"ltr\">5G</bdi> الجديدة للرقم المنزلي.\n        </div>\n        <div class=\"message-meta\">١٠:٣٢ ص</div>\n      </div>\n\n      <!-- Message 2 (Agent - Sara) --> وعليكم السلام ورحمة الله! أهلاً بك. باقة الإنترنت المنزلي تدعم سرعات عالية جداً.\n      <div class=\"message-group agent\">\n        <div class=\"bubble\">\n          وعليكم السلام ورحمة الله! أهلاً بك. باقة الإنترنت المنزلي تدعم سرعات عالية جداً مع تغطية شاملة لكافة مناطق الكويت.\n        </div>\n        <div class=\"message-meta\">١٠:٣٣ ص</div>\n      </div>\n\n      <!-- Message 3 (Customer) -->\n      <div class=\"message-group customer\">\n        <div class=\"bubble\">\n          ممتاز. وهل يمكنني تحويل خطي الحالي إلى شريحة <bdi dir=\"ltr\">eSIM</bdi> عبر التطبيق مباشرة؟\n        </div>\n        <div class=\"message-meta\">١٠:٣٤ ص</div>\n      </div>\n\n      <!-- Message 4 (Agent - Sara) -->\n      <div class=\"message-group agent\">\n        <div class=\"bubble\">\n          نعم، بكل تأكيد! يمكنك القيام بذلك بكل سهولة. رقم الطلب الخاص بك هو <bdi dir=\"ltr\">TX-48213</bdi> للمتابعة.\n        </div>\n        <div class=\"message-meta\">١٠:٣٥ ص</div>\n      </div>\n\n      <!-- Message 5 (Customer) -->\n      <div class=\"message-group customer\">\n        <div class=\"bubble\">\n          شكراً لك سارة، كم تكلفة التفعيل الشهرية للباقة؟\n        </div>\n        <div class=\"message-meta\">١٠:٣٦ ص</div>\n      </div>\n\n      <!-- Message 6 (Agent - Sara) -->\n      <div class=\"message-group agent\">\n        <div class=\"bubble\">\n          التكلفة هي <bdi dir=\"ltr\">5.000</bdi> د.ك شهرياً. هل تود منا استكمال طلب التفعيل الآن؟\n        </div>\n        <div class=\"message-meta\">١٠:٣٧ ص</div>\n      </div>\n    </div>\n\n    <!-- Footer Input -->\n    <footer class=\"chat-footer\">\n      <div class=\"input-wrapper\">\n        <input type=\"text\" class=\"chat-input\" dir=\"auto\" placeholder=\"اكتب رسالتك هنا...\">\n      </div>\n      <button class=\"send-btn\" aria-label=\"إرسال الرسالة\">\n        <svg xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" viewBox=\"0 0 24 24\" stroke-width=\"2\" stroke=\"currentColor\">\n          <path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5\" />\n        </svg>\n      </button>\n    </footer>\n  </div>\n\n</body>\n</html>\n```",
+  "usage": {
+    "input": 6499,
+    "output": 3471
+  },
+  "ms": 10687,
+  "finish": "STOP",
+  "reasoningTokens": 1364,
+  "servedModel": "gemini-3.5-flash-lite",
+  "ok": true,
+  "rulesPassed": 31,
+  "score": 72,
+  "missing": [],
+  "findings": [
+    {
+      "rule": "bidi/field-placeholder",
+      "title": "An Arabic hint on the wrong side of the field",
+      "severity": "warning",
+      "box": {
+        "x": 78,
+        "y": 785.609375,
+        "width": 280,
+        "height": 46.390625
+      },
+      "message": "The placeholder \"اكتب رسالتك هنا...\" is Arabic in a left-to-right field.",
+      "fix": "Keep dir=\"ltr\" for what people type, and right-align the Arabic hint with input:placeholder-shown { direction: rtl } or ::placeholder { text-align: right }.",
+      "snippet": "<input type=\"text\" class=\"chat-input\" dir=\"auto\" placeholder=\"اكتب رسالتك هنا...\">"
+    },
+    {
+      "rule": "content/mixed-digits",
+      "title": "Two digit systems on one screen",
+      "severity": "warning",
+      "box": {
+        "x": 54,
+        "y": 161.96875,
+        "width": 19,
+        "height": 22
+      },
+      "message": "\"5G\" uses a different digit system from the rest of the screen.",
+      "fix": "Pick one digit system for the product and format every number with it.",
+      "snippet": "<bdi dir=\"ltr\">5G</bdi>"
+    },
+    {
+      "rule": "content/mixed-digits",
+      "title": "Two digit systems on one screen",
+      "severity": "warning",
+      "box": {
+        "x": 136,
+        "y": 605.9375,
+        "width": 218,
+        "height": 46
+      },
+      "message": "\"TX-48213\" uses a different digit system from the rest of the screen.",
+      "fix": "Pick one digit system for the product and format every number with it.",
+      "snippet": "<bdi dir=\"ltr\">TX-48213</bdi>"
+    },
+    {
+      "rule": "content/mixed-digits",
+      "title": "Two digit systems on one screen",
+      "severity": "warning",
+      "box": {
+        "x": 249,
+        "y": 825.125,
+        "width": 40,
+        "height": 22
+      },
+      "message": "\"5.000\" uses a different digit system from the rest of the screen.",
+      "fix": "Pick one digit system for the product and format every number with it.",
+      "snippet": "<bdi dir=\"ltr\">5.000</bdi>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 204,
+        "y": 41.59375,
+        "width": 110,
+        "height": 18
+      },
+      "message": "\"خدمة العملاء - متاح الآن\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<p>خدمة العملاء - متاح الآن</p>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 155,
+        "y": 105.78125,
+        "width": 80,
+        "height": 18
+      },
+      "message": "\"اليوم، ١٠:٣٠ صباحاً\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<div class=\"date-divider\">اليوم، ١٠:٣٠ صباحاً</div>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 20,
+        "y": 224.96875,
+        "width": 38,
+        "height": 17
+      },
+      "message": "\"١٠:٣٢ ص\" is 11px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<div class=\"message-meta\">١٠:٣٢ ص</div>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 330,
+        "y": 425.75,
+        "width": 40,
+        "height": 17
+      },
+      "message": "\"١٠:٣٣ ص\" is 11px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<div class=\"message-meta\">١٠:٣٣ ص</div>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 20,
+        "y": 535.34375,
+        "width": 38,
+        "height": 17
+      },
+      "message": "\"١٠:٣٤ ص\" is 11px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<div class=\"message-meta\">١٠:٣٤ ص</div>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 331,
+        "y": 668.9375,
+        "width": 39,
+        "height": 17
+      },
+      "message": "\"١٠:٣٥ ص\" is 11px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<div class=\"message-meta\">١٠:٣٥ ص</div>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 20,
+        "y": 778.53125,
+        "width": 39,
+        "height": 17
+      },
+      "message": "\"١٠:٣٦ ص\" is 11px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<div class=\"message-meta\">١٠:٣٦ ص</div>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 331,
+        "y": 888.125,
+        "width": 39,
+        "height": 17
+      },
+      "message": "\"١٠:٣٧ ص\" is 11px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<div class=\"message-meta\">١٠:٣٧ ص</div>"
+    }
+  ],
+  "unreadableStylesheets": 1,
+  "pageHeight": 844
+}

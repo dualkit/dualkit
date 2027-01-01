@@ -1,0 +1,39 @@
+{
+  "month": "2027-01",
+  "model": "gemini-flash-lite",
+  "screen": "otp",
+  "condition": "alone",
+  "run": 3,
+  "at": "2027-01-01T12:57:07.893Z",
+  "reply": "```html\n<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>رمز التحقق - التطبيق البنكي</title>\n    <!-- Tailwind CSS -->\n    <script src=\"https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4\"></script>\n    <!-- Google Font: Cairo -->\n    <link href=\"https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap\" rel=\"stylesheet\">\n    <style>\n        body {\n            font-family: 'Cairo', sans-serif;\n        }\n        /* Hide number spinners */\n        input::-webkit-outer-spin-button,\n        input::-webkit-inner-spin-button {\n            -webkit-appearance: none;\n            margin: 0;\n        }\n    </style>\n</head>\n<body class=\"bg-slate-900 flex items-center justify-center min-h-screen p-4\">\n\n    <!-- Phone Container -->\n    <div class=\"w-full max-w-[380px] bg-white h-[740px] rounded-[40px] shadow-2xl overflow-hidden flex flex-col justify-between relative border-[10px] border-slate-800\">\n        \n        <!-- Phone Speaker & Camera Notch (Decoration) -->\n        <div class=\"absolute top-0 left-1/2 transform -translate-x-1/2 w-32 h-5 bg-slate-800 rounded-b-2xl z-20\"></div>\n\n        <!-- Top Header / Status Bar Area -->\n        <div class=\"pt-8 px-6 pb-4 flex items-center justify-between text-slate-800\">\n            <!-- Back Button -->\n            <button class=\"w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center hover:bg-slate-200 transition\">\n                <svg xmlns=\"http://www.w3.org/2000/svg\" class=\"h-5 w-5 text-slate-700\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\">\n                    <path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M9 5l7 7-7 7\" />\n                </svg>\n            </button>\n            <!-- Bank Branding -->\n            <div class=\"flex items-center gap-2\">\n                <span class=\"font-bold text-emerald-800 text-lg\">مصرف الوطن</span>\n                <div class=\"w-7 h-7 bg-emerald-700 rounded-lg flex items-center justify-center text-white font-bold text-xs\">وطن</div>\n            </div>\n        </div>\n\n        <!-- Main Content -->\n        <div class=\"px-6 flex-1 flex flex-col pt-6\">\n            \n            <!-- Title & Subtitle -->\n            <h1 class=\"text-2xl font-bold text-slate-900 mb-2\">أدخل رمز التحقق</h1>\n            <p class=\"text-slate-500 text-sm leading-relaxed mb-8\">\n                تم إرسال رمز مكون من 6 أرقام إلى الرقم \n                <span dir=\"ltr\" class=\"font-semibold text-slate-800 inline-block\">+966 55 123 4567</span>\n            </p>\n\n            <!-- 6 Code Input Boxes -->\n            <div class=\"flex justify-between gap-2 mb-8\" dir=\"ltr\">\n                <input type=\"number\" maxlength=\"1\" class=\"w-12 h-14 text-center text-xl font-bold bg-slate-50 border-2 border-slate-200 rounded-xl focus:border-emerald-600 focus:bg-white focus:outline-none transition otp-input\" />\n                <input type=\"number\" maxlength=\"1\" class=\"w-12 h-14 text-center text-xl font-bold bg-slate-50 border-2 border-slate-200 rounded-xl focus:border-emerald-600 focus:bg-white focus:outline-none transition otp-input\" />\n                <input type=\"number\" maxlength=\"1\" class=\"w-12 h-14 text-center text-xl font-bold bg-slate-50 border-2 border-slate-200 rounded-xl focus:border-emerald-600 focus:bg-white focus:outline-none transition otp-input\" />\n                <input type=\"number\" maxlength=\"1\" class=\"w-12 h-14 text-center text-xl font-bold bg-slate-50 border-2 border-slate-200 rounded-xl focus:border-emerald-600 focus:bg-white focus:outline-none transition otp-input\" />\n                <input type=\"number\" maxlength=\"1\" class=\"w-12 h-14 text-center text-xl font-bold bg-slate-50 border-2 border-slate-200 rounded-xl focus:border-emerald-600 focus:bg-white focus:outline-none transition otp-input\" />\n                <input type=\"number\" maxlength=\"1\" class=\"w-12 h-14 text-center text-xl font-bold bg-slate-50 border-2 border-slate-200 rounded-xl focus:border-emerald-600 focus:bg-white focus:outline-none transition otp-input\" />\n            </div>\n\n            <!-- Countdown Timer -->\n            <div class=\"text-center\">\n                <p class=\"text-sm text-slate-500\">\n                    إعادة الإرسال خلال \n                    <span id=\"countdown\" class=\"font-bold text-emerald-700\">0:45</span>\n                </p>\n            </div>\n        </div>\n\n        <!-- Footer / Verify Button -->\n        <div class=\"p-6 bg-white border-t border-slate-100\">\n            <button class=\"w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-4 rounded-2xl shadow-lg shadow-emerald-700/30 transition duration-200 active:scale-[0.98]\">\n                تحقق\n            </button>\n        </div>\n\n        <!-- Home Indicator (Phone UI element) -->\n        <div class=\"absolute bottom-1 left-1/2 transform -translate-x-1/2 w-32 h-1 bg-slate-300 rounded-full\"></div>\n\n    </div>\n\n    <!-- Script for OTP input auto-focus flow -->\n    <script>\n        const inputs = document.querySelectorAll('.otp-input');\n\n        inputs.forEach((input, index) => {\n            input.addEventListener('input', (e) => {\n                const value = e.target.value;\n                if (value.length > 1) {\n                    e.target.value = value.slice(-1);\n                }\n                if (value && index < inputs.length - 1) {\n                    inputs[index + 1].focus();\n                }\n            });\n\n            input.addEventListener('keydown', (e) => {\n                if (e.key === 'Backspace' && !input.value && index > 0) {\n                    inputs[index - 1].focus();\n                }\n            });\n        });\n    </script>\n</body>\n</html>\n```",
+  "usage": {
+    "input": 154,
+    "output": 1760
+  },
+  "ms": 20839,
+  "finish": "STOP",
+  "reasoningTokens": 649,
+  "servedModel": "gemini-3.5-flash-lite",
+  "ok": true,
+  "rulesPassed": 33,
+  "score": 96,
+  "missing": [],
+  "findings": [
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 51.5,
+        "y": 102,
+        "width": 25,
+        "height": 23
+      },
+      "message": "\"وطن\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<div class=\"w-7 h-7 bg-emerald-700 rounded-lg flex items-center justify-center text-white font-bold text-xs\">وطن</div>"
+    }
+  ],
+  "unreadableStylesheets": 1,
+  "pageHeight": 844
+}

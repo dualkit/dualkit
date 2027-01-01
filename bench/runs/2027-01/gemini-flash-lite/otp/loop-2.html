@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>رمز التحقق - المصرف</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #f8fafc;
+      --card-bg: #ffffff;
+      --primary: #006C35; /* Saudi green */
+      --primary-dark: #005429;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border-color: #cbd5e1;
+      --border-focus: #006C35;
+      
+      --type-label-size: 14px;
+      --type-body-size: 16px;
+      --type-title-size: 24px;
+    }
+
+    :lang(ar) {
+      letter-spacing: 0;
+      text-transform: none;
+      font-style: normal;
+      line-height: 1.6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .phone-container {
+      width: 100%;
+      max-width: 400px;
+      background-color: var(--card-bg);
+      border-radius: 24px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 600px;
+    }
+
+    .screen-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .back-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-main);
+      border-radius: 50%;
+      transition: background-color 0.2s;
+    }
+
+    .back-btn:hover {
+      background-color: #f1f5f9;
+    }
+
+    .content-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    h1 {
+      font-size: var(--type-title-size);
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: var(--type-body-size);
+      color: var(--text-muted);
+      margin-bottom: 32px;
+    }
+
+    .otp-container {
+      display: flex;
+      gap: 8px;
+      justify-content: space-between;
+      margin-bottom: 32px;
+      direction: ltr; /* Ensure OTP boxes flow predictably left-to-right for typing digits */
+    }
+
+    .otp-input {
+      width: 48px;
+      height: 56px;
+      font-size: 24px;
+      font-weight: 600;
+      text-align: center;
+      border: 1.5px solid var(--border-color);
+      border-radius: 12px;
+      background-color: #ffffff;
+      color: var(--text-main);
+      transition: all 0.2s ease;
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+    }
+
+    .otp-input:focus {
+      outline: none;
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(0, 108, 53, 0.15);
+    }
+
+    .timer-section {
+      text-align: center;
+      margin-bottom: 32px;
+      font-size: var(--type-label-size);
+      color: var(--text-muted);
+    }
+
+    .timer-section span {
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .verify-btn {
+      width: 100%;
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 14px;
+      padding: 16px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+
+    .verify-btn:hover {
+      background-color: var(--primary-dark);
+    }
+
+    .verify-btn:active {
+      transform: scale(0.98);
+    }
+
+    .verify-btn:disabled {
+      background-color: #e2e8f0;
+      color: #94a3b8;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="phone-container">
+    <div>
+      <header class="screen-header">
+        <button class="back-btn" aria-label="رجوع">
+          <!-- Directional arrow respecting RTL -->
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-directional">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </button>
+      </header>
+
+      <main class="content-area">
+        <h1>أدخل رمز التحقق</h1>
+        <p class="subtitle">
+          أرسلنا رمزاً مكوناً من 6 أرقام إلى <bdi dir="ltr">+966 55 123 4567</bdi>
+        </p>
+
+        <!-- 6 Code Boxes -->
+        <div class="otp-container" id="otp-form">
+          <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-input" autocomplete="one-time-code" required />
+          <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-input" required />
+          <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-input" required />
+          <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-input" required />
+          <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-input" required />
+          <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-input" required />
+        </div>
+
+        <div class="timer-section">
+          إعادة الإرسال خلال <bdi dir="ltr">0:45</bdi>
+        </div>
+      </main>
+    </div>
+
+    <div>
+      <!-- Verbal noun button: التحقق (Verification) -->
+      <button type="button" class="verify-btn" id="verify-btn">التحقق</button>
+    </div>
+  </div>
+
+  <script>
+    // Handle OTP inputs navigation
+    const inputs = document.querySelectorAll('.otp-input');
+    
+    inputs.forEach((input, index) => {
+      input.addEventListener('input', (e) => {
+        const value = e.target.value;
+        // Keep only numbers (normalizing Western/Arabic-Indic if needed)
+        const numericValue = value.replace(/[^0-9٠-٩]/g, '');
+        
+        if (numericValue) {
+          input.value = numericValue.slice(-1);
+          if (index < inputs.length - 1) {
+            inputs[index + 1].focus();
+          }
+        }
+      });
+
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace' && !input.value && index > 0) {
+          inputs[index - 1].focus();
+        }
+      });
+      
+      // Handle paste event across inputs
+      input.addEventListener('paste', (e) => {
+        e.preventDefault();
+        const pasteData = e.clipboardData.getData('text').trim();
+        const digits = pasteData.replace(/[^0-9٠-٩]/g, '').split('');
+        
+        inputs.forEach((inp, idx) => {
+          if (digits[idx]) {
+            inp.value = digits[idx];
+          }
+        });
+        
+        const lastFilledIndex = Math.min(digits.length, inputs.length) - 1;
+        if (lastFilledIndex >= 0) {
+          inputs[lastFilledIndex].focus();
+        }
+      });
+    });
+  </script>
+</body>
+</html>

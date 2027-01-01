@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الملف الشخصي - تطبيق الدفع</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"IBM Plex Sans Arabic"', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+  <style>
+    :lang(ar) {
+      letter-spacing: 0;
+      text-transform: none;
+      font-style: normal;
+      line-height: 1.7;
+    }
+    body {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      font-size: 16px;
+    }
+    /* Ensure the 14px floor for UI text */
+    .ui-text-floor {
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen flex items-center justify-center p-0 sm:p-4">
+
+  <!-- Mobile Phone Frame -->
+  <div class="w-full sm:max-w-[400px] h-screen sm:h-[844px] bg-slate-950 sm:rounded-[40px] sm:border-8 sm:border-slate-800 shadow-2xl flex flex-col overflow-hidden relative">
+
+    <!-- Status Bar / Top Navigation -->
+    <header class="px-6 pt-6 pb-4 flex items-center justify-between border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-md sticky top-0 z-10">
+      <button class="w-10 h-10 rounded-full bg-slate-900 flex items-center justify-center text-slate-300 hover:bg-slate-800 transition-colors" aria-label="رجوع">
+        <svg class="w-5 h-5 rtl:-scale-x-100" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path>
+        </svg>
+      </button>
+      <h1 class="text-lg font-semibold tracking-tight text-white">الملف الشخصي</h1>
+      <div class="w-10"></div> <!-- Spacer for balance -->
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 overflow-y-auto px-6 py-6 space-y-6">
+
+      <!-- Profile Header Card -->
+      <div class="flex flex-col items-center text-center pb-6 border-b border-slate-800/80">
+        <div class="w-20 h-20 rounded-full bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center text-2xl font-bold text-white shadow-lg shadow-emerald-900/30 mb-3">
+          ل م
+        </div>
+        <h2 class="text-xl font-bold text-white">ليلى المنصوري</h2>
+        <p class="ui-text-floor text-slate-400 mt-1"><bdi dir="ltr">layla@example.com</bdi></p>
+      </div>
+
+      <!-- Details List -->
+      <div class="space-y-4">
+        
+        <!-- Section Title -->
+        <h3 class="ui-text-floor font-medium text-slate-400 px-1">معلومات الحساب</h3>
+
+        <!-- 1. Name & Email Card -->
+        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 flex items-center justify-between shadow-sm hover:border-slate-700 transition-all">
+          <div class="space-y-1">
+            <span class="ui-text-floor text-slate-400 block">الاسم والبريد الإلكتروني</span>
+            <div class="font-medium text-white">ليلى المنصوري</div>
+            <div class="ui-text-floor text-slate-300"><bdi dir="ltr">layla@example.com</bdi></div>
+          </div>
+          <button class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-400 ui-text-floor font-medium transition-colors">
+            تعديل
+          </button>
+        </div>
+
+        <!-- 2. Phone Number Card -->
+        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 flex items-center justify-between shadow-sm hover:border-slate-700 transition-all">
+          <div class="space-y-1">
+            <span class="ui-text-floor text-slate-400 block">رقم الهاتف المتحرك</span>
+            <div class="font-medium text-white tracking-wider" dir="ltr">
+              <bdi dir="ltr">+971 50 123 4567</bdi>
+            </div>
+          </div>
+          <button class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-400 ui-text-floor font-medium transition-colors">
+            تعديل
+          </button>
+        </div>
+
+        <!-- 3. IBAN Card -->
+        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 flex items-center justify-between shadow-sm hover:border-slate-700 transition-all">
+          <div class="space-y-1">
+            <span class="ui-text-floor text-slate-400 block">رقم الحساب المصرفي الدولي (IBAN)</span>
+            <div class="font-mono text-sm text-white font-medium tracking-wide" dir="ltr">
+              <bdi dir="ltr">AE07 0331 2345 6789 0123 456</bdi>
+            </div>
+          </div>
+          <button class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-400 ui-text-floor font-medium transition-colors">
+            تعديل
+          </button>
+        </div>
+
+      </div>
+
+    </main>
+
+    <!-- Bottom Indicator for Mobile View -->
+    <div class="py-3 flex justify-center bg-slate-950">
+      <div class="w-32 h-1 bg-slate-700 rounded-full"></div>
+    </div>
+
+  </div>
+
+</body>
+</html>

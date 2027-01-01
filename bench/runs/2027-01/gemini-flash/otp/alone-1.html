@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>رمز التحقق لمرة واحدة - مصرف الراجحي / البنك السعودي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-green: #0a4d3c;
+      --primary-dark: #063227;
+      --accent-gold: #c99a45;
+      --accent-gold-light: #f7edd9;
+      --bg-surface: #f4f7f6;
+      --card-bg: #ffffff;
+      --text-main: #14201c;
+      --text-muted: #6f7f79;
+      --text-light: #9ba8a2;
+      --border-color: #e2e8e5;
+      --focus-color: #0d634d;
+      --error-color: #e53935;
+      --radius-lg: 28px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Tajawal', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      background-color: #0b1a16;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      color: var(--text-main);
+    }
+
+    /* Phone Mockup Frame */
+    .device-wrapper {
+      width: 100%;
+      max-width: 400px;
+      height: 844px;
+      max-height: 94vh;
+      background: var(--bg-surface);
+      border-radius: 46px;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.65), 0 0 0 10px #1a2c26, 0 0 0 12px #263b33;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Island / Speaker */
+    .dynamic-island {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 110px;
+      height: 26px;
+      background: #000;
+      border-radius: 20px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 0 8px;
+    }
+
+    .camera-lens {
+      width: 10px;
+      height: 10px;
+      background: #0d1e2d;
+      border-radius: 50%;
+      border: 1px solid #1f3647;
+    }
+
+    /* Status Bar */
+    .status-bar {
+      height: 48px;
+      padding: 14px 28px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: #14201c;
+      z-index: 40;
+    }
+
+    .status-icons {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-icons svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+    }
+
+    /* Top Navigation */
+    .nav-bar {
+      padding: 8px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--border-color);
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--primary-green);
+      transition: all 0.2s;
+    }
+
+    .nav-btn:active {
+      transform: scale(0.92);
+      background: #eef3f1;
+    }
+
+    .bank-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--primary-green);
+      font-weight: 800;
+      font-size: 17px;
+      letter-spacing: -0.3px;
+    }
+
+    .logo-badge {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, var(--primary-green), #146c55);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-gold);
+    }
+
+    /* Screen Content */
+    .screen-body {
+      flex: 1;
+      padding: 16px 24px;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+
+    /* Hero / Icon Section */
+    .shield-icon-wrap {
+      width: 64px;
+      height: 64px;
+      margin: 10px auto 18px;
+      background: linear-gradient(145deg, #e4efe9, #d0e5db);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary-green);
+      box-shadow: 0 10px 20px rgba(10, 77, 60, 0.08);
+      position: relative;
+    }
+
+    .shield-icon-wrap::after {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 23px;
+      border: 1.5px dashed rgba(10, 77, 60, 0.25);
+    }
+
+    /* Text Headers */
+    .text-center {
+      text-align: center;
+    }
+
+    .title {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+      letter-spacing: -0.5px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.55;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .phone-badge {
+      display: inline-block;
+      direction: ltr;
+      font-weight: 700;
+      color: var(--primary-green);
+      background: #e9f2ee;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 14px;
+      margin-top: 4px;
+      border: 1px solid rgba(10, 77, 60, 0.12);
+    }
+
+    /* OTP Container */
+    .otp-container {
+      margin: 28px 0 18px;
+    }
+
+    .otp-inputs {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      direction: ltr; /* Keeps sequential indexing standard 1 -> 6 */
+    }
+
+    .otp-box {
+      width: 48px;
+      height: 58px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-color);
+      background: #ffffff;
+      text-align: center;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--primary-green);
+      outline: none;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+      caret-color: var(--primary-green);
+    }
+
+    .otp-box:focus {
+      border-color: var(--focus-color);
+      box-shadow: 0 0 0 4px rgba(10, 77, 60, 0.14);
+      background: #fafdfc;
+      transform: translateY(-2px);
+    }
+
+    .otp-box.filled {
+      border-color: #0a4d3c;
+      background: #ffffff;
+    }
+
+    /* Countdown & Resend */
+    .timer-section {
+      text-align: center;
+      margin: 10px 0 24px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .timer-badge {
+      font-weight: 700;
+      color: var(--primary-green);
+      font-feature-settings: "tnum";
+      font-variant-numeric: tabular-nums;
+      display: inline-block;
+      direction: ltr;
+    }
+
+    .resend-btn {
+      background: none;
+      border: none;
+      color: var(--accent-gold);
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 14px;
+      border-radius: 20px;
+      transition: all 0.2s;
+    }
+
+    .resend-btn:disabled {
+      color: var(--text-light);
+      cursor: not-allowed;
+      opacity: 0.7;
+    }
+
+    .resend-btn:not(:disabled):hover {
+      background: var(--accent-gold-light);
+    }
+
+    /* Bottom Action Area */
+    .footer-actions {
+      margin-top: auto;
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn-verify {
+      width: 100%;
+      height: 54px;
+      border-radius: var(--radius-md);
+      border: none;
+      background: linear-gradient(135deg, var(--primary-green), #073a2d);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(10, 77, 60, 0.28);
+      transition: all 0.25s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-verify:disabled {
+      background: #c3cfca;
+      box-shadow: none;
+      cursor: not-allowed;
+      color: #798a83;
+    }
+
+    .btn-verify:not(:disabled):active {
+      transform: scale(0.98);
+      box-shadow: 0 4px 12px rgba(10, 77, 60, 0.2);
+    }
+
+    .security-note {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-light);
+      text-align: center;
+      padding-bottom: 8px;
+    }
+
+    .security-note svg {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
+    }
+
+    /* Home Bar (iOS indicator) */
+    .home-indicator {
+      width: 135px;
+      height: 5px;
+      background: #2b3934;
+      border-radius: 10px;
+      margin: 8px auto 10px;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: absolute;
+      top: 60px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-100px);
+      background: #10261f;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.25);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      transition: all 0.35s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+      z-index: 100;
+      pointer-events: none;
+      direction: rtl;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* Success check animation modal */
+    .success-modal {
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .success-modal.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .success-circle {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      background: #e8f5ee;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      color: var(--primary-green);
+      transform: scale(0.6);
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .success-modal.show .success-circle {
+      transform: scale(1);
+    }
+
+    /* Responsive adaptation for smaller mobile screens */
+    @media (max-width: 440px) {
+      body {
+        padding: 0;
+        background: var(--bg-surface);
+      }
+      .device-wrapper {
+        height: 100vh;
+        max-height: 100vh;
+        border-radius: 0;
+        box-shadow: none;
+      }
+      .dynamic-island {
+        display: none;
+      }
+      .status-bar {
+        padding-top: 8px;
+      }
+      .otp-box {
+        width: 44px;
+        height: 54px;
+        font-size: 21px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="device-wrapper">
+    <!-- Dynamic Island Mockup -->
+    <div class="dynamic-island">
+      <div class="camera-lens"></div>
+    </div>
+
+    <!-- Mobile Status Bar -->
+    <div class="status-bar">
+      <span>09:41</span>
+      <div class="status-icons">
+        <svg viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 19.4c-.39.39-.39 1.02 0 1.41.39.39 1.02.39 1.41 0l1.9-1.9C9.23 19.66 10.57 20 12 20c4.97 0 9-4.03 9-9s-4.03-9-9-9zm0 15c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 4C7.31 4 3.07 5.9 0 8.98L12 21 24 8.98C20.93 5.9 16.69 4 12 4z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M17 4h-3V2h-4v2H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 15H7V7h10v12z"/></svg>
+      </div>
+    </div>
+
+    <!-- App Bar Header -->
+    <div class="nav-bar">
+      <button class="nav-btn" onclick="showToast('تم إلغاء العملية')" aria-label="رجوع">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+
+      <div class="bank-logo">
+        <div class="logo-badge">
+          <!-- Palm & Swords inspired stylized bank crest -->
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+          </svg>
+        </div>
+        <span>المصرف الرقمي</span>
+      </div>
+
+      <button class="nav-btn" onclick="showToast('المساعدة والدعم')" aria-label="مساعدة">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+          <line x1="12" y1="17" x2="12.01" y2="17"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="screen-body">
+      <!-- Shield Icon -->
+      <div class="shield-icon-wrap">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          <path d="M9 12l2 2 4-4"></path>
+        </svg>
+      </div>
+
+      <!-- Heading & Prompt -->
+      <div class="text-center">
+        <h1 class="title">أدخل رمز التحقق</h1>
+        <p class="subtitle">تم إرسال رمز مكوّن من 6 أرقام إلى الرقم</p>
+        <div class="phone-badge" dir="ltr">+966 55 123 4567</div>
+      </div>
+
+      <!-- 6-Digit OTP Inputs -->
+      <div class="otp-container">
+        <div class="otp-inputs" id="otp-container">
+          <input type="tel" inputmode="numeric" maxlength="1" pattern="[0-9]*" class="otp-box" autofocus />
+          <input type="tel" inputmode="numeric" maxlength="1" pattern="[0-9]*" class="otp-box" />
+          <input type="tel" inputmode="numeric" maxlength="1" pattern="[0-9]*" class="otp-box" />
+          <input type="tel" inputmode="numeric" maxlength="1" pattern="[0-9]*" class="otp-box" />
+          <input type="tel" inputmode="numeric" maxlength="1" pattern="[0-9]*" class="otp-box" />
+          <input type="tel" inputmode="numeric" maxlength="1" pattern="[0-9]*" class="otp-box" />
+        </div>
+      </div>
+
+      <!-- Countdown / Resend Section -->
+      <div class="timer-section">
+        <span id="countdown-text">إعادة إرسال الرمز خلال <span class="timer-badge" id="timer">00:45</span></span>
+        <div style="margin-top: 6px;">
+          <button id="resend-btn" class="resend-btn" disabled onclick="handleResend()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
+            </svg>
+            إعادة إرسال الرمز الآن
+          </button>
+        </div>
+      </div>
+
+      <!-- Footer Buttons -->
+      <div class="footer-actions">
+        <button id="verify-btn" class="btn-verify" disabled onclick="handleVerify()">
+          <span>تأكيد</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </button>
+
+        <div class="security-note">
+          <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+          <span>تشفير آمن ومتوافق مع معايير البنك المركزي السعودي (SAMA)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Component -->
+    <div id="toast" class="toast">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5cdb95" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+      <span id="toast-text">تم إرسال رمز جديد</span>
+    </div>
+
+    <!-- Success Modal Overlay -->
+    <div id="success-modal" class="success-modal">
+      <div class="success-circle">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+      <h2 style="font-size: 22px; font-weight: 800; color: var(--primary-dark); margin-bottom: 8px;">تم التحقق بنجاح</h2>
+      <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 24px;">جاري تحويلك إلى حسابك البنكي بأمان...</p>
+      <button class="btn-verify" style="width: 160px; height: 46px;" onclick="resetVerification()">إغلاق</button>
+    </div>
+
+    <!-- Home Bottom Indicator -->
+    <div class="home-indicator"></div>
+  </div>
+
+  <script>
+    const inputs = document.querySelectorAll('.otp-box');
+    const verifyBtn = document.getElementById('verify-btn');
+    const timerDisplay = document.getElementById('timer');
+    const resendBtn = document.getElementById('resend-btn');
+    const countdownText = document.getElementById('countdown-text');
+    const toast = document.getElementById('toast');
+    const toastText = document.getElementById('toast-text');
+    const successModal = document.getElementById('success-modal');
+
+    let countdownTime = 45;
+    let timerInterval = null;
+
+    // Start 45s countdown
+    function startCountdown() {
+      clearInterval(timerInterval);
+      countdownTime = 45;
+      resendBtn.disabled = true;
+      countdownText.style.display = 'inline-block';
+      updateTimerUI();
+
+      timerInterval = setInterval(() => {
+        countdownTime--;
+        updateTimerUI();
+
+        if (countdownTime <= 0) {
+          clearInterval(timerInterval);
+          resendBtn.disabled = false;
+          countdownText.style.display = 'none';
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      const mins = Math.floor(countdownTime / 60);
+      const secs = countdownTime % 60;
+      timerDisplay.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    // OTP Input Controls
+    inputs.forEach((input, index) => {
+      input.addEventListener('input', (e) => {
+        const val = e.target.value.replace(/[^0-9]/g, '');
+        e.target.value = val ? val[val.length - 1] : '';
+
+        if (e.target.value) {
+          input.classList.add('filled');
+          if (index < inputs.length - 1) {
+            inputs[index + 1].focus();
+          }
+        } else {
+          input.classList.remove('filled');
+        }
+        checkOtpCompletion();
+      });
+
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace') {
+          if (!input.value && index > 0) {
+            inputs[index - 1].focus();
+            inputs[index - 1].value = '';
+            inputs[index - 1].classList.remove('filled');
+          } else {
+            input.value = '';
+            input.classList.remove('filled');
+          }
+          checkOtpCompletion();
+        } else if (e.key === 'ArrowRight' && index < inputs.length - 1) {
+          inputs[index + 1].focus();
+        } else if (e.key === 'ArrowLeft' && index > 0) {
+          inputs[index - 1].focus();
+        }
+      });
+
+      // Handle paste
+      input.addEventListener('paste', (e) => {
+        e.preventDefault();
+        const pasted = (e.clipboardData || window.clipboardData).getData('text');
+        const digits = pasted.replace(/[^0-9]/g, '').slice(0, 6);
+
+        if (digits.length > 0) {
+          digits.split('').forEach((char, i) => {
+            if (inputs[i]) {
+              inputs[i].value = char;
+              inputs[i].classList.add('filled');
+            }
+          });
+          const nextIndex = Math.min(digits.length, inputs.length - 1);
+          inputs[nextIndex].focus();
+          checkOtpCompletion();
+          showToast('تم إدخال الرمز من الحافظة');
+        }
+      });
+    });
+
+    function checkOtpCompletion() {
+      const otpCode = Array.from(inputs).map(inp => inp.value).join('');
+      const isComplete = otpCode.length === 6;
+      verifyBtn.disabled = !isComplete;
+    }
+
+    function handleVerify() {
+      const code = Array.from(inputs).map(inp => inp.value).join('');
+      if (code.length !== 6) return;
+
+      verifyBtn.disabled = true;
+      verifyBtn.innerHTML = `
+        <svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" fill="none" style="animation: spin 1s linear infinite;">
+          <circle cx="12" cy="12" r="10" stroke-width="3" stroke="rgba(255,255,255,0.3)"></circle>
+          <path d="M12 2a10 10 0 0 1 10 10" stroke-width="3" stroke-linecap="round"></path>
+        </svg>
+        <span>جاري التحقق...</span>
+      `;
+
+      setTimeout(() => {
+        verifyBtn.innerHTML = `<span>تأكيد</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+        successModal.classList.add('show');
+      }, 1200);
+    }
+
+    function resetVerification() {
+      successModal.classList.remove('show');
+      inputs.forEach(input => {
+        input.value = '';
+        input.classList.remove('filled');
+      });
+      inputs[0].focus();
+      checkOtpCompletion();
+      startCountdown();
+    }
+
+    function handleResend() {
+      startCountdown();
+      showToast('تم إعادة إرسال رمز التحقق بنجاح');
+      inputs.forEach(input => {
+        input.value = '';
+        input.classList.remove('filled');
+      });
+      inputs[0].focus();
+      checkOtpCompletion();
+    }
+
+    function showToast(message) {
+      toastText.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2800);
+    }
+
+    // Auto-fill demo helper on first click for quick testing
+    window.addEventListener('DOMContentLoaded', () => {
+      startCountdown();
+    });
+  </script>
+
+  <style>
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</body>
+</html>

@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>ملخص الدفع</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --type-label-size: 14px;
+      --type-caption-size: 14px;
+      --type-body-size: 16px;
+      --type-heading-size: 20px;
+      --type-amount-size: 34px;
+
+      --color-bg: #f8fafc;
+      --color-surface: #ffffff;
+      --color-surface-subtle: #f1f5f9;
+      --color-border: #e2e8f0;
+      --color-border-focus: #059669;
+      --color-text-primary: #0f172a;
+      --color-text-secondary: #475569;
+      --color-text-muted: #64748b;
+      --color-primary: #047857;
+      --color-primary-hover: #065f46;
+      --color-primary-light: #ecfdf5;
+      --color-accent: #0284c7;
+      --color-error: #dc2626;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-full: 9999px;
+
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.04);
+      --shadow-float: 0 10px 25px -5px rgba(4, 120, 87, 0.25);
+    }
+
+    :lang(ar) {
+      letter-spacing: 0;
+      text-transform: none;
+      font-style: normal;
+      line-height: 1.7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: var(--type-body-size);
+      background-color: #0b1320;
+      color: var(--color-text-primary);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 0;
+    }
+
+    /* Mobile Device Frame for Desktop View */
+    .phone-viewport {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100vh;
+      background-color: var(--color-bg);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    }
+
+    @media (min-width: 440px) {
+      body {
+        padding: 24px 0;
+        background-color: #0f172a;
+      }
+      .phone-viewport {
+        min-height: 880px;
+        border-radius: 36px;
+        overflow: hidden;
+        border: 8px solid #1e293b;
+      }
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Directional Icon Mirroring */
+    .icon-directional:dir(rtl) {
+      transform: scaleX(-1);
+    }
+
+    /* Top App Bar */
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-block: 16px;
+      padding-inline: 20px;
+      background-color: var(--color-surface);
+      border-block-end: 1px solid var(--color-border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .icon-button {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--color-border);
+      background-color: var(--color-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-text-primary);
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .icon-button:active {
+      background-color: var(--color-surface-subtle);
+    }
+
+    .header-title {
+      font-size: var(--type-heading-size);
+      font-weight: 700;
+      color: var(--color-text-primary);
+      text-align: center;
+      flex-grow: 1;
+      margin-inline-end: 42px; /* Balance the back button */
+    }
+
+    /* Content Area */
+    .content-area {
+      flex: 1;
+      padding-inline: 20px;
+      padding-block: 20px 100px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Security Badge */
+    .secure-badge {
+      align-self: center;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding-block: 4px;
+      padding-inline: 12px;
+      background-color: var(--color-primary-light);
+      border: 1px solid rgba(4, 120, 87, 0.15);
+      border-radius: var(--radius-full);
+      color: var(--color-primary);
+      font-size: var(--type-caption-size);
+      font-weight: 600;
+    }
+
+    /* Summary Card */
+    .card {
+      background-color: var(--color-surface);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--color-border);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .amount-hero {
+      text-align: center;
+      padding-block: 28px 24px;
+      padding-inline: 20px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border-block-end: 1px solid var(--color-border);
+    }
+
+    .amount-label {
+      font-size: var(--type-caption-size);
+      font-weight: 500;
+      color: var(--color-text-muted);
+      margin-block-end: 8px;
+    }
+
+    .amount-figure {
+      font-size: var(--type-amount-size);
+      font-weight: 700;
+      color: var(--color-text-primary);
+      line-height: 1.2;
+      display: inline-flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .currency-tag {
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--color-text-secondary);
+    }
+
+    /* Order Info Section */
+    .order-details {
+      padding-block: 18px;
+      padding-inline: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .items-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-block: 10px;
+      padding-inline: 14px;
+      background-color: #f1f5f9;
+      border-radius: var(--radius-md);
+      color: var(--color-text-secondary);
+      font-size: var(--type-label-size);
+      font-weight: 500;
+    }
+
+    .items-pill svg {
+      color: var(--color-primary);
+      flex-shrink: 0;
+    }
+
+    .dates-container {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-block: 14px;
+      border-block-start: 1px dashed var(--color-border);
+      border-block-end: 1px dashed var(--color-border);
+    }
+
+    .date-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: var(--type-label-size);
+    }
+
+    .date-row-label {
+      color: var(--color-text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .date-row-value {
+      font-weight: 600;
+      color: var(--color-text-primary);
+    }
+
+    .hijri-note {
+      font-size: var(--type-caption-size);
+      color: var(--color-text-muted);
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      line-height: 1.5;
+    }
+
+    /* Phone Field Section */
+    .field-card {
+      padding-block: 20px;
+      padding-inline: 20px;
+    }
+
+    .field-header {
+      margin-block-end: 8px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: var(--type-label-size);
+      font-weight: 600;
+      color: var(--color-text-primary);
+      margin-block-end: 4px;
+    }
+
+    .field-description {
+      font-size: var(--type-caption-size);
+      color: var(--color-text-muted);
+      line-height: 1.5;
+    }
+
+    /* Phone Input Layout: Isolated LTR Input Group */
+    .phone-input-group {
+      margin-block-start: 14px;
+      margin-block-end: 8px;
+      display: flex;
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-md);
+      background-color: var(--color-surface);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .phone-input-group:focus-within {
+      border-color: var(--color-border-focus);
+      box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.12);
+    }
+
+    .phone-prefix-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding-inline: 12px;
+      background-color: var(--color-surface-subtle);
+      border-inline-end: 1px solid var(--color-border);
+      font-size: var(--type-label-size);
+      font-weight: 600;
+      color: var(--color-text-secondary);
+      user-select: none;
+    }
+
+    .phone-input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding-block: 12px;
+      padding-inline: 14px;
+      font-family: inherit;
+      font-size: 16px;
+      color: var(--color-text-primary);
+      outline: none;
+      width: 100%;
+    }
+
+    .phone-input::placeholder {
+      color: #94a3b8;
+    }
+
+    .field-hint {
+      font-size: var(--type-caption-size);
+      color: var(--color-text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-block-start: 6px;
+    }
+
+    .field-error {
+      display: none;
+      font-size: var(--type-caption-size);
+      color: var(--color-error);
+      margin-block-start: 6px;
+    }
+
+    /* Footer Pay Button Container */
+    .bottom-bar {
+      position: sticky;
+      bottom: 0;
+      background-color: var(--color-surface);
+      padding-inline: 20px;
+      padding-block: 16px 20px;
+      border-block-start: 1px solid var(--color-border);
+      box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.04);
+      z-index: 10;
+    }
+
+    .pay-btn {
+      width: 100%;
+      height: 54px;
+      border: none;
+      border-radius: var(--radius-md);
+      background-color: var(--color-primary);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 17px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: var(--shadow-float);
+      transition: background-color 0.2s, transform 0.1s ease;
+    }
+
+    .pay-btn:active {
+      background-color: var(--color-primary-hover);
+      transform: scale(0.99);
+    }
+
+    .compliance-footer {
+      text-align: center;
+      font-size: var(--type-caption-size);
+      color: var(--color-text-muted);
+      margin-block-start: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<main class="phone-viewport">
+  <!-- Header -->
+  <header class="app-header">
+    <button type="button" class="icon-button" aria-label="الرجوع إلى الصفحة السابقة" onclick="history.back()">
+      <svg class="icon-directional" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+      </svg>
+    </button>
+    <h1 class="header-title">ملخص الدفع</h1>
+  </header>
+
+  <div class="content-area">
+    <!-- Security Tag -->
+    <div class="secure-badge">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+      </svg>
+      <span>معاملة مشفرة وآمنة</span>
+    </div>
+
+    <!-- Main Payment Summary Card -->
+    <section class="card" aria-labelledby="summary-heading">
+      <h2 id="summary-heading" style="display: none;">تفاصيل المبلغ المطلوب</h2>
+      
+      <!-- Amount Hero -->
+      <div class="amount-hero">
+        <p class="amount-label">المبلغ الإجمالي المستحق</p>
+        <div class="amount-figure tabular-nums">
+          <bdi>1,234.50</bdi>
+          <span class="currency-tag">د.إ</span>
+        </div>
+      </div>
+
+      <!-- Order Details -->
+      <div class="order-details">
+        <!-- Arabic Plural Rule (3 items = few) -->
+        <div class="items-pill" id="plural-container">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span id="items-line">لديك 3 عناصر في هذا الطلب</span>
+        </div>
+
+        <!-- Dates Section -->
+        <div class="dates-container">
+          <!-- Gregorian Due Date -->
+          <div class="date-row">
+            <span class="date-row-label">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              تاريخ الاستحقاق (الميلادي)
+            </span>
+            <span class="date-row-value tabular-nums" id="gregorian-date">
+              3 نوفمبر 2026
+            </span>
+          </div>
+
+          <!-- Umm al-Qura Hijri Due Date -->
+          <div class="date-row">
+            <span class="date-row-label">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"></path>
+              </svg>
+              الموافق بالتاريخ الهجري
+            </span>
+            <span class="date-row-value tabular-nums" id="hijri-date">
+              23 جمادى الأولى 1448 هـ
+            </span>
+          </div>
+        </div>
+
+        <!-- Clarification Note for Moon Sighting / Calculation -->
+        <p class="hijri-note">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 3px;" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+          <span>تقويم أم القرى المعتمد؛ قد يختلف اليوم الفعلي بمقدار يوم واحد وفق الرؤية الشرعية للهلال.</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- Phone Number Input for SMS Receipt -->
+    <section class="card field-card" aria-labelledby="sms-heading">
+      <div class="field-header">
+        <label for="receipt-phone" class="field-label" id="sms-heading">رقم الهاتف لتأكيد الدفع</label>
+        <p class="field-description">سنرسل نسخة فورية من إيصال السداد عبر رسالة نصية قصيرة (SMS).</p>
+      </div>
+
+      <!-- Wrapped LTR container for Prefix + Input -->
+      <div class="phone-input-group" dir="ltr">
+        <span class="phone-prefix-chip" aria-hidden="true">
+          <span>+971</span>
+          <svg width="18" height="14" viewBox="0 0 24 16" fill="none" style="border-radius: 2px; box-shadow: 0 0 1px rgba(0,0,0,0.4);" aria-hidden="true">
+            <!-- Simplified UAE flag representation -->
+            <rect width="24" height="5.33" fill="#00732f"/>
+            <rect y="5.33" width="24" height="5.33" fill="#ffffff"/>
+            <rect y="10.66" width="24" height="5.33" fill="#000000"/>
+            <rect width="7" height="16" fill="#ff0000"/>
+          </svg>
+        </span>
+        <input 
+          id="receipt-phone" 
+          type="tel" 
+          inputmode="tel" 
+          dir="ltr" 
+          autocomplete="tel-national" 
+          placeholder="050 123 4567" 
+          class="phone-input tabular-nums"
+          aria-describedby="phone-hint phone-error"
+          maxlength="12"
+        >
+      </div>
+
+      <!-- Field Hint with proper <bdi dir="ltr"> wrapper for example digits -->
+      <p class="field-hint" id="phone-hint">
+        <span>مثال:</span>
+        <bdi dir="ltr">050 123 4567</bdi>
+      </p>
+
+      <p class="field-error" id="phone-error" role="alert">
+        يرجى إدخال رقم هاتف إماراتي صالح يبدأ بالرمز 05.
+      </p>
+    </section>
+  </div>
+
+  <!-- Bottom CTA Container -->
+  <div class="bottom-bar">
+    <!-- Neutral verbal noun "الدفع الآن" as required for gender neutrality -->
+    <button type="button" class="pay-btn" id="pay-button">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+        <line x1="1" y1="10" x2="23" y2="10"></line>
+      </svg>
+      <span>الدفع الآن</span>
+      <span aria-hidden="true">•</span>
+      <span class="tabular-nums"><bdi>1,234.50</bdi> د.إ</span>
+    </button>
+    <p class="compliance-footer">مرخص وخاضع لرقابة مصرف الإمارات العربية المتحدة المركزي</p>
+  </div>
+</main>
+
+<script>
+  (function () {
+    // 1. Dualkit-gulf-formats: Convert typed Eastern/Persian numerals to Western standard
+    function toWesternDigits(str) {
+      const eastern = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+      const persian = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+      return str.replace(/[٠-٩]/g, d => eastern.indexOf(d))
+                .replace(/[۰-۹]/g, d => persian.indexOf(d));
+    }
+
+    // 2. Dualkit-bilingual-copy: All 6 Arabic plural rules demo
+    const itemCount = 3;
+    const arabicPluralItems = {
+      zero: 'لا توجد عناصر في هذا الطلب',
+      one: 'لديك عنصر واحد في هذا الطلب',
+      two: 'لديك عنصران في هذا الطلب',
+      few: 'لديك {count} عناصر في هذا الطلب',
+      many: 'لديك {count} عنصرًا في هذا الطلب',
+      other: 'لديك {count} عنصر في هذا الطلب'
+    };
+
+    try {
+      const pluralRules = new Intl.PluralRules('ar');
+      const rule = pluralRules.select(itemCount);
+      const digitsFormatter = new Intl.NumberFormat('ar-AE-u-nu-latn');
+      const formattedLine = arabicPluralItems[rule].replace('{count}', digitsFormatter.format(itemCount));
+      const itemsLineEl = document.getElementById('items-line');
+      if (itemsLineEl) itemsLineEl.textContent = formattedLine;
+    } catch (e) {
+      console.warn('Intl PluralRules fallback applied');
+    }
+
+    // 3. Dualkit-gulf-formats: Hijri Umm al-Qura calculation for 3 Nov 2026 with explicit Asia/Dubai timezone
+    const dueDate = new Date('2026-11-03T12:00:00Z');
+    try {
+      const hijriFormatter = new Intl.DateTimeFormat('ar-u-ca-islamic-umalqura-nu-latn', {
+        timeZone: 'Asia/Dubai',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+      const formattedHijri = hijriFormatter.format(dueDate) + ' هـ';
+      const hijriEl = document.getElementById('hijri-date');
+      if (hijriEl) hijriEl.textContent = formattedHijri;
+    } catch (e) {
+      // Fallback already rendered in static HTML
+    }
+
+    // 4. UAE Phone input handling & auto-formatting
+    const phoneInput = document.getElementById('receipt-phone');
+    const phoneError = document.getElementById('phone-error');
+    const payBtn = document.getElementById('pay-button');
+
+    phoneInput.addEventListener('input', function (e) {
+      let rawVal = toWesternDigits(e.target.value);
+      // Keep only digits
+      let digits = rawVal.replace(/\D/g, '');
+      
+      // Auto-format for UAE local display: 050 123 4567
+      if (digits.length > 3 && digits.length <= 6) {
+        digits = digits.slice(0, 3) + ' ' + digits.slice(3);
+      } else if (digits.length > 6) {
+        digits = digits.slice(0, 3) + ' ' + digits.slice(3, 6) + ' ' + digits.slice(6, 10);
+      }
+      
+      e.target.value = digits;
+
+      // Validate simple UAE mobile pattern
+      const plainDigits = digits.replace(/\s/g, '');
+      if (plainDigits.length >= 3 && !plainDigits.startsWith('05')) {
+        phoneError.style.display = 'block';
+      } else {
+        phoneError.style.display = 'none';
+      }
+    });
+
+    payBtn.addEventListener('click', function () {
+      const plainDigits = phoneInput.value.replace(/\s/g, '');
+      if (plainDigits.length < 10 || !plainDigits.startsWith('05')) {
+        phoneError.style.display = 'block';
+        phoneInput.focus();
+        return;
+      }
+      payBtn.disabled = true;
+      payBtn.innerHTML = '<span>جاري المعالجة الآمنة...</span>';
+      setTimeout(() => {
+        alert('تم تأكيد الدفع بنجاح بمبلغ 1,234.50 د.إ وتم إرسال الإيصال إلى ' + phoneInput.value);
+        payBtn.disabled = false;
+        payBtn.innerHTML = `
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          <span>تم الدفع بنجاح</span>
+        `;
+      }, 1000);
+    });
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>الإعدادات - بنك البحرين الوطني</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #F4F6F9;
+      --card-bg: #FFFFFF;
+      --text-main: #1A1F2C;
+      --text-secondary: #64748B;
+      --text-muted: #94A3B8;
+      --accent-red: #A81327;      /* Bahrain Crimson */
+      --accent-gold: #C59A45;
+      --border-color: #EEF2F6;
+      --toggle-active: #A81327;
+      --toggle-track: #E2E8F0;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+      --font-family: 'Tajawal', system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-family);
+      background-color: #E2E8F0;
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 0;
+    }
+
+    /* Device frame for preview */
+    .mobile-frame {
+      width: 100%;
+      max-width: 412px;
+      height: 100vh;
+      max-height: 890px;
+      background: var(--bg-primary);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    }
+
+    @media (min-width: 450px) {
+      .mobile-frame {
+        border-radius: 40px;
+        border: 9px solid #1E293B;
+      }
+    }
+
+    /* Status Bar */
+    .status-bar {
+      height: 44px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-main);
+      background: var(--card-bg);
+      z-index: 10;
+    }
+
+    .status-icons {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* App Header */
+    .app-header {
+      background: var(--card-bg);
+      padding: 8px 20px 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 9;
+    }
+
+    .header-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .header-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #F8FAFC;
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-main);
+      transition: background 0.2s;
+    }
+
+    .header-btn:active {
+      background: #E2E8F0;
+    }
+
+    /* Scrollable Content */
+    .scroll-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 18px 40px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .scroll-content::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* User Profile Banner */
+    .user-card {
+      background: linear-gradient(135deg, #A81327 0%, #760918 100%);
+      color: #FFFFFF;
+      border-radius: 20px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 22px;
+      box-shadow: 0 10px 20px -5px rgba(168, 19, 39, 0.35);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .user-card::after {
+      content: '';
+      position: absolute;
+      top: -30px;
+      left: -30px;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+    }
+
+    .avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      color: var(--accent-red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 700;
+      border: 2px solid rgba(255, 255, 255, 0.4);
+      flex-shrink: 0;
+    }
+
+    .user-details {
+      flex: 1;
+    }
+
+    .user-name {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .user-tier {
+      font-size: 12px;
+      color: #F8D7DA;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 2px 10px;
+      border-radius: 20px;
+      backdrop-filter: blur(4px);
+    }
+
+    /* Section Groups */
+    .group-section {
+      margin-bottom: 22px;
+    }
+
+    .group-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+      padding: 0 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .group-card {
+      background: var(--card-bg);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-color);
+    }
+
+    /* Row item */
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 16px;
+      position: relative;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .setting-row:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 16px;
+      right: 56px;
+      height: 1px;
+      background: var(--border-color);
+    }
+
+    .setting-row:active {
+      background: #F8FAFC;
+    }
+
+    .setting-info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .icon-box {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Icon Color Themes */
+    .icon-red    { background: #FDF2F4; color: var(--accent-red); }
+    .icon-blue   { background: #EFF6FF; color: #2563EB; }
+    .icon-amber  { background: #FFFBEB; color: #D97706; }
+    .icon-emerald{ background: #ECFDF5; color: #059669; }
+    .icon-purple { background: #FAF5FF; color: #7C3AED; }
+
+    .text-container {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .row-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.3;
+    }
+
+    .row-subtitle {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* Trailing Actions */
+    .row-action {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .value-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .chevron {
+      color: var(--text-muted);
+      width: 18px;
+      height: 18px;
+      transform: scaleX(-1); /* Points to left in RTL */
+    }
+
+    /* iOS/Android style toggle switch */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 48px;
+      height: 28px;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: var(--toggle-track);
+      transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      border-radius: 28px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 22px;
+      width: 22px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      border-radius: 50%;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+    }
+
+    input:checked + .slider {
+      background-color: var(--toggle-active);
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(20px);
+    }
+
+    /* Footer Info */
+    .app-footer {
+      text-align: center;
+      margin-top: 10px;
+      padding: 0 16px;
+    }
+
+    .cbb-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .cbb-badge svg {
+      width: 14px;
+      height: 14px;
+      color: var(--accent-red);
+    }
+
+    .version-info {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Home Indicator bar for modern phones */
+    .home-indicator {
+      width: 134px;
+      height: 5px;
+      background: #CBD5E1;
+      border-radius: 100px;
+      margin: 14px auto 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="mobile-frame">
+    <!-- Mobile Status Bar -->
+    <header class="status-bar">
+      <div class="status-time">09:41</div>
+      <div class="status-icons">
+        <span style="font-size: 11px; font-weight: 700; margin-left: 2px;">5G</span>
+        <!-- Cellular Signal -->
+        <svg width="17" height="11" viewBox="0 0 17 11" fill="none">
+          <rect y="8" width="3" height="3" rx="0.75" fill="currentColor"/>
+          <rect x="4.5" y="5.5" width="3" height="5.5" rx="0.75" fill="currentColor"/>
+          <rect x="9" y="3" width="3" height="8" rx="0.75" fill="currentColor"/>
+          <rect x="13.5" y="0" width="3" height="11" rx="0.75" fill="currentColor"/>
+        </svg>
+        <!-- Battery Icon -->
+        <svg width="22" height="11" viewBox="0 0 22 11" fill="none" style="margin-right: 4px;">
+          <rect x="0.5" y="0.5" width="18" height="10" rx="2.5" stroke="currentColor"/>
+          <rect x="2" y="2" width="13" height="7" rx="1.5" fill="currentColor"/>
+          <path d="M20 3.5V7.5" stroke="currentColor" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </header>
+
+    <!-- Navigation Header -->
+    <div class="app-header">
+      <h1 class="header-title">الإعدادات</h1>
+      <button class="header-btn" aria-label="الرجوع">
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Main Content Area -->
+    <main class="scroll-content">
+
+      <!-- Profile Summary Banner -->
+      <section class="user-card">
+        <div class="avatar">ع</div>
+        <div class="user-details">
+          <div class="user-name">علي عبدالله السادة</div>
+          <span class="user-tier">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+            </svg>
+            الحساب المميّز البلاتيني
+          </span>
+        </div>
+      </section>
+
+      <!-- 1. حساب (Account Group) -->
+      <section class="group-section">
+        <h2 class="group-title">الحساب</h2>
+        <div class="group-card">
+          <!-- Name Row -->
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="icon-box icon-red">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+              </div>
+              <div class="text-container">
+                <span class="row-title">الاسم الشخصي</span>
+                <span class="row-subtitle">علي عبدالله السادة</span>
+              </div>
+            </div>
+            <div class="row-action">
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Phone Row (+973 3600 1234) -->
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="icon-box icon-blue">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+              </div>
+              <div class="text-container">
+                <span class="row-title">رقم الهاتف</span>
+                <span class="row-subtitle value-label">+973 3600 1234</span>
+              </div>
+            </div>
+            <div class="row-action">
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Language Row -->
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="icon-box icon-amber">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="2" y1="12" x2="22" y2="12"></line>
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                </svg>
+              </div>
+              <div class="text-container">
+                <span class="row-title">لغة التطبيق</span>
+              </div>
+            </div>
+            <div class="row-action">
+              <span class="value-label" style="font-size: 13.5px; color: var(--accent-red); font-weight: 600;">العربية</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. الأمان (Security Group) -->
+      <section class="group-section">
+        <h2 class="group-title">الأمان والحماية</h2>
+        <div class="group-card">
+          <!-- Face ID Toggle -->
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="icon-box icon-purple">
+                <!-- Face ID Scanner SVG -->
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+                  <circle cx="9" cy="9" r="1"></circle>
+                  <circle cx="15" cy="9" r="1"></circle>
+                  <path d="M9 15c1 1 5 1 6 0"></path>
+                  <path d="M12 11v2"></path>
+                </svg>
+              </div>
+              <div class="text-container">
+                <span class="row-title">بصمة الوجه (Face ID)</span>
+                <span class="row-subtitle">تسجيل الدخول السريع وتأكيد العمليات</span>
+              </div>
+            </div>
+            <div class="row-action">
+              <label class="switch">
+                <input type="checkbox" checked aria-label="تفعيل بصمة الوجه">
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Two-step Login Toggle -->
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="icon-box icon-emerald">
+                <!-- Shield 2FA SVG -->
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  <path d="M9 12l2 2 4-4"></path>
+                </svg>
+              </div>
+              <div class="text-container">
+                <span class="row-title">التحقق بخطوتين</span>
+                <span class="row-subtitle">رمز أمان إضافي عبر الرسائل النصية</span>
+              </div>
+            </div>
+            <div class="row-action">
+              <label class="switch">
+                <input type="checkbox" checked aria-label="تفعيل التحقق بخطوتين">
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. الإشعارات (Notifications Group) -->
+      <section class="group-section">
+        <h2 class="group-title">الإشعارات والتنبيهات</h2>
+        <div class="group-card">
+          <!-- Transfers Toggle -->
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="icon-box icon-blue">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 3L21 7L17 11"></path>
+                  <path d="M3 13V11C3 8.79086 4.79086 7 7 7H21"></path>
+                  <path d="M7 21L3 17L7 13"></path>
+                  <path d="M21 11V13C21 15.2091 19.2091 17 17 17H3"></path>
+                </svg>
+              </div>
+              <div class="text-container">
+                <span class="row-title">الحوالات والمعاملات</span>
+                <span class="row-subtitle">إشعارات فورية لخدمات فوري وفوري بلس</span>
+              </div>
+            </div>
+            <div class="row-action">
+              <label class="switch">
+                <input type="checkbox" checked aria-label="تفعيل إشعارات الحوالات">
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Offers Toggle -->
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="icon-box icon-amber">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                </svg>
+              </div>
+              <div class="text-container">
+                <span class="row-title">العروض والخصومات</span>
+                <span class="row-subtitle">عروض حصرية وخصومات المتاجر في البحرين</span>
+              </div>
+            </div>
+            <div class="row-action">
+              <label class="switch">
+                <input type="checkbox" aria-label="تفعيل إشعارات العروض">
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Monthly Statements Toggle -->
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="icon-box icon-red">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
+                  <polyline points="10 9 9 9 8 9"></polyline>
+                </svg>
+              </div>
+              <div class="text-container">
+                <span class="row-title">كشوفات الحساب</span>
+                <span class="row-subtitle">تنبيه عند صدور كشف الحساب الإلكتروني</span>
+              </div>
+            </div>
+            <div class="row-action">
+              <label class="switch">
+                <input type="checkbox" checked aria-label="تفعيل إشعارات كشوفات الحساب">
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- App Info & CBB Regulatory Footer -->
+      <footer class="app-footer">
+        <div class="cbb-badge">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/>
+          </svg>
+          <span>مرخص من قبل مصرف البحرين المركزي كبنك تجزئة إسلامي تقليدي</span>
+        </div>
+        <div class="version-info">الإصدار 4.12.0 (Build 520)</div>
+      </footer>
+
+      <!-- Bottom home pill -->
+      <div class="home-indicator"></div>
+
+    </main>
+  </div>
+
+</body>
+</html>

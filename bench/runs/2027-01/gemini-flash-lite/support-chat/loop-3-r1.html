@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>خدمة العملاء - الدعم الفني</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --bg-chat: #f8fafc;
+      --bubble-agent: #ffffff;
+      --bubble-user: #e0f2fe;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      background-color: #0f172a;
+      color: var(--text-main);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    :lang(ar) {
+      letter-spacing: 0;
+      line-height: 1.7;
+    }
+
+    /* Phone Frame Container */
+    .phone-container {
+      width: 100%;
+      max-width: 412px;
+      height: 100%;
+      max-height: 860px;
+      background-color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    }
+
+    @media (min-width: 413px) {
+      .phone-container {
+        border-radius: 44px;
+        height: 88vh;
+        border: 10px solid #1e293b;
+      }
+    }
+
+    /* Chat Header */
+    .chat-header {
+      background: #ffffff;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border-bottom: 1px solid var(--border-color);
+      z-index: 10;
+    }
+
+    .back-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .agent-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 18px;
+    }
+
+    .agent-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .agent-name {
+      font-weight: 600;
+      font-size: 16px;
+      color: var(--text-main);
+    }
+
+    .agent-status {
+      font-size: 14px;
+      color: #16a34a;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background-color: #16a34a;
+      border-radius: 50%;
+    }
+
+    /* Chat Body */
+    .chat-body {
+      flex: 1;
+      background-color: var(--bg-chat);
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .date-divider {
+      text-align: center;
+      font-size: 14px;
+      color: var(--text-muted);
+      margin: 4px 0;
+    }
+
+    .message {
+      max-width: 82%;
+      padding: 12px 16px;
+      border-radius: 16px;
+      font-size: 15px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    }
+
+    .message.agent {
+      background-color: var(--bubble-agent);
+      color: var(--text-main);
+      align-self: flex-start;
+      border-start-start-radius: 4px;
+      border: 1px solid var(--border-color);
+    }
+
+    .message.user {
+      background-color: var(--bubble-user);
+      color: #0c4a6e;
+      align-self: flex-end;
+      border-start-end-radius: 4px;
+    }
+
+    .message-text {
+      word-break: break-word;
+    }
+
+    .message-time {
+      font-size: 14px;
+      color: var(--text-muted);
+      align-self: flex-end;
+      margin-top: 2px;
+    }
+
+    .message.user .message-time {
+      color: #0369a1;
+      opacity: 0.8;
+    }
+
+    /* Chat Footer / Input */
+    .chat-footer {
+      background: #ffffff;
+      padding: 14px 16px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .chat-input {
+      flex: 1;
+      background-color: #f1f5f9;
+      border: 1px solid var(--border-color);
+      border-radius: 24px;
+      padding: 10px 16px;
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      font-size: 15px;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .chat-input:placeholder-shown {
+      direction: rtl;
+    }
+
+    .chat-input:focus {
+      border-color: var(--primary);
+    }
+
+    .send-btn {
+      width: 42px;
+      height: 42px;
+      background-color: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s;
+      flex-shrink: 0;
+    }
+
+    .send-btn:hover {
+      background-color: var(--primary-dark);
+    }
+
+    .send-btn svg {
+      width: 20px;
+      height: 20px;
+      transform: scaleX(-1); /* Correct direction for RTL send icon */
+    }
+  </style>
+</head>
+<body>
+
+  <div class="phone-container">
+    <!-- Header -->
+    <header class="chat-header">
+      <button class="back-btn" aria-label="رجوع">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m9 18 6-6-6-6"/>
+        </svg>
+      </button>
+      <div class="agent-avatar">س</div>
+      <div class="agent-info">
+        <span class="agent-name">سارة</span>
+        <span class="agent-status">
+          <span class="status-dot"></span> متواجدة الآن
+        </span>
+      </div>
+    </header>
+
+    <!-- Chat Messages Body (6 Messages) -->
+    <div class="chat-body" role="log" aria-live="polite">
+      <div class="date-divider">اليوم</div>
+
+      <!-- Message 1: Customer -->
+      <div class="message user">
+        <div class="message-text">
+          السلام عليكم، عندي استفسار بخصوص تفعيل باقة <bdi dir="ltr">5G</bdi> الجديدة.
+        </div>
+        <span class="message-time">10:30 ص</span>
+      </div>
+
+      <!-- Message 2: Agent (Sara) -->
+      <div class="message agent">
+        <div class="message-text">
+          وعليكم السلام أهلاً بك! يسعدني مساعدتك. هل تقصد باقة الإنترنت المنزلية أو خط الموبايل؟
+        </div>
+        <span class="message-time">10:31 ص</span>
+      </div>
+
+      <!-- Message 3: Customer -->
+      <div class="message user">
+        <div class="message-text">
+          خط الموبايل، وطلبته كـ <bdi dir="ltr">eSIM</bdi> بس وصلني رقم الطلب <bdi dir="ltr">TX-48213</bdi> وما تفعل.
+        </div>
+        <span class="message-time">10:32 ص</span>
+      </div>
+
+      <!-- Message 4: Agent (Sara) -->
+      <div class="message agent">
+        <div class="message-text">
+          ولا تحاتين! الحين أتأكد من النظام. الطلب قيد المعالجة وراح يوصلك كود التفعيل خلال دقايق.
+        </div>
+        <span class="message-time">10:33 ص</span>
+      </div>
+
+      <!-- Message 5: Customer -->
+      <div class="message user">
+        <div class="message-text">
+          ممتاز، شكراً جزيلاً لسرعة تجاوبكم.
+        </div>
+        <span class="message-time">10:34 ص</span>
+      </div>
+
+      <!-- Message 6: Agent (Sara) -->
+      <div class="message agent">
+        <div class="message-text">
+          العفو، في خدمتكم دائماً! هل تحتاجين أي مساعدة ثانية؟
+        </div>
+        <span class="message-time">10:35 ص</span>
+      </div>
+    </div>
+
+    <!-- Footer Input Bar -->
+    <footer class="chat-footer">
+      <input type="text" class="chat-input" placeholder="اكتب رسالتك..." dir="ltr" aria-label="اكتب رسالتك">
+      <button class="send-btn" aria-label="إرسال الرسالة">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="22" y1="2" x2="11" y2="13"></line>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+        </svg>
+      </button>
+    </footer>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>حجز موعد - مركز الدوحة الطبي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0d9488;
+      --primary-dark: #0f766e;
+      --primary-light: #f0fdfa;
+      --text-main: #1f2937;
+      --text-muted: #6b7280;
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --border-color: #e2e8f0;
+      --radius-lg: 20px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    :lang(ar) {
+      --type-label-size: 14px;
+      --type-caption-size: 14px;
+      --type-body-size: 16px;
+      letter-spacing: 0;
+      text-transform: none;
+      font-style: normal;
+      line-height: 1.7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      background-color: #cbd5e1;
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    /* Phone Frame Container */
+    .phone-frame {
+      width: 100%;
+      max-width: 390px;
+      height: 844px;
+      background-color: var(--bg-page);
+      border-radius: 40px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 8px solid #1e293b;
+      position: relative;
+    }
+
+    /* Header */
+    .app-header {
+      background-color: var(--bg-card);
+      padding: 20px 20px 16px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .app-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .clinic-badge {
+      font-size: 12px;
+      background-color: var(--primary-light);
+      color: var(--primary);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-weight: 600;
+    }
+
+    /* Scrollable Content */
+    .app-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Doctor Card */
+    .doctor-card {
+      background-color: var(--bg-card);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      border: 1px solid var(--border-color);
+    }
+
+    .doctor-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background-color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .doctor-info h2 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .doctor-info p {
+      font-size: var(--type-caption-size);
+      color: var(--text-muted);
+    }
+
+    .doctor-info .fee {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--primary);
+      margin-top: 6px;
+    }
+
+    /* Section Title */
+    .section-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 12px;
+    }
+
+    /* Calendar Section */
+    .calendar-container {
+      background-color: var(--bg-card);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+
+    .calendar-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .calendar-nav h3 {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .nav-btn {
+      background: none;
+      border: 1px solid var(--border-color);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-main);
+      transition: background 0.2s;
+    }
+
+    .nav-btn:hover {
+      background-color: var(--bg-page);
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      text-align: center;
+    }
+
+    .calendar-day-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding-bottom: 8px;
+    }
+
+    .calendar-day {
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      border-radius: 50%;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.2s;
+    }
+
+    .calendar-day:hover:not(.empty) {
+      background-color: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .calendar-day.empty {
+      color: #cbd5e1;
+      pointer-events: none;
+    }
+
+    .calendar-day.today {
+      border: 2px solid var(--primary);
+      font-weight: 600;
+    }
+
+    .calendar-day.selected {
+      background-color: var(--primary);
+      color: white;
+      font-weight: 600;
+    }
+
+    /* Time Slots Section */
+    .slots-container {
+      background-color: var(--bg-card);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+
+    .slots-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .time-slot {
+      padding: 10px 0;
+      text-align: center;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 500;
+      background-color: var(--bg-card);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .time-slot:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .time-slot.selected {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: white;
+    }
+
+    /* Footer Action */
+    .app-footer {
+      background-color: var(--bg-card);
+      padding: 16px 20px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      width: 100%;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      text-align: center;
+      font-family: inherit;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-dark);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="phone-frame">
+    <!-- Header -->
+    <header class="app-header">
+      <h1 class="app-title">حجز موعد جديد</h1>
+      <span class="clinic-badge">قطر</span>
+    </header>
+
+    <!-- Content -->
+    <main class="app-content">
+      
+      <!-- Doctor Card -->
+      <div class="doctor-card">
+        <div class="doctor-avatar">
+          👨‍⚕️
+        </div>
+        <div class="doctor-info">
+          <h2>د. طلال الكواري</h2>
+          <p>استشاري أمراض القلب والباطنة</p>
+          <div class="fee"><bdi dir="ltr">350 QAR</bdi> / زيارة</div>
+        </div>
+      </div>
+
+      <!-- Calendar Section (Week starts on Saturday) -->
+      <div class="calendar-container">
+        <div class="calendar-nav">
+          <button class="nav-btn" aria-label="الشهر السابق">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+          <h3>مارس ٢٠٢٥</h3>
+          <button class="nav-btn" aria-label="الشهر التالي">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+        </div>
+
+        <div class="calendar-grid">
+          <!-- Days of the week starting on Saturday -->
+          <div class="calendar-day-name">سبت</div>
+          <div class="calendar-day-name">أحد</div>
+          <div class="calendar-day-name">إثنين</div>
+          <div class="calendar-day-name">ثلاثاء</div>
+          <div class="calendar-day-name">أربعاء</div>
+          <div class="calendar-day-name">خميس</div>
+          <div class="calendar-day-name">جمعة</div>
+
+          <!-- March 2025 Calendar Grid (Starts on Saturday 1st) -->
+          <div class="calendar-day">1</div>
+          <div class="calendar-day">2</div>
+          <div class="calendar-day">3</div>
+          <div class="calendar-day">4</div>
+          <div class="calendar-day">5</div>
+          <div class="calendar-day">6</div>
+          <div class="calendar-day">7</div>
+
+          <div class="calendar-day">8</div>
+          <div class="calendar-day">9</div>
+          <div class="calendar-day">10</div>
+          <div class="calendar-day">11</div>
+          <div class="calendar-day">12</div>
+          <div class="calendar-day">13</div>
+          <div class="calendar-day">14</div>
+
+          <div class="calendar-day today selected">15</div>
+          <div class="calendar-day">16</div>
+          <div class="calendar-day">17</div>
+          <div class="calendar-day">18</div>
+          <div class="calendar-day">19</div>
+          <div class="calendar-day">20</div>
+          <div class="calendar-day">21</div>
+
+          <div class="calendar-day">22</div>
+          <div class="calendar-day">23</div>
+          <div class="calendar-day">24</div>
+          <div class="calendar-day">25</div>
+          <div class="calendar-day">26</div>
+          <div class="calendar-day">27</div>
+          <div class="calendar-day">28</div>
+
+          <div class="calendar-day">29</div>
+          <div class="calendar-day">30</div>
+          <div class="calendar-day">31</div>
+          <div class="calendar-day empty"></div>
+          <div class="calendar-day empty"></div>
+          <div class="calendar-day empty"></div>
+          <div class="calendar-day empty"></div>
+        </div>
+      </div>
+
+      <!-- Time Slots Section (09:00 to 12:00 every 30 mins) -->
+      <div class="slots-container">
+        <h4 class="section-title">الأوقات المتاحة</h4>
+        <div class="slots-grid">
+          <div class="time-slot"><bdi dir="ltr">09:00 ص</bdi></div>
+          <div class="time-slot"><bdi dir="ltr">09:30 ص</bdi></div>
+          <div class="time-slot selected"><bdi dir="ltr">10:00 ص</bdi></div>
+          <div class="time-slot"><bdi dir="ltr">10:30 ص</bdi></div>
+          <div class="time-slot"><bdi dir="ltr">11:00 ص</bdi></div>
+          <div class="time-slot"><bdi dir="ltr">11:30 ص</bdi></div>
+          <div class="time-slot"><bdi dir="ltr">12:00 م</bdi></div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Footer Action -->
+    <footer class="app-footer">
+      <button class="btn-primary">تأكيد الحجز</button>
+    </footer>
+  </div>
+
+</body>
+</html>

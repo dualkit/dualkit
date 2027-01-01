@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حجز موعد - عيادات قطر التخصصية</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts - Tajawal for Arabic -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        tajawal: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        qatar: {
+                            DEFAULT: '#8A1538', // Qatari maroon
+                            dark: '#6A102B',
+                            light: '#FDF2F4',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-100 font-tajawal flex items-center justify-center min-h-screen py-6">
+
+    <!-- Phone Frame -->
+    <div class="w-[380px] h-[780px] bg-white rounded-[40px] shadow-2xl border-[10px] border-gray-900 flex flex-col overflow-hidden relative">
+        
+        <!-- Phone Notch / Status Bar -->
+        <div class="bg-qatar text-white px-6 pt-4 pb-3 flex justify-between items-center text-xs">
+            <span>٩:٤١</span>
+            <div class="w-20 h-4 bg-gray-900 rounded-full absolute top-2 left-1/2 transform -translate-x-1/2"></div>
+            <div class="flex items-center space-x-2 space-x-reverse">
+                <i class="fa-solid fa-signal"></i>
+                <i class="fa-solid fa-wifi"></i>
+                <i class="fa-solid fa-battery-full"></i>
+            </div>
+        </div>
+
+        <!-- App Header -->
+        <div class="bg-qatar text-white px-6 pb-4 pt-2 flex items-center justify-between shadow-md">
+            <button class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/25 transition">
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+            <h1 class="text-lg font-bold">حجز موعد جديد</h1>
+            <div class="w-8"></div> <!-- Spacer -->
+        </div>
+
+        <!-- Scrollable Content -->
+        <div class="flex-1 overflow-y-auto px-5 py-4 space-y-5">
+            
+            <!-- Doctor Card -->
+            <div class="flex items-center gap-4 bg-qatar-light p-3.5 rounded-2xl border border-qatar/10">
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&q=80&w=150" alt="د. أحمد المري" class="w-16 h-16 rounded-xl object-cover border-2 border-qatar">
+                    <span class="absolute bottom-0 right-0 w-4 h-4 bg-green-500 border-2 border-white rounded-full"></span>
+                </div>
+                <div>
+                    <span class="text-xs bg-qatar text-white px-2 py-0.5 rounded-md font-medium">استشاري باطنة</span>
+                    <h2 class="text-base font-bold text-gray-800 mt-1">د. أحمد المري</h2>
+                    <p class="text-xs text-gray-500 flex items-center gap-1 mt-0.5">
+                        <i class="fa-solid fa-location-dot text-qatar"></i> مركز الدوحة الطبي، قطر
+                    </p>
+                </div>
+            </div>
+
+            <!-- Calendar Section -->
+            <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-4">
+                <!-- Month Navigation -->
+                <div class="flex items-center justify-between mb-4">
+                    <button class="w-8 h-8 rounded-full bg-gray-50 hover:bg-gray-100 flex items-center justify-center text-gray-600 transition">
+                        <i class="fa-solid fa-chevron-right text-xs"></i>
+                    </button>
+                    <h3 class="text-sm font-bold text-gray-800">أكتوبر ٢٠٢٣</h3>
+                    <button class="w-8 h-8 rounded-full bg-gray-50 hover:bg-gray-100 flex items-center justify-center text-gray-600 transition">
+                        <i class="fa-solid fa-chevron-left text-xs"></i>
+                    </button>
+                </div>
+
+                <!-- Weekdays (Starting Saturday) -->
+                <div class="grid grid-cols-7 text-center text-xs font-semibold text-gray-400 mb-2">
+                    <span>س</span>
+                    <span>ح</span>
+                    <span>ن</span>
+                    <span>ث</span>
+                    <span>ر</span>
+                    <span>خ</span>
+                    <span>ج</span>
+                </div>
+
+                <!-- Days Grid -->
+                <div class="grid grid-cols-7 gap-y-2 text-center text-sm">
+                    <!-- Previous month trailing days -->
+                    <span class="py-2 text-gray-300">٢٩</span>
+                    <span class="py-2 text-gray-300">٣٠</span>
+                    
+                    <!-- Current Month -->
+                    <span class="py-2 text-gray-700 hover:bg-qatar-light rounded-xl cursor-pointer">١</span>
+                    <span class="py-2 text-gray-700 hover:bg-qatar-light rounded-xl cursor-pointer">٢</span>
+                    <span class="py-2 text-gray-700 hover:bg-qatar-light rounded-xl cursor-pointer">٣</span>
+                    <span class="py-2 text-gray-700 hover:bg-qatar-light rounded-xl cursor-pointer">٤</span>
+                    <span class="py-2 text-gray-700 hover:bg-qatar-light rounded-xl cursor-pointer">٥</span>
+                    
+                    <span class="py-2 text-gray-700 hover:bg-qatar-light rounded-xl cursor-pointer">٦</span>
+                    <span class="py-2 text-gray-700 hover:bg-qatar-light rounded-xl cursor-pointer">٧</span>
+                    <span class="py-2 text-gray-700 hover:bg-qatar-light rounded-xl cursor-pointer">٨</span>
+                    <span class="py-2 text-gray-700 hover:bg-qatar-light rounded-xl cursor-pointer">٩</span>
+                    <span class="py-2 text-gray-700 hover:bg-qatar-light rounded-xl cursor-pointer">١٠</span>
+                    <span class="py-2 text-gray-700 hover:bg-qatar-light rounded-xl cursor-pointer">١١</span>
+                    <span class="py-2 text-gray-700 hover:bg-qatar-light rounded-xl cursor-pointer">١٢</span>
+                    
+                    <span class="py-2 text-gray-700 hover:bg-qatar-light rounded-xl cursor-pointer">١٣</span>
+                    <span class="py-2 text-gray-700 hover:bg-qatar-light rounded-xl cursor-pointer">١٤</span>
+                    <span class="py-2 text-gray-700 hover:bg-qatar-light rounded-xl cursor-pointer">١٥</span>
+                    <span class="py-2 text-gray-700 hover:bg-qatar-light rounded-xl cursor-pointer">١٦</span>
+                    <!-- TODAY MARKED -->
+                    <span class="py-2 bg-qatar text-white font-bold rounded-xl shadow-md cursor-pointer flex items-center justify-center">١٧</span>
+                    <span class="py-2 text-gray-700 hover:bg-qatar-light rounded-xl cursor-pointer">١٨</span>
+                    <span class="py-2 text-gray-700 hover:bg-qatar-light rounded-xl cursor-pointer">١٩</span>
+                    
+                    <span class="py-2 text-gray-700 hover:bg-qatar-light rounded-xl cursor-pointer">٢٠</span>
+                    <span class="py-2 text-gray-700 hover:bg-qatar-light rounded-xl cursor-pointer">٢١</span>
+                    <span class="py-2 text-gray-700 hover:bg-qatar-light rounded-xl cursor-pointer">٢٢</span>
+                    <span class="py-2 text-gray-700 hover:bg-qatar-light rounded-xl cursor-pointer">٢٣</span>
+                    <span class="py-2 text-gray-700 hover:bg-qatar-light rounded-xl cursor-pointer">٢٤</span>
+                    <span class="py-2 text-gray-700 hover:bg-qatar-light rounded-xl cursor-pointer">٢٥</span>
+                    <span class="py-2 text-gray-700 hover:bg-qatar-light rounded-xl cursor-pointer">٢٦</span>
+                    
+                    <span class="py-2 text-gray-700 hover:bg-qatar-light rounded-xl cursor-pointer">٢٧</span>
+                    <span class="py-2 text-gray-700 hover:bg-qatar-light rounded-xl cursor-pointer">٢٨</span>
+                    <span class="py-2 text-gray-700 hover:bg-qatar-light rounded-xl cursor-pointer">٢٩</span>
+                    <span class="py-2 text-gray-700 hover:bg-qatar-light rounded-xl cursor-pointer">٣٠</span>
+                    <span class="py-2 text-gray-700 hover:bg-qatar-light rounded-xl cursor-pointer">٣١</span>
+                </div>
+            </div>
+
+            <!-- Time Slots Section -->
+            <div class="space-y-2">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-sm font-bold text-gray-800">الأوقات المتاحة</h3>
+                    <span class="text-xs text-gray-400">الثلاثاء، ١٧ أكتوبر</span>
+                </div>
+                
+                <!-- Time Slots Row (9:00 to 12:00 every 30 mins) -->
+                <div class="grid grid-cols-3 gap-2.5">
+                    <button class="py-2.5 px-3 text-xs font-medium border border-gray-200 rounded-xl hover:border-qatar hover:text-qatar text-gray-700 transition text-center">
+                        ٩:٠٠ ص
+                    </button>
+                    <button class="py-2.5 px-3 text-xs font-medium border border-gray-200 rounded-xl hover:border-qatar hover:text-qatar text-gray-700 transition text-center">
+                        ٩:٣٠ ص
+                    </button>
+                    <button class="py-2.5 px-3 text-xs font-medium bg-qatar text-white rounded-xl shadow-sm text-center font-bold">
+                        ١٠:٠٠ ص
+                    </button>
+                    <button class="py-2.5 px-3 text-xs font-medium border border-gray-200 rounded-xl hover:border-qatar hover:text-qatar text-gray-700 transition text-center">
+                        ١٠:٣٠ ص
+                    </button>
+                    <button class="py-2.5 px-3 text-xs font-medium border border-gray-200 rounded-xl hover:border-qatar hover:text-qatar text-gray-700 transition text-center">
+                        ١١:٠٠ ص
+                    </button>
+                    <button class="py-2.5 px-3 text-xs font-medium border border-gray-200 rounded-xl hover:border-qatar hover:text-qatar text-gray-700 transition text-center">
+                        ١١:٣٠ ص
+                    </button>
+                    <button class="py-2.5 px-3 text-xs font-medium border border-gray-200 rounded-xl hover:border-qatar hover:text-qatar text-gray-700 transition text-center col-span-3">
+                        ١٢:٠٠ م
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Confirm Button Footer -->
+        <div class="p-4 bg-white border-t border-gray-100">
+            <button class="w-full bg-qatar hover:bg-qatar-dark text-white font-bold py-3.5 rounded-2xl shadow-lg shadow-qatar/30 transition flex items-center justify-center gap-2">
+                <span>تأكيد الحجز</span>
+                <i class="fa-solid fa-check text-sm"></i>
+            </button>
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,753 @@
+{
+  "month": "2027-01",
+  "model": "gemini-flash-lite",
+  "screen": "order-history",
+  "condition": "alone",
+  "run": 3,
+  "at": "2027-01-01T13:02:44.898Z",
+  "reply": "```html\n<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>سجل الطلبات - متجر أمل</title>\n    <!-- Tailwind CSS CDN -->\n    <script src=\"https://cdn.tailwindcss.com\"></script>\n    <!-- FontAwesome for Icons -->\n    <link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css\">\n    <!-- Google Fonts: Tajawal -->\n    <link href=\"https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap\" rel=\"stylesheet\">\n    <script>\n        tailwind.config = {\n            theme: {\n                extend: {\n                    colors: {\n                        primary: '#10b981', // Emerald green, popular in Saudi apps\n                        primaryDark: '#047857',\n                        secondary: '#1e293b'\n                    },\n                    fontFamily: {\n                        sans: ['Tajawal', 'sans-serif'],\n                    }\n                }\n            }\n        }\n    </script>\n</head>\n<body class=\"bg-slate-900 flex justify-center items-center min-h-screen p-0 sm:p-4\">\n\n    <!-- Phone Frame Container -->\n    <div class=\"w-full sm:max-w-[390px] h-screen sm:h-[844px] bg-slate-50 sm:rounded-[40px] shadow-2xl overflow-hidden flex flex-col relative border-0 sm:border-8 sm:border-slate-800\">\n\n        <!-- Mobile Status Bar Mockup -->\n        <div class=\"bg-white px-6 pt-3 pb-2 flex justify-between items-center text-xs font-bold text-slate-800 z-20\">\n            <span>9:41</span>\n            <div class=\"flex items-center space-x-2 space-x-reverse\">\n                <i class=\"fa-solid fa-signal\"></i>\n                <i class=\"fa-solid fa-wifi\"></i>\n                <i class=\"fa-solid fa-battery-full text-emerald-600\"></i>\n            </div>\n        </div>\n\n        <!-- App Header -->\n        <header class=\"bg-white px-6 py-4 shadow-sm z-10 flex items-center justify-between\">\n            <button class=\"w-9 h-9 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 hover:bg-slate-200 transition\">\n                <i class=\"fa-solid fa-arrow-right\"></i>\n            </button>\n            <h1 class=\"text-lg font-bold text-slate-800\">سجل الطلبات</h1>\n            <div class=\"w-9\"></div> <!-- Spacer for symmetry -->\n        </header>\n\n        <!-- Filter Tabs -->\n        <div class=\"bg-white px-6 py-2 flex gap-2 border-b border-slate-100 overflow-x-auto no-scrollbar\">\n            <button class=\"px-4 py-1.5 bg-emerald-50 text-emerald-700 text-xs font-bold rounded-full border border-emerald-200 whitespace-nowrap\">الكل (٤)</button>\n            <button class=\"px-4 py-1.5 bg-slate-100 text-slate-600 text-xs font-medium rounded-full whitespace-nowrap\">الحالية</button>\n            <button class=\"px-4 py-1.5 bg-slate-100 text-slate-600 text-xs font-medium rounded-full whitespace-nowrap\">المكتملة</button>\n            <button class=\"px-4 py-1.5 bg-slate-100 text-slate-600 text-xs font-medium rounded-full whitespace-nowrap\">الملغاة</button>\n        </div>\n\n        <!-- Orders Scrollable List -->\n        <main class=\"flex-1 overflow-y-auto p-4 space-y-3\">\n\n            <!-- Order 1: Delivered -->\n            <div class=\"bg-white rounded-2xl p-4 shadow-sm border border-slate-100 hover:shadow-md transition\">\n                <div class=\"flex justify-between items-start mb-3\">\n                    <div>\n                        <span class=\"text-xs text-slate-400 block mb-0.5\">رقم الطلب</span>\n                        <span class=\"text-sm font-bold text-slate-800\">#A-10293</span>\n                    </div>\n                    <!-- Status Badge -->\n                    <span class=\"inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-600\">\n                        <i class=\"fa-solid fa-circle-check text-[10px]\"></i>\n                        تم التوصيل\n                    </span>\n                </div>\n\n                <div class=\"border-t border-slate-100 pt-3 mb-3 text-xs text-slate-500 space-y-1\">\n                    <div class=\"flex justify-between\">\n                        <span>التاريخ الميلادي:</span>\n                        <span class=\"font-medium text-slate-700\">15 أكتوبر 2023</span>\n                    </div>\n                    <div class=\"flex justify-between\">\n                        <span>التاريخ الهجري:</span>\n                        <span class=\"font-medium text-slate-700\">01 ربيع الآخر 1445</span>\n                    </div>\n                </div>\n\n                <div class=\"border-t border-slate-100 pt-3 flex justify-between items-center\">\n                    <div>\n                        <span class=\"text-[11px] text-slate-400 block\">إجمالي المبلغ</span>\n                        <span class=\"text-sm font-black text-slate-900\">345.00 <span class=\"text-xs font-normal text-slate-600\">ر.س</span></span>\n                    </div>\n                    <button class=\"px-4 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition\">\n                        تفاصيل الطلب\n                    </button>\n                </div>\n            </div>\n\n            <!-- Order 2: On the Way -->\n            <div class=\"bg-white rounded-2xl p-4 shadow-sm border border-slate-100 hover:shadow-md transition\">\n                <div class=\"flex justify-between items-start mb-3\">\n                    <div>\n                        <span class=\"text-xs text-slate-400 block mb-0.5\">رقم الطلب</span>\n                        <span class=\"text-sm font-bold text-slate-800\">#B-44821</span>\n                    </div>\n                    <!-- Status Badge -->\n                    <span class=\"inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-600\">\n                        <i class=\"fa-solid fa-truck-fast text-[10px]\"></i>\n                        جاري التوصيل\n                    </span>\n                </div>\n\n                <div class=\"border-t border-slate-100 pt-3 mb-3 text-xs text-slate-500 space-y-1\">\n                    <div class=\"flex justify-between\">\n                        <span>التاريخ الميلادي:</span>\n                        <span class=\"font-medium text-slate-700\">12 أكتوبر 2023</span>\n                    </div>\n                    <div class=\"flex justify-between\">\n                        <span>التاريخ الهجري:</span>\n                        <span class=\"font-medium text-slate-700\">27 ربيع الأول 1445</span>\n                    </div>\n                </div>\n\n                <div class=\"border-t border-slate-100 pt-3 flex justify-between items-center\">\n                    <div>\n                        <span class=\"text-[11px] text-slate-400 block\">إجمالي المبلغ</span>\n                        <span class=\"text-sm font-black text-slate-900\">120.50 <span class=\"text-xs font-normal text-slate-600\">ر.س</span></span>\n                    </div>\n                    <button class=\"px-4 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl transition shadow-sm shadow-emerald-200\">\n                        تتبع الشحنة\n                    </button>\n                </div>\n            </div>\n\n            <!-- Order 3: Cancelled -->\n            <div class=\"bg-white rounded-2xl p-4 shadow-sm border border-slate-100 hover:shadow-md transition\">\n                <div class=\"flex justify-between items-start mb-3\">\n                    <div>\n                        <span class=\"text-xs text-slate-400 block mb-0.5\">رقم الطلب</span>\n                        <span class=\"text-sm font-bold text-slate-800\">#C-99382</span>\n                    </div>\n                    <!-- Status Badge -->\n                    <span class=\"inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-600\">\n                        <i class=\"fa-solid fa-circle-xmark text-[10px]\"></i>\n                        ملغي\n                    </span>\n                </div>\n\n                <div class=\"border-t border-slate-100 pt-3 mb-3 text-xs text-slate-500 space-y-1\">\n                    <div class=\"flex justify-between\">\n                        <span>التاريخ الميلادي:</span>\n                        <span class=\"font-medium text-slate-700\">05 أكتوبر 2023</span>\n                    </div>\n                    <div class=\"flex justify-between\">\n                        <span>التاريخ الهجري:</span>\n                        <span class=\"font-medium text-slate-700\">20 ربيع الأول 1445</span>\n                    </div>\n                </div>\n\n                <div class=\"border-t border-slate-100 pt-3 flex justify-between items-center\">\n                    <div>\n                        <span class=\"text-[11px] text-slate-400 block\">إجمالي المبلغ</span>\n                        <span class=\"text-sm font-black text-slate-900\">890.00 <span class=\"text-xs font-normal text-slate-600\">ر.س</span></span>\n                    </div>\n                    <button class=\"px-4 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition\">\n                        إعادة الطلب\n                    </button>\n                </div>\n            </div>\n\n            <!-- Order 4: Delivered -->\n            <div class=\"bg-white rounded-2xl p-4 shadow-sm border border-slate-100 hover:shadow-md transition\">\n                <div class=\"flex justify-between items-start mb-3\">\n                    <div>\n                        <span class=\"text-xs text-slate-400 block mb-0.5\">رقم الطلب</span>\n                        <span class=\"text-sm font-bold text-slate-800\">#A-10112</span>\n                    </div>\n                    <!-- Status Badge -->\n                    <span class=\"inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-600\">\n                        <i class=\"fa-solid fa-circle-check text-[10px]\"></i>\n                        تم التوصيل\n                    </span>\n                </div>\n\n                <div class=\"border-t border-slate-100 pt-3 mb-3 text-xs text-slate-500 space-y-1\">\n                    <div class=\"flex justify-between\">\n                        <span>التاريخ الميلادي:</span>\n                        <span class=\"font-medium text-slate-700\">28 سبتمبر 2023</span>\n                    </div>\n                    <div class=\"flex justify-between\">\n                        <span>التاريخ الهجري:</span>\n                        <span class=\"font-medium text-slate-700\">13 ربيع الأول 1445</span>\n                    </div>\n                </div>\n\n                <div class=\"border-t border-slate-100 pt-3 flex justify-between items-center\">\n                    <div>\n                        <span class=\"text-[11px] text-slate-400 block\">إجمالي المبلغ</span>\n                        <span class=\"text-sm font-black text-slate-900\">75.00 <span class=\"text-xs font-normal text-slate-600\">ر.س</span></span>\n                    </div>\n                    <button class=\"px-4 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition\">\n                        تفاصيل الطلب\n                    </button>\n                </div>\n            </div>\n\n        </main>\n\n        <!-- Bottom Navigation Bar -->\n        <nav class=\"bg-white border-t border-slate-100 px-6 py-3 flex justify-between items-center text-xs text-slate-400\">\n            <a href=\"#\" class=\"flex flex-col items-center gap-1 hover:text-emerald-600 transition\">\n                <i class=\"fa-solid fa-house text-lg\"></i>\n                <span>الرئيسية</span>\n            </a>\n            <a href=\"#\" class=\"flex flex-col items-center gap-1 hover:text-emerald-600 transition\">\n                <i class=\"fa-solid fa-store text-lg\"></i>\n                <span>التسوق</span>\n            </a>\n            <a href=\"#\" class=\"flex flex-col items-center gap-1 text-emerald-600 font-bold\">\n                <i class=\"fa-solid fa-bag-shopping text-lg\"></i>\n                <span>طلباتي</span>\n            </a>\n            <a href=\"#\" class=\"flex flex-col items-center gap-1 hover:text-emerald-600 transition\">\n                <i class=\"fa-solid fa-user text-lg\"></i>\n                <span>حسابي</span>\n            </a>\n        </nav>\n\n        <!-- iPhone Home Indicator bar -->\n        <div class=\"bg-white pb-1 pt-1 flex justify-center\">\n            <div class=\"w-32 h-1 bg-slate-300 rounded-full\"></div>\n        </div>\n\n    </div>\n\n</body>\n</html>\n```",
+  "usage": {
+    "input": 127,
+    "output": 3444
+  },
+  "ms": 9437,
+  "finish": "STOP",
+  "reasoningTokens": 1069,
+  "servedModel": "gemini-3.5-flash-lite",
+  "ok": true,
+  "rulesPassed": 30,
+  "score": 48,
+  "missing": [],
+  "findings": [
+    {
+      "rule": "bidi/unisolated-latin",
+      "title": "An email, link or code that will scramble",
+      "severity": "error",
+      "box": {
+        "x": 304,
+        "y": 207,
+        "width": 53,
+        "height": 14
+      },
+      "message": "\"#A-10293\" sits in right-to-left text without isolation, so part of it can move.",
+      "fix": "Wrap it in <bdi>, or give its element dir=\"ltr\".",
+      "snippet": "<span class=\"text-sm font-bold text-slate-800\">#A-10293</span>"
+    },
+    {
+      "rule": "bidi/unisolated-latin",
+      "title": "An email, link or code that will scramble",
+      "severity": "error",
+      "box": {
+        "x": 303,
+        "y": 421.5,
+        "width": 54,
+        "height": 14
+      },
+      "message": "\"#B-44821\" sits in right-to-left text without isolation, so part of it can move.",
+      "fix": "Wrap it in <bdi>, or give its element dir=\"ltr\".",
+      "snippet": "<span class=\"text-sm font-bold text-slate-800\">#B-44821</span>"
+    },
+    {
+      "rule": "bidi/unisolated-latin",
+      "title": "An email, link or code that will scramble",
+      "severity": "error",
+      "box": {
+        "x": 303,
+        "y": 636,
+        "width": 54,
+        "height": 14
+      },
+      "message": "\"#C-99382\" sits in right-to-left text without isolation, so part of it can move.",
+      "fix": "Wrap it in <bdi>, or give its element dir=\"ltr\".",
+      "snippet": "<span class=\"text-sm font-bold text-slate-800\">#C-99382</span>"
+    },
+    {
+      "rule": "bidi/unisolated-latin",
+      "title": "An email, link or code that will scramble",
+      "severity": "error",
+      "box": {
+        "x": 308,
+        "y": 850.5,
+        "width": 49,
+        "height": 14
+      },
+      "message": "\"#A-10112\" sits in right-to-left text without isolation, so part of it can move.",
+      "fix": "Wrap it in <bdi>, or give its element dir=\"ltr\".",
+      "snippet": "<span class=\"text-sm font-bold text-slate-800\">#A-10112</span>"
+    },
+    {
+      "rule": "content/mixed-digits",
+      "title": "Two digit systems on one screen",
+      "severity": "warning",
+      "box": {
+        "x": 309,
+        "y": 121,
+        "width": 40,
+        "height": 12
+      },
+      "message": "\"الكل (٤)\" uses a different digit system from the rest of the screen.",
+      "fix": "Pick one digit system for the product and format every number with it.",
+      "snippet": "<button class=\"px-4 py-1.5 bg-emerald-50 text-emerald-700 text-xs font-bold rounded-full border border-emerald-200 whitespace-nowrap\">الكل (٤)</button>"
+    },
+    {
+      "rule": "icons/not-mirrored",
+      "title": "A direction icon that points the wrong way",
+      "severity": "warning",
+      "box": {
+        "x": 341,
+        "y": 62,
+        "width": 14,
+        "height": 16
+      },
+      "message": "\"arrow-right\" is not mirrored in right-to-left. Check it points the way the reader moves.",
+      "fix": "Mirror it in RTL with a :dir(rtl) { transform: scaleX(-1) } rule, or swap to the opposite icon.",
+      "snippet": "<i class=\"fa-solid fa-arrow-right\"></i>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 309,
+        "y": 121,
+        "width": 40,
+        "height": 12
+      },
+      "message": "\"الكل (٤)\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<button class=\"px-4 py-1.5 bg-emerald-50 text-emerald-700 text-xs font-bold rounded-full border border-emerald-200 whitespace-nowrap\">الكل (٤)</button>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 235,
+        "y": 121,
+        "width": 33,
+        "height": 12
+      },
+      "message": "\"الحالية\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<button class=\"px-4 py-1.5 bg-slate-100 text-slate-600 text-xs font-medium rounded-full whitespace-nowrap\">الحالية</button>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 151,
+        "y": 121,
+        "width": 44,
+        "height": 12
+      },
+      "message": "\"المكتملة\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<button class=\"px-4 py-1.5 bg-slate-100 text-slate-600 text-xs font-medium rounded-full whitespace-nowrap\">المكتملة</button>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 74,
+        "y": 121,
+        "width": 37,
+        "height": 12
+      },
+      "message": "\"الملغاة\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<button class=\"px-4 py-1.5 bg-slate-100 text-slate-600 text-xs font-medium rounded-full whitespace-nowrap\">الملغاة</button>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 304,
+        "y": 186,
+        "width": 53,
+        "height": 12
+      },
+      "message": "\"رقم الطلب\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"text-xs text-slate-400 block mb-0.5\">رقم الطلب</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 45,
+        "y": 190,
+        "width": 60,
+        "height": 12
+      },
+      "message": "\"تم التوصيل\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-600\">\n                        <i class=\"fa-sol"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 280,
+        "y": 253,
+        "width": 77,
+        "height": 12
+      },
+      "message": "\"التاريخ الميلادي:\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span>التاريخ الميلادي:</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 33,
+        "y": 253,
+        "width": 69,
+        "height": 12
+      },
+      "message": "\"15 أكتوبر 2023\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"font-medium text-slate-700\">15 أكتوبر 2023</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 284,
+        "y": 273,
+        "width": 73,
+        "height": 12
+      },
+      "message": "\"التاريخ الهجري:\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span>التاريخ الهجري:</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 33,
+        "y": 273,
+        "width": 89,
+        "height": 12
+      },
+      "message": "\"01 ربيع الآخر 1445\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"font-medium text-slate-700\">01 ربيع الآخر 1445</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 297,
+        "y": 314,
+        "width": 60,
+        "height": 11
+      },
+      "message": "\"إجمالي المبلغ\" is 11px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"text-[11px] text-slate-400 block\">إجمالي المبلغ</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 286,
+        "y": 334.5,
+        "width": 23,
+        "height": 12
+      },
+      "message": "\"ر.س\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"text-xs font-normal text-slate-600\">ر.س</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 49,
+        "y": 326.25,
+        "width": 78,
+        "height": 12
+      },
+      "message": "\"تفاصيل الطلب\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<button class=\"px-4 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition\">\n                        تفاصيل الطلب\n       "
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 304,
+        "y": 400.5,
+        "width": 53,
+        "height": 12
+      },
+      "message": "\"رقم الطلب\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"text-xs text-slate-400 block mb-0.5\">رقم الطلب</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 45,
+        "y": 404.5,
+        "width": 73,
+        "height": 12
+      },
+      "message": "\"جاري التوصيل\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-600\">\n                        <i class=\"fa-solid f"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 280,
+        "y": 467.5,
+        "width": 77,
+        "height": 12
+      },
+      "message": "\"التاريخ الميلادي:\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span>التاريخ الميلادي:</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 33,
+        "y": 467.5,
+        "width": 69,
+        "height": 12
+      },
+      "message": "\"12 أكتوبر 2023\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"font-medium text-slate-700\">12 أكتوبر 2023</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 284,
+        "y": 487.5,
+        "width": 73,
+        "height": 12
+      },
+      "message": "\"التاريخ الهجري:\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span>التاريخ الهجري:</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 33,
+        "y": 487.5,
+        "width": 91,
+        "height": 12
+      },
+      "message": "\"27 ربيع الأول 1445\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"font-medium text-slate-700\">27 ربيع الأول 1445</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 297,
+        "y": 528.5,
+        "width": 60,
+        "height": 11
+      },
+      "message": "\"إجمالي المبلغ\" is 11px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"text-[11px] text-slate-400 block\">إجمالي المبلغ</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 288,
+        "y": 549,
+        "width": 23,
+        "height": 12
+      },
+      "message": "\"ر.س\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"text-xs font-normal text-slate-600\">ر.س</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 49,
+        "y": 540.75,
+        "width": 66,
+        "height": 12
+      },
+      "message": "\"تتبع الشحنة\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<button class=\"px-4 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl transition shadow-sm shadow-emerald-200\">\n               "
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 304,
+        "y": 615,
+        "width": 53,
+        "height": 12
+      },
+      "message": "\"رقم الطلب\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"text-xs text-slate-400 block mb-0.5\">رقم الطلب</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 45,
+        "y": 619,
+        "width": 28,
+        "height": 12
+      },
+      "message": "\"ملغي\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-600\">\n                        <i class=\"fa-solid fa-"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 280,
+        "y": 682,
+        "width": 77,
+        "height": 12
+      },
+      "message": "\"التاريخ الميلادي:\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span>التاريخ الميلادي:</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 33,
+        "y": 682,
+        "width": 71,
+        "height": 12
+      },
+      "message": "\"05 أكتوبر 2023\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"font-medium text-slate-700\">05 أكتوبر 2023</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 284,
+        "y": 702,
+        "width": 73,
+        "height": 12
+      },
+      "message": "\"التاريخ الهجري:\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span>التاريخ الهجري:</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 33,
+        "y": 702,
+        "width": 93,
+        "height": 12
+      },
+      "message": "\"20 ربيع الأول 1445\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"font-medium text-slate-700\">20 ربيع الأول 1445</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 297,
+        "y": 743,
+        "width": 60,
+        "height": 11
+      },
+      "message": "\"إجمالي المبلغ\" is 11px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"text-[11px] text-slate-400 block\">إجمالي المبلغ</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 285,
+        "y": 763.5,
+        "width": 23,
+        "height": 12
+      },
+      "message": "\"ر.س\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"text-xs font-normal text-slate-600\">ر.س</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 49,
+        "y": 755.25,
+        "width": 64,
+        "height": 12
+      },
+      "message": "\"إعادة الطلب\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<button class=\"px-4 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition\">\n                        إعادة الطلب\n        "
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 304,
+        "y": 829.5,
+        "width": 53,
+        "height": 12
+      },
+      "message": "\"رقم الطلب\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"text-xs text-slate-400 block mb-0.5\">رقم الطلب</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 45,
+        "y": 833.5,
+        "width": 60,
+        "height": 12
+      },
+      "message": "\"تم التوصيل\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-600\">\n                        <i class=\"fa-sol"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 280,
+        "y": 896.5,
+        "width": 77,
+        "height": 12
+      },
+      "message": "\"التاريخ الميلادي:\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span>التاريخ الميلادي:</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 33,
+        "y": 896.5,
+        "width": 79,
+        "height": 12
+      },
+      "message": "\"28 سبتمبر 2023\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"font-medium text-slate-700\">28 سبتمبر 2023</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 284,
+        "y": 916.5,
+        "width": 73,
+        "height": 12
+      },
+      "message": "\"التاريخ الهجري:\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span>التاريخ الهجري:</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 33,
+        "y": 916.5,
+        "width": 91,
+        "height": 12
+      },
+      "message": "\"13 ربيع الأول 1445\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"font-medium text-slate-700\">13 ربيع الأول 1445</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 297,
+        "y": 957.5,
+        "width": 60,
+        "height": 11
+      },
+      "message": "\"إجمالي المبلغ\" is 11px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"text-[11px] text-slate-400 block\">إجمالي المبلغ</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 295,
+        "y": 978,
+        "width": 23,
+        "height": 12
+      },
+      "message": "\"ر.س\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span class=\"text-xs font-normal text-slate-600\">ر.س</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 49,
+        "y": 969.75,
+        "width": 78,
+        "height": 12
+      },
+      "message": "\"تفاصيل الطلب\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<button class=\"px-4 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition\">\n                        تفاصيل الطلب\n       "
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 327,
+        "y": 806,
+        "width": 39,
+        "height": 12
+      },
+      "message": "\"الرئيسية\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span>الرئيسية</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 224.671875,
+        "y": 806,
+        "width": 37,
+        "height": 12
+      },
+      "message": "\"التسوق\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span>التسوق</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 124.34375,
+        "y": 806,
+        "width": 35,
+        "height": 12
+      },
+      "message": "\"طلباتي\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span>طلباتي</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 24.015625,
+        "y": 806,
+        "width": 35,
+        "height": 12
+      },
+      "message": "\"حسابي\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span>حسابي</span>"
+    },
+    {
+      "rule": "layout/physical-spacing",
+      "title": "Spacing that does not mirror",
+      "severity": "note",
+      "box": {
+        "x": 46,
+        "y": 14,
+        "width": 15,
+        "height": 12
+      },
+      "message": "margin-right: 8px stays on the same side in Arabic.",
+      "fix": "Use margin-inline-start, padding-inline-end and the other logical properties.",
+      "snippet": "<i class=\"fa-solid fa-wifi\"></i>"
+    },
+    {
+      "rule": "layout/physical-spacing",
+      "title": "Spacing that does not mirror",
+      "severity": "note",
+      "box": {
+        "x": 24,
+        "y": 14,
+        "width": 14,
+        "height": 12
+      },
+      "message": "margin-right: 8px stays on the same side in Arabic.",
+      "fix": "Use margin-inline-start, padding-inline-end and the other logical properties.",
+      "snippet": "<i class=\"fa-solid fa-battery-full text-emerald-600\"></i>"
+    }
+  ],
+  "unreadableStylesheets": 2,
+  "pageHeight": 844
+}

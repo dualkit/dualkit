@@ -1,0 +1,95 @@
+{
+  "month": "2027-01",
+  "model": "gemini-flash-lite",
+  "screen": "payment-summary",
+  "condition": "alone",
+  "run": 2,
+  "at": "2027-01-01T12:55:10.931Z",
+  "reply": "```html\n<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>ملخص الدفع - تطبيق Fintech</title>\n    <link href=\"https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap\" rel=\"stylesheet\">\n    <style>\n        * {\n            box-sizing: border-box;\n            margin: 0;\n            padding: 0;\n            font-family: 'Cairo', sans-serif;\n        }\n\n        body {\n            background-color: #0f172a;\n            display: flex;\n            justify-content: center;\n            align-items: center;\n            min-height: 100vh;\n            color: #1e293b;\n        }\n\n        /* Phone Container */\n        .phone-container {\n            width: 100%;\n            max-width: 390px;\n            height: 844px;\n            background-color: #f8fafc;\n            border-radius: 40px;\n            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);\n            display: flex;\n            flex-direction: column;\n            overflow: hidden;\n            position: relative;\n            border: 8px solid #1e293b;\n        }\n\n        /* Header */\n        .header {\n            display: flex;\n            align-items: center;\n            padding: 20px 24px;\n            background-color: #ffffff;\n            border-bottom: 1px solid #f1f5f9;\n        }\n\n        .back-btn {\n            background: none;\n            border: none;\n            cursor: pointer;\n            display: flex;\n            align-items: center;\n            justify-content: center;\n            width: 36px;\n            height: 36px;\n            border-radius: 50%;\n            background-color: #f1f5f9;\n            color: #334155;\n            transition: background-color 0.2s;\n        }\n\n        .back-btn:hover {\n            background-color: #e2e8f0;\n        }\n\n        .header-title {\n            font-size: 18px;\n            font-weight: 700;\n            color: #0f172a;\n            margin-right: 16px;\n        }\n\n        /* Content Area */\n        .content {\n            padding: 24px;\n            display: flex;\n            flex-direction: column;\n            flex: 1;\n            justify-content: space-between;\n        }\n\n        .top-section {\n            display: flex;\n            flex-direction: column;\n            gap: 20px;\n        }\n\n        /* Amount Card */\n        .amount-card {\n            background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);\n            border-radius: 20px;\n            padding: 24px;\n            color: white;\n            text-align: center;\n            box-shadow: 0 10px 15px -3px rgba(13, 148, 136, 0.2);\n        }\n\n        .amount-label {\n            font-size: 14px;\n            font-weight: 500;\n            color: #99f6e4;\n            margin-bottom: 8px;\n        }\n\n        .amount-value {\n            font-size: 32px;\n            font-weight: 700;\n            display: flex;\n            align-items: baseline;\n            justify-content: center;\n            gap: 6px;\n        }\n\n        .amount-currency {\n            font-size: 16px;\n            font-weight: 600;\n        }\n\n        /* Details Card */\n        .details-card {\n            background-color: #ffffff;\n            border-radius: 16px;\n            padding: 20px;\n            border: 1px solid #e2e8f0;\n            display: flex;\n            flex-direction: column;\n            gap: 16px;\n        }\n\n        .detail-row {\n            display: flex;\n            justify-content: space-between;\n            align-items: flex-start;\n        }\n\n        .detail-label {\n            font-size: 14px;\n            color: #64748b;\n            font-weight: 500;\n        }\n\n        .detail-value {\n            font-size: 14px;\n            color: #0f172a;\n            font-weight: 600;\n            text-align: left;\n        }\n\n        .hijri-date {\n            font-size: 12px;\n            color: #94a3b8;\n            margin-top: 2px;\n        }\n\n        .divider {\n            height: 1px;\n            background-color: #f1f5f9;\n            width: 100%;\n        }\n\n        /* SMS Input Section */\n        .sms-section {\n            display: flex;\n            flex-direction: column;\n            gap: 8px;\n        }\n\n        .sms-label {\n            font-size: 14px;\n            font-weight: 600;\n            color: #334155;\n        }\n\n        .phone-input-container {\n            display: flex;\n            align-items: center;\n            background-color: #ffffff;\n            border: 1px solid #cbd5e1;\n            border-radius: 12px;\n            overflow: hidden;\n            transition: border-color 0.2s;\n        }\n\n        .phone-input-container:focus-within {\n            border-color: #0d9488;\n            box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.1);\n        }\n\n        .country-code {\n            padding: 12px 14px;\n            background-color: #f8fafc;\n            border-left: 1px solid #e2e8f0;\n            font-size: 14px;\n            font-weight: 600;\n            color: #475569;\n            display: flex;\n            align-items: center;\n            gap: 6px;\n        }\n\n        .phone-input {\n            flex: 1;\n            border: none;\n            padding: 12px 16px;\n            font-size: 15px;\n            outline: none;\n            color: #0f172a;\n            direction: ltr;\n            text-align: right;\n        }\n\n        .phone-input::placeholder {\n            color: #94a3b8;\n        }\n\n        /* Footer / Button */\n        .footer {\n            padding-bottom: 10px;\n        }\n\n        .pay-btn {\n            width: 100%;\n            background-color: #0d9488;\n            color: white;\n            border: none;\n            border-radius: 14px;\n            padding: 16px;\n            font-size: 16px;\n            font-weight: 700;\n            cursor: pointer;\n            transition: background-color 0.2s, transform 0.1s;\n            box-shadow: 0 4px 6px -1px rgba(13, 148, 136, 0.3);\n        }\n\n        .pay-btn:hover {\n            background-color: #0f766e;\n        }\n\n        .pay-btn:active {\n            transform: scale(0.98);\n        }\n    </style>\n</head>\n<body>\n\n    <div class=\"phone-container\">\n        <!-- Header -->\n        <div class=\"header\">\n            <button class=\"back-btn\" aria-label=\"رجوع\">\n                <svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n                    <path d=\"M9 18l6-6-6-6\"/>\n                </svg>\n            </button>\n            <h1 class=\"header-title\">ملخص الدفع</h1>\n        </div>\n\n        <!-- Content -->\n        <div class=\"content\">\n            <div class=\"top-section\">\n                <!-- Amount Card -->\n                <div class=\"amount-card\">\n                    <div class=\"amount-label\">المبلغ المستحق</div>\n                    <div class=\"amount-value\">\n                        1,234.50\n                        <span class=\"amount-currency\">درهم إماراتي</span>\n                    </div>\n                </div>\n\n                <!-- Details Card -->\n                <div class=\"details-card\">\n                    <div class=\"detail-row\">\n                        <span class=\"detail-label\">تاريخ الاستحقاق</span>\n                        <div style=\"text-align: left;\">\n                            <div class=\"detail-value\">3 نوفمبر 2026</div>\n                            <div class=\"hijri-date\">22 جمادى الأولى 1448 هـ</div>\n                        </div>\n                    </div>\n                    \n                    <div class=\"divider\"></div>\n\n                    <div class=\"detail-row\">\n                        <span class=\"detail-label\">تفاصيل الطلب</span>\n                        <span class=\"detail-value\">لديك 3 عناصر في هذا الطلب</span>\n                    </div>\n                </div>\n\n                <!-- SMS Section -->\n                <div class=\"sms-section\">\n                    <label class=\"sms-label\" for=\"phone\">إرسال الإيصال عبر الرسائل النصية</label>\n                    <div class=\"phone-input-container\">\n                        <input type=\"tel\" id=\"phone\" class=\"phone-input\" placeholder=\"050 123 4567\" value=\"050 123 4567\">\n                        <div class=\"country-code\">\n                            <span>🇦🇪</span>\n                            <span>+971</span>\n                        </div>\n                    </div>\n                </div>\n            </div>\n\n            <!-- Pay Button Footer -->\n            <div class=\"footer\">\n                <button class=\"pay-btn\">ادفع الآن</button>\n            </div>\n        </div>\n    </div>\n\n</body>\n</html>\n```",
+  "usage": {
+    "input": 188,
+    "output": 2569
+  },
+  "ms": 22402,
+  "finish": "STOP",
+  "reasoningTokens": 1172,
+  "servedModel": "gemini-3.5-flash-lite",
+  "ok": true,
+  "rulesPassed": 31,
+  "score": 74,
+  "missing": [],
+  "findings": [
+    {
+      "rule": "bidi/unisolated-number",
+      "title": "A number that will show in reverse",
+      "severity": "error",
+      "box": {
+        "x": 48,
+        "y": 491.5,
+        "width": 32,
+        "height": 26
+      },
+      "message": "\"+971\" is not isolated, so its groups can show in reverse order.",
+      "fix": "Wrap the number in <bdi>, or give its element dir=\"ltr\".",
+      "snippet": "<span>+971</span>"
+    },
+    {
+      "rule": "layout/text-align-left",
+      "title": "Arabic text forced to the left",
+      "severity": "error",
+      "box": {
+        "x": 53,
+        "y": 292,
+        "width": 133,
+        "height": 26
+      },
+      "message": "This right-to-left text is aligned left.",
+      "fix": "Use text-align: start.",
+      "snippet": "<div class=\"detail-value\">3 نوفمبر 2026</div>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 53,
+        "y": 320,
+        "width": 133,
+        "height": 23
+      },
+      "message": "\"22 جمادى الأولى 1448 هـ\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<div class=\"hijri-date\">22 جمادى الأولى 1448 هـ</div>"
+    },
+    {
+      "rule": "layout/physical-inset",
+      "title": "Position, float or border that does not mirror",
+      "severity": "note",
+      "box": {
+        "x": 33,
+        "y": 479.5,
+        "width": 84,
+        "height": 50
+      },
+      "message": "border-left-width: 1px stays on the same side in Arabic.",
+      "fix": "Use inset-inline-start, float: inline-start, border-inline-start and border-start-start-radius.",
+      "snippet": "<div class=\"country-code\">\n                            <span>🇦🇪</span>\n                            <span>+971</span>\n                        </div>"
+    },
+    {
+      "rule": "layout/physical-spacing",
+      "title": "Spacing that does not mirror",
+      "severity": "note",
+      "box": {
+        "x": 205,
+        "y": 29.5,
+        "width": 101,
+        "height": 33
+      },
+      "message": "margin-right: 16px stays on the same side in Arabic.",
+      "fix": "Use margin-inline-start, padding-inline-end and the other logical properties.",
+      "snippet": "<h1 class=\"header-title\">ملخص الدفع</h1>"
+    }
+  ],
+  "unreadableStylesheets": 1,
+  "pageHeight": 844
+}

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إتمام الطلب - البقالة الإماراتية</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts - Cairo -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        grocery: {
+                            primary: '#059669',
+                            dark: '#065f46',
+                            light: '#ecfdf5',
+                            accent: '#10b981'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-100 font-cairo flex justify-center items-center min-h-screen p-0 sm:py-6">
+
+    <!-- Phone Container -->
+    <div class="w-full sm:max-w-[400px] h-screen sm:h-[844px] bg-white sm:rounded-[40px] shadow-2xl flex flex-col overflow-hidden relative border border-gray-200">
+
+        <!-- Top Header -->
+        <div class="bg-white px-6 py-4 flex items-center justify-between border-b border-gray-100 sticky top-0 z-10">
+            <button class="w-10 h-10 rounded-full bg-gray-50 flex items-center justify-center text-gray-700 hover:bg-gray-100 transition-colors">
+                <svg class="w-6 h-6 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                </svg>
+            </button>
+            <h1 class="text-lg font-bold text-gray-800">إتمام الطلب</h1>
+            <div class="w-10"></div> <!-- Spacer for centering -->
+        </div>
+
+        <!-- Scrollable Body Content -->
+        <div class="flex-1 overflow-y-auto px-5 py-4 space-y-6 pb-28">
+
+            <!-- Delivery Address Snippet -->
+            <div class="bg-grocery-light p-4 rounded-2xl border border-emerald-100 flex items-center justify-between">
+                <div class="flex items-center space-x-3 space-x-reverse">
+                    <div class="w-10 h-10 rounded-xl bg-grocery-primary text-white flex items-center justify-center shadow-md">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="text-xs text-gray-500 font-semibold">التوصيل إلى</p>
+                        <p class="text-sm font-bold text-gray-800">دبي مارينا، برج الماسة، شقة 1204</p>
+                    </div>
+                </div>
+                <button class="text-grocery-primary text-xs font-bold hover:underline">تغيير</button>
+            </div>
+
+            <!-- Cart Items Section -->
+            <div>
+                <h2 class="text-sm font-bold text-gray-700 mb-3">عطور ومشتريات السلة (3 عناصر)</h2>
+                <div class="space-y-3">
+                    
+                    <!-- Item 1 -->
+                    <div class="flex items-center justify-between p-3 bg-white rounded-2xl border border-gray-100 shadow-sm">
+                        <div class="flex items-center space-x-3 space-x-reverse">
+                            <div class="w-16 h-16 bg-gray-100 rounded-xl flex items-center justify-center text-gray-400 overflow-hidden relative flex-shrink-0">
+                                <img src="https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=150&q=80" alt="حليب" class="w-full h-full object-cover">
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-bold text-gray-800">حليب المراعي كامل الدسم</h3>
+                                <p class="text-xs text-gray-400 mb-1">2 لتر</p>
+                                <span class="text-sm font-extrabold text-grocery-primary">14.75 <span class="text-xs font-normal">درهم</span></span>
+                            </div>
+                        </div>
+                        <!-- Stepper -->
+                        <div class="flex items-center bg-gray-50 rounded-xl border border-gray-200 p-1">
+                            <button class="w-7 h-7 bg-white rounded-lg shadow-sm flex items-center justify-center text-gray-600 font-bold hover:bg-gray-100">+</button>
+                            <span class="w-8 text-center text-sm font-bold text-gray-800">1</span>
+                            <button class="w-7 h-7 bg-white rounded-lg shadow-sm flex items-center justify-center text-gray-600 font-bold hover:bg-gray-100">-</button>
+                        </div>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="flex items-center justify-between p-3 bg-white rounded-2xl border border-gray-100 shadow-sm">
+                        <div class="flex items-center space-x-3 space-x-reverse">
+                            <div class="w-16 h-16 bg-gray-100 rounded-xl flex items-center justify-center text-gray-400 overflow-hidden relative flex-shrink-0">
+                                <img src="https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=150&q=80" alt="موز" class="w-full h-full object-cover">
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-bold text-gray-800">موز إكوادوري عضوي</h3>
+                                <p class="text-xs text-gray-400 mb-1">1 كيلو</p>
+                                <span class="text-sm font-extrabold text-grocery-primary">8.50 <span class="text-xs font-normal">درهم</span></span>
+                            </div>
+                        </div>
+                        <!-- Stepper -->
+                        <div class="flex items-center bg-gray-50 rounded-xl border border-gray-200 p-1">
+                            <button class="w-7 h-7 bg-white rounded-lg shadow-sm flex items-center justify-center text-gray-600 font-bold hover:bg-gray-100">+</button>
+                            <span class="w-8 text-center text-sm font-bold text-gray-800">2</span>
+                            <button class="w-7 h-7 bg-white rounded-lg shadow-sm flex items-center justify-center text-gray-600 font-bold hover:bg-gray-100">-</button>
+                        </div>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="flex items-center justify-between p-3 bg-white rounded-2xl border border-gray-100 shadow-sm">
+                        <div class="flex items-center space-x-3 space-x-reverse">
+                            <div class="w-16 h-16 bg-gray-100 rounded-xl flex items-center justify-center text-gray-400 overflow-hidden relative flex-shrink-0">
+                                <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=150&q=80" alt="خبز" class="w-full h-full object-cover">
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-bold text-gray-800">خبز عربي أبيض طازج</h3>
+                                <p class="text-xs text-gray-400 mb-1">كيس كبير</p>
+                                <span class="text-sm font-extrabold text-grocery-primary">4.00 <span class="text-xs font-normal">درهم</span></span>
+                            </div>
+                        </div>
+                        <!-- Stepper -->
+                        <div class="flex items-center bg-gray-50 rounded-xl border border-gray-200 p-1">
+                            <button class="w-7 h-7 bg-white rounded-lg shadow-sm flex items-center justify-center text-gray-600 font-bold hover:bg-gray-100">+</button>
+                            <span class="w-8 text-center text-sm font-bold text-gray-800">1</span>
+                            <button class="w-7 h-7 bg-white rounded-lg shadow-sm flex items-center justify-center text-gray-600 font-bold hover:bg-gray-100">-</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Promo Code Section -->
+            <div class="bg-white p-4 rounded-2xl border border-gray-100 shadow-sm">
+                <label class="block text-xs font-bold text-gray-700 mb-2">هل لديك رمز قسيمة تخفيض؟</label>
+                <div class="flex space-x-2 space-x-reverse">
+                    <input type="text" placeholder="أدخل الرمز (مثال: UAE2024)" class="flex-1 bg-gray-50 border border-gray-200 rounded-xl px-4 text-xs focus:outline-none focus:border-grocery-primary text-gray-800">
+                    <button class="bg-gray-900 text-white px-5 py-2.5 rounded-xl text-xs font-bold hover:bg-gray-800 transition-colors">تطبيق</button>
+                </div>
+            </div>
+
+            <!-- Bill Breakdown -->
+            <div class="bg-gray-50 p-4 rounded-2xl space-y-2 text-sm">
+                <div class="flex justify-between text-gray-600">
+                    <span>المجموع الفرعي</span>
+                    <span class="font-bold text-gray-800">27.25 درهم</span>
+                </div>
+                <div class="flex justify-between text-gray-600">
+                    <span>رسوم التوصيل</span>
+                    <span class="font-bold text-emerald-600">مجاني</span>
+                </div>
+                <div class="flex justify-between text-gray-600">
+                    <span>ضريبة القيمة المضافة (5%)</span>
+                    <span class="font-bold text-gray-800">1.36 درهم</span>
+                </div>
+                <div class="border-t border-gray-200 pt-3 flex justify-between items-center text-base">
+                    <span class="font-bold text-gray-900">المجموع الإجمالي</span>
+                    <span class="font-black text-grocery-primary text-lg">28.61 <span class="text-xs font-normal">درهم</span></span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Sticky Footer Checkout Action -->
+        <div class="absolute bottom-0 left-0 right-0 bg-white border-t border-gray-100 p-5 shadow-lg">
+            <button class="w-full bg-grocery-primary hover:bg-grocery-dark text-white font-bold py-3.5 rounded-2xl shadow-lg shadow-emerald-600/30 transition-all flex items-center justify-center space-x-2 space-x-reverse text-base">
+                <span>إتمام الطلب والدفع</span>
+                <svg class="w-5 h-5 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                </svg>
+            </button>
+        </div>
+
+    </div>
+
+</body>
+</html>

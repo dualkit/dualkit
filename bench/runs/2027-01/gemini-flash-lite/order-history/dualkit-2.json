@@ -1,0 +1,95 @@
+{
+  "month": "2027-01",
+  "model": "gemini-flash-lite",
+  "screen": "order-history",
+  "condition": "dualkit",
+  "run": 2,
+  "at": "2027-01-01T13:03:15.995Z",
+  "reply": "```html\n<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>طلباتي | متجر السعودية</title>\n  <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n  <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n  <link href=\"https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap\" rel=\"stylesheet\">\n  <style>\n    :root {\n      --bg-app: #f8fafc;\n      --bg-card: #ffffff;\n      --text-main: #0f172a;\n      --text-muted: #64748b;\n      --primary: #047857;\n      --primary-light: #ecfdf5;\n      --border: #e2e8f0;\n      --success-bg: #ecfdf5;\n      --success-text: #065f46;\n      --warning-bg: #fffbeb;\n      --warning-text: #92400e;\n      --danger-bg: #fef2f2;\n      --danger-text: #991b1b;\n      \n      --type-body-size: 16px;\n      --type-label-size: 14px;\n      --type-caption-size: 14px;\n    }\n\n    * {\n      box-sizing: border-box;\n      margin: 0;\n      padding: 0;\n    }\n\n    body {\n      font-family: 'IBM Plex Sans Arabic', 'IBM Plex Sans', sans-serif;\n      background-color: #e2e8f0;\n      color: var(--text-main);\n      display: flex;\n      justify-content: center;\n      align-items: center;\n      min-height: 100vh;\n      padding: 20px;\n    }\n\n    :lang(ar) {\n      letter-spacing: 0;\n      text-transform: none;\n      font-style: normal;\n      line-height: 1.7;\n    }\n\n    :lang(en) {\n      font-family: 'IBM Plex Sans', sans-serif;\n    }\n\n    /* Phone Mockup Container */\n    .phone-frame {\n      width: 100%;\n      max-width: 412px;\n      height: 844px;\n      background-color: var(--bg-app);\n      border-radius: 40px;\n      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);\n      display: flex;\n      flex-direction: column;\n      overflow: hidden;\n      position: relative;\n      border: 8px solid #1e293b;\n    }\n\n    /* Status Bar */\n    .status-bar {\n      height: 44px;\n      background-color: var(--bg-card);\n      display: flex;\n      justify-content: space-between;\n      align-items: center;\n      padding-inline: 24px;\n      font-size: 14px;\n      font-weight: 600;\n      border-bottom: 1px solid var(--border);\n    }\n\n    /* App Header */\n    .app-header {\n      background-color: var(--bg-card);\n      padding: 16px 20px;\n      display: flex;\n      justify-content: space-between;\n      align-items: center;\n      border-bottom: 1px solid var(--border);\n    }\n\n    .app-title {\n      font-size: 18px;\n      font-weight: 700;\n      color: var(--text-main);\n    }\n\n    .lang-switcher {\n      background: var(--bg-app);\n      border: 1px solid var(--border);\n      padding: 6px 12px;\n      border-radius: 20px;\n      font-size: 13px;\n      font-weight: 500;\n      cursor: pointer;\n      color: var(--text-muted);\n      transition: all 0.2s;\n    }\n\n    .lang-switcher:hover {\n      border-color: var(--primary);\n      color: var(--primary);\n    }\n\n    /* Filter Tabs */\n    .filter-tabs {\n      display: flex;\n      gap: 8px;\n      padding: 12px 20px;\n      background-color: var(--bg-card);\n      overflow-x: auto;\n      border-bottom: 1px solid var(--border);\n    }\n\n    .tab {\n      padding: 6px 16px;\n      border-radius: 16px;\n      font-size: var(--type-label-size);\n      font-weight: 500;\n      background-color: var(--bg-app);\n      color: var(--text-muted);\n      border: none;\n      white-space: nowrap;\n      cursor: pointer;\n    }\n\n    .tab.active {\n      background-color: var(--primary);\n      color: #ffffff;\n    }\n\n    /* Order List Scroll Area */\n    .order-list {\n      flex: 1;\n      overflow-y: auto;\n      padding: 16px 20px;\n      display: flex;\n      flex-direction: column;\n      gap: 16px;\n    }\n\n    /* Order Card */\n    .order-card {\n      background-color: var(--bg-card);\n      border-radius: 16px;\n      padding: 16px;\n      box-shadow: 0 1px 3px rgba(0,0,0,0.05);\n      border: 1px solid var(--border);\n      display: flex;\n      flex-direction: column;\n      gap: 12px;\n    }\n\n    .order-header-row {\n      display: flex;\n      justify-content: space-between;\n      align-items: center;\n    }\n\n    .order-id {\n      font-weight: 700;\n      font-size: 16px;\n      color: var(--text-main);\n    }\n\n    /* Status Badges */\n    .badge {\n      padding: 4px 10px;\n      border-radius: 12px;\n      font-size: var(--type-label-size);\n      font-weight: 600;\n      display: inline-flex;\n      align-items: center;\n      gap: 4px;\n    }\n\n    .badge-delivered {\n      background-color: var(--success-bg);\n      color: var(--success-text);\n    }\n\n    .badge-shipping {\n      background-color: var(--warning-bg);\n      color: var(--warning-text);\n    }\n\n    .badge-cancelled {\n      background-color: var(--danger-bg);\n      color: var(--danger-text);\n    }\n\n    /* Order Details */\n    .order-details {\n      display: flex;\n      flex-direction: column;\n      gap: 4px;\n      font-size: var(--type-label-size);\n      color: var(--text-muted);\n    }\n\n    .date-dual {\n      display: flex;\n      flex-direction: column;\n      gap: 2px;\n    }\n\n    .hijri-date {\n      color: var(--text-main);\n      font-weight: 500;\n    }\n\n    .gregorian-date {\n      font-size: 13px;\n    }\n\n    .order-footer {\n      display: flex;\n      justify-content: space-between;\n      align-items: center;\n      padding-top: 8px;\n      border-top: 1px solid var(--border);\n    }\n\n    .order-total {\n      font-weight: 700;\n      color: var(--text-main);\n      font-size: 16px;\n    }\n\n    .details-btn {\n      background: none;\n      border: none;\n      color: var(--primary);\n      font-weight: 600;\n      font-size: var(--type-label-size);\n      cursor: pointer;\n      display: inline-flex;\n      align-items: center;\n      gap: 4px;\n    }\n\n    .details-btn:hover {\n      text-decoration: underline;\n    }\n\n    /* Bottom Navigation */\n    .bottom-nav {\n      height: 64px;\n      background-color: var(--bg-card);\n      border-top: 1px solid var(--border);\n      display: flex;\n      justify-content: space-around;\n      align-items: center;\n      padding-bottom: env(safe-area-inset-bottom);\n    }\n\n    .nav-item {\n      display: flex;\n      flex-direction: column;\n      align-items: center;\n      gap: 4px;\n      color: var(--text-muted);\n      text-decoration: none;\n      font-size: 12px;\n      font-weight: 500;\n    }\n\n    .nav-item.active {\n      color: var(--primary);\n    }\n\n    .nav-item svg {\n      width: 22px;\n      height: 22px;\n    }\n  </style>\n</head>\n<body>\n\n  <div class=\"phone-frame\" id=\"appFrame\">\n    <!-- Status Bar -->\n    <div class=\"status-bar\">\n      <span>9:41</span>\n      <bdi dir=\"ltr\">5G 􀟫</bdi>\n    </div>\n\n    <!-- Header -->\n    <header class=\"app-header\">\n      <h1 class=\"app-title\" data-ar=\"طلباتي\" data-en=\"My Orders\">طلباتي</h1>\n      <button class=\"lang-switcher\" id=\"langToggle\" onclick=\"toggleLanguage()\">English</button>\n    </header>\n\n    <!-- Filter Tabs -->\n    <div class=\"filter-tabs\">\n      <button class=\"tab active\" data-ar=\"الكل\" data-en=\"All\">الكل</button>\n      <button class=\"tab\" data-ar=\"النشطة (١)\" data-en=\"Active (1)\">النشطة (١)</button>\n      <button class=\"tab\" data-ar=\"السابقة\" data-en=\"Past\">السابقة</button>\n      <button class=\"tab\" data-ar=\"الملغاة\" data-en=\"Cancelled\">الملغاة</button>\n    </div>\n\n    <!-- Order List -->\n    <main class=\"order-list\">\n      \n      <!-- Order 1: On the way -->\n      <div class=\"order-card\">\n        <div class=\"order-header-row\">\n          <span class=\"order-id\"><bdi dir=\"ltr\">#A-10293</bdi></span>\n          <span class=\"badge badge-shipping\">\n            <span data-ar=\"قيد التوصيل\" data-en=\"On the way\">قيد التوصيل</span>\n          </span>\n        </div>\n        <div class=\"order-details\">\n          <div class=\"date-dual\">\n            <span class=\"hijri-date\">١٥ رمضان ١٤٤٧ هـ</span>\n            <span class=\"gregorian-date\" lang=\"en\" dir=\"ltr\">5 March 2026</span>\n          </div>\n        </div>\n        <div class=\"order-footer\">\n          <span class=\"order-total\"><bdi dir=\"ltr\">٤٥٠٫٠٠ ر.س</bdi></span>\n          <button class=\"details-btn\">\n            <span data-ar=\"التفاصيل\" data-en=\"Details\">التفاصيل</span>\n            <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"icon-directional\"><path d=\"m15 18-6-6 6-6\"/></svg>\n          </button>\n        </div>\n      </div>\n\n      <!-- Order 2: Delivered -->\n      <div class=\"order-card\">\n        <div class=\"order-header-row\">\n          <span class=\"order-id\"><bdi dir=\"ltr\">#A-10284</bdi></span>\n          <span class=\"badge badge-delivered\">\n            <span data-ar=\"تم التوصيل\" data-en=\"Delivered\">تم التوصيل</span>\n          </span>\n        </div>\n        <div class=\"order-details\">\n          <div class=\"date-dual\">\n            <span class=\"hijri-date\">٢ رمضان ١٤٤٧ هـ</span>\n            <span class=\"gregorian-date\" lang=\"en\" dir=\"ltr\">20 February 2026</span>\n          </div>\n        </div>\n        <div class=\"order-footer\">\n          <span class=\"order-total\"><bdi dir=\"ltr\">١٬٢٥٠٫٥٠ ر.س</bdi></span>\n          <button class=\"details-btn\">\n            <span data-ar=\"التفاصيل\" data-en=\"Details\">التفاصيل</span>\n            <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"icon-directional\"><path d=\"m15 18-6-6 6-6\"/></svg>\n          </button>\n        </div>\n      </div>\n\n      <!-- Order 3: Delivered -->\n      <div class=\"order-card\">\n        <div class=\"order-header-row\">\n          <span class=\"order-id\"><bdi dir=\"ltr\">#A-10211</bdi></span>\n          <span class=\"badge badge-delivered\">\n            <span data-ar=\"تم التوصيل\" data-en=\"Delivered\">تم التوصيل</span>\n          </span>\n        </div>\n        <div class=\"order-details\">\n          <div class=\"date-dual\">\n            <span class=\"hijri-date\">٢٤ شعبان ١٤٤٧ هـ</span>\n            <span class=\"gregorian-date\" lang=\"en\" dir=\"ltr\">12 February 2026</span>\n          </div>\n        </div>\n        <div class=\"order-footer\">\n          <span class=\"order-total\"><bdi dir=\"ltr\">٣٢٠٫٠٠ ر.س</bdi></span>\n          <button class=\"details-btn\">\n            <span data-ar=\"التفاصيل\" data-en=\"Details\">التفاصيل</span>\n            <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"icon-directional\"><path d=\"m15 18-6-6 6-6\"/></svg>\n          </button>\n        </div>\n      </div>\n\n      <!-- Order 4: Cancelled -->\n      <div class=\"order-card\">\n        <div class=\"order-header-row\">\n          <span class=\"order-id\"><bdi dir=\"ltr\">#A-10195</bdi></span>\n          <span class=\"badge badge-cancelled\">\n            <span data-ar=\"ملغي\" data-en=\"Cancelled\">ملغي</span>\n          </span>\n        </div>\n        <div class=\"order-details\">\n          <div class=\"date-dual\">\n            <span class=\"hijri-date\">١٥ شعبان ١٤٤٧ هـ</span>\n            <span class=\"gregorian-date\" lang=\"en\" dir=\"ltr\">3 February 2026</span>\n          </div>\n        </div>\n        <div class=\"order-footer\">\n          <span class=\"order-total\"><bdi dir=\"ltr\">٨٩٫٠٠ ر.س</bdi></span>\n          <button class=\"details-btn\">\n            <span data-ar=\"التفاصيل\" data-en=\"Details\">التفاصيل</span>\n            <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"icon-directional\"><path d=\"m15 18-6-6 6-6\"/></svg>\n          </button>\n        </div>\n      </div>\n\n    </main>\n\n    <!-- Bottom Navigation -->\n    <nav class=\"bottom-nav\">\n      <a href=\"#\" class=\"nav-item\">\n        <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/><polyline points=\"9 22 9 12 15 12 15 22\"/></svg>\n        <span data-ar=\"الرئيسية\" data-en=\"Home\">الرئيسية</span>\n      </a>\n      <a href=\"#\" class=\"nav-item active\">\n        <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 2h12a2 2 0 0 1 2 2v18l-8-4-8 4V4a2 2 0 0 1 2-2z\"/></svg>\n        <span data-ar=\"الطلبات\" data-en=\"Orders\">الطلبات</span>\n      </a>\n      <a href=\"#\" class=\"nav-item\">\n        <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"8\" cy=\"21\" r=\"1\"/><circle cx=\"19\" cy=\"21\" r=\"1\"/><path d=\"M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12\"/></svg>\n        <span data-ar=\"السلة\" data-en=\"Cart\">السلة</span>\n      </a>\n      <a href=\"#\" class=\"nav-item\">\n        <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2\"/><circle cx=\"12\" cy=\"7\" r=\"4\"/></svg>\n        <span data-ar=\"حسابي\" data-en=\"Account\">حسابي</span>\n      </a>\n    </nav>\n  </div>\n\n  <script>\n    function toggleLanguage() {\n      const html = document.documentElement;\n      const currentLang = html.getAttribute('lang');\n      const newLang = currentLang === 'ar' ? 'en' : 'ar';\n      \n      html.setAttribute('lang', newLang);\n      html.setAttribute('dir', newLang === 'ar' ? 'rtl' : 'ltr');\n      \n      document.getElementById('langToggle').textContent = newLang === 'ar' ? 'English' : 'العربية';\n      \n      // Toggle all translatable elements\n      document.querySelectorAll('[data-ar]').forEach(el => {\n        el.textContent = el.getAttribute(`data-${newLang}`);\n      });\n    }\n  </script>\n</body>\n</html>\n```",
+  "usage": {
+    "input": 6480,
+    "output": 4842
+  },
+  "ms": 11409,
+  "finish": "STOP",
+  "reasoningTokens": 1290,
+  "servedModel": "gemini-3.5-flash-lite",
+  "ok": true,
+  "rulesPassed": 32,
+  "score": 84,
+  "missing": [],
+  "findings": [
+    {
+      "rule": "type/arabic-font",
+      "title": "No Arabic font in the stack",
+      "severity": "warning",
+      "box": {
+        "x": 299,
+        "y": 162.09375,
+        "width": 27,
+        "height": 16
+      },
+      "message": "Arabic falls back from Arial.",
+      "fix": "Load an Arabic family with @font-face or a font link and name it in the stack, for example \"IBM Plex Sans Arabic\".",
+      "snippet": "<button class=\"tab active\" data-ar=\"الكل\" data-en=\"All\">الكل</button>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 299.25,
+        "y": 828.296875,
+        "width": 37,
+        "height": 18
+      },
+      "message": "\"الرئيسية\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span data-ar=\"الرئيسية\" data-en=\"Home\">الرئيسية</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 212.75,
+        "y": 828.296875,
+        "width": 35,
+        "height": 18
+      },
+      "message": "\"الطلبات\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span data-ar=\"الطلبات\" data-en=\"Orders\">الطلبات</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 135.25,
+        "y": 828.296875,
+        "width": 26,
+        "height": 18
+      },
+      "message": "\"السلة\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span data-ar=\"السلة\" data-en=\"Cart\">السلة</span>"
+    },
+    {
+      "rule": "type/arabic-size",
+      "title": "Arabic set too small",
+      "severity": "warning",
+      "box": {
+        "x": 53.75,
+        "y": 828.296875,
+        "width": 30,
+        "height": 18
+      },
+      "message": "\"حسابي\" is 12px.",
+      "fix": "Keep Arabic UI text at 14px or more, and body text at 16px.",
+      "snippet": "<span data-ar=\"حسابي\" data-en=\"Account\">حسابي</span>"
+    }
+  ],
+  "unreadableStylesheets": 1,
+  "pageHeight": 884
+}
